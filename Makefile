@@ -77,8 +77,8 @@ deploy: ## Deploy to production on Vercel
 video-record: ## Re-record the demo clips from production (CLIPS="01_beranda 05_skincare" for some)
 	cd scripts/video && node record.js $(CLIPS)
 
-video-render: ## Render the edited videos with Remotion (see video/remotion)
-	cd video/remotion && npm run render
+video-render: ## Render the UAS video with Remotion (voice, captions, music) to video/out/
+	node scripts/video/render.mjs full
 
 clean: ## Remove caches and generated test inputs (keeps data, models, videos)
 	rm -rf .pytest_cache data/e2e
