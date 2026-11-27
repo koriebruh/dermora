@@ -1,0 +1,702 @@
+{
+ "_doc": "Voice-over per scene (key = timeline scene id). say = what the TTS speaks (numbers spelled out), cap = on-screen caption (defaults to say). rate/pitch per line; pause = ms after the line. Facts: README, docs/laporan, results/. Never put personal data here (text is sent to the TTS service).",
+ "voice": "id-ID-GadisNeural",
+ "scenes": {
+  "title": [
+   {
+    "say": "Halo!",
+    "rate": "-3%",
+    "pitch": "+3Hz",
+    "pause": 150
+   },
+   {
+    "say": "Ini Dermora: analisis jerawat wajah, dengan computer vision dan sistem pakar.",
+    "rate": "-3%",
+    "pitch": "+3Hz",
+    "pause": 187
+   },
+   {
+    "say": "Proyek UAS Kecerdasan Buatan.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 150
+   }
+  ],
+  "problem": [
+   {
+    "say": "Jerawat sangat umum: sekitar sembilan koma empat persen populasi dunia.",
+    "cap": "Jerawat sangat umum: sekitar 9,4% populasi dunia.",
+    "rate": "-5%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Banyak yang merawatnya sendiri, dengan saran daring yang belum tentu berbasis bukti.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Sistem pakar butuh pengguna mengenali jerawatnya, sedangkan deep learning sulit dijelaskan.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Dermora menggabungkan keduanya.",
+    "rate": "+0%",
+    "pitch": "+3Hz",
+    "pause": 150
+   }
+  ],
+  "goals": [
+   {
+    "say": "Tujuannya ada tiga.",
+    "rate": "+0%",
+    "pitch": "+2Hz",
+    "pause": 150
+   },
+   {
+    "say": "Mengukur akurasi detektor YOLO sebelas S.",
+    "cap": "Mengukur akurasi detektor YOLO11s.",
+    "rate": "-4%",
+    "pitch": "+0Hz",
+    "pause": 187
+   },
+   {
+    "say": "Mengukur kinerja EfficientNet B nol, untuk lima jenis jerawat.",
+    "cap": "Mengukur kinerja EfficientNet-B0 untuk lima jenis jerawat.",
+    "rate": "-4%",
+    "pitch": "+0Hz",
+    "pause": 187
+   },
+   {
+    "say": "Dan menguji kesesuaian sistem pakar, pada skenario uji.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 150
+   }
+  ],
+  "arch": [
+   {
+    "say": "Ini arsitekturnya.",
+    "rate": "+0%",
+    "pitch": "+2Hz",
+    "pause": 225
+   },
+   {
+    "say": "Di browser, MediaPipe menghitung titik wajah dan segmentasi kulit, langsung di perangkat.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 187
+   },
+   {
+    "say": "Di server, YOLO sebelas S mendeteksi jerawat, karena deteksi satu tahapnya cepat.",
+    "cap": "Di server, YOLO11s mendeteksi jerawat, karena deteksi satu tahapnya cepat.",
+    "rate": "-2%",
+    "pitch": "+0Hz",
+    "pause": 187
+   },
+   {
+    "say": "EfficientNet B nol menentukan jenisnya; kecil, tapi akurat untuk data yang sedikit.",
+    "cap": "EfficientNet-B0 menentukan jenisnya: kecil, tapi akurat untuk data yang sedikit.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 187
+   },
+   {
+    "say": "Hasilnya jadi fakta untuk forward chaining, dengan Certainty Factor untuk ketidakpastiannya.",
+    "cap": "Hasilnya jadi fakta untuk forward chaining, dengan Certainty Factor untuk ketidakpastiannya.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Kesimpulannya dipetakan ke bahan aktif bersitasi, dan produk.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 187
+   },
+   {
+    "say": "Lalu ada Dokter Lumi, asisten AI pelengkap yang membaca data aplikasi.",
+    "cap": "Lalu ada Dr. Lumi, asisten AI pelengkap yang membaca data aplikasi.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 150
+   }
+  ],
+  "flow": [
+   {
+    "say": "Kenapa dua tahap?",
+    "rate": "+0%",
+    "pitch": "+3Hz",
+    "pause": 180
+   },
+   {
+    "say": "Data berlabel kotak jauh lebih banyak daripada label jenis.",
+    "rate": "+0%",
+    "pitch": "+3Hz",
+    "pause": 187
+   },
+   {
+    "say": "Seribu enam ratus tujuh puluh empat gambar latih, dibanding sekitar sembilan ratus tiga puluh foto.",
+    "cap": "1.674 gambar latih, dibanding sekitar 930 foto berlabel jenis.",
+    "rate": "-4%",
+    "pitch": "+0Hz",
+    "pause": 187
+   }
+  ],
+  "counters": [
+   {
+    "say": "Basis pengetahuannya: dua puluh empat fakta, tiga puluh delapan aturan, dan tiga belas kesimpulan.",
+    "cap": "Basis pengetahuan: 24 fakta, 38 aturan, dan 13 kesimpulan.",
+    "rate": "-5%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Faktanya berasal dari computer vision dan kuesioner.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 187
+   }
+  ],
+  "formula": [
+   {
+    "say": "CF premis diambil dari nilai terkecil.",
+    "cap": "CF premis = nilai terkecil dari premisnya.",
+    "rate": "-4%",
+    "pitch": "+0Hz",
+    "pause": 187
+   },
+   {
+    "say": "Lalu dikali CF aturan.",
+    "rate": "-4%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Kalau kesimpulannya sudah ada, CF digabung dengan rumus MYCIN.",
+    "cap": "Kalau kesimpulan sudah ada, CF digabung: CF1 + CF2 × (1 − CF1).",
+    "rate": "-4%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Contoh skenario S dua: CF H nol dua naik sampai nol koma sembilan dua tujuh.",
+    "cap": "Skenario S2: CF H02 naik dari 0,855 ke 0,909, lalu 0,927.",
+    "rate": "-5%",
+    "pitch": "+0Hz",
+    "pause": 187
+   },
+   {
+    "say": "Hasilnya, papulopustular delapan puluh tiga koma tujuh persen, dan rujuk ke dokter, tujuh puluh tujuh persen.",
+    "cap": "Hasil: papulopustular 83,7%, rujuk ke dokter kulit 77,0%.",
+    "rate": "-6%",
+    "pitch": "+0Hz",
+    "pause": 150
+   }
+  ],
+  "code0": [
+   {
+    "say": "Ini fungsi forward chain.",
+    "cap": "Ini fungsi forward_chain.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "CF premis: minimum dari semua premis.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Dikali CF aturan, jadi CF hasil.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Kesimpulan baru, disimpan ke memori kerja.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Kalau sudah ada, digabung lewat combine.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 150
+   }
+  ],
+  "code1": [
+   {
+    "say": "Ini filter non kulit, dengan mask MediaPipe.",
+    "cap": "Ini filter non-kulit, dengan mask segmentasi MediaPipe.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 187
+   },
+   {
+    "say": "Piksel tiap kategori di dalam kotak dihitung.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Kotak dipertahankan, kalau minimal tujuh puluh persennya kulit.",
+    "cap": "Kotak dipertahankan kalau minimal 70%-nya kulit.",
+    "rate": "-4%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Kalau tidak, misalnya rambut, kotaknya dibuang.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Keparahan Hayashi memakai sisi wajah dengan jerawat terbanyak.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 150
+   }
+  ],
+  "01_beranda@0": [
+   {
+    "say": "Sekarang, demonya.",
+    "rate": "+0%",
+    "pitch": "+3Hz",
+    "pause": 112
+   }
+  ],
+  "01_beranda@11.6": [
+   {
+    "say": "Demo interaktif ini memakai hasil asli model.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 187
+   },
+   {
+    "say": "Tiap kotak bisa diklik, untuk melihat jenis dan probabilitasnya.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "01_beranda@24": [
+   {
+    "say": "Hasilnya juga bisa disaring per jenis.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "01_beranda@46.3": [
+   {
+    "say": "Ada simulator keparahan, berdasarkan kriteria Hayashi.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 187
+   },
+   {
+    "say": "Makin banyak jerawat, makin parah.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "01_beranda@68.8": [
+   {
+    "say": "Dan kalkulator Certainty Factor, untuk melihat dua aturan digabung jadi satu keyakinan.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "02_analisis_upload@0": [
+   {
+    "say": "Bisa lewat kamera, atau unggah foto.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "02_analisis_upload@4.7": [
+   {
+    "say": "Foto diproses di browser.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 75
+   }
+  ],
+  "02_analisis_upload@16.7": [
+   {
+    "say": "MediaPipe menemukan wajahnya.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "02_analisis_upload@22.4": [
+   {
+    "say": "Lalu empat belas pertanyaan singkat tentang kulit.",
+    "cap": "Lalu 14 pertanyaan singkat tentang kulit.",
+    "rate": "-2%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Jawabannya jadi fakta untuk sistem pakar.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "02_analisis_upload@48": [
+   {
+    "say": "Fotonya tidak disimpan.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 180
+   },
+   {
+    "say": "Dalam beberapa detik, hasilnya keluar.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "03_hasil@0": [
+   {
+    "say": "Ringkasannya: delapan jerawat, keparahan ringan.",
+    "cap": "Ringkasannya: 8 jerawat, keparahan ringan.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 187
+   },
+   {
+    "say": "Lengkap dengan kesimpulan utamanya.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "03_hasil@7.6": [
+   {
+    "say": "Di peta jerawat, setiap kotak bisa diklik.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 187
+   },
+   {
+    "say": "Muncul jenisnya, probabilitas tiap kelas, dan keyakinan deteksinya.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "03_hasil@20.9": [
+   {
+    "say": "Ada jumlah per jenis dan per zona.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 150
+   },
+   {
+    "say": "Lalu bahan aktif dari aturan bersitasi, lengkap dengan sumbernya.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "03_hasil@36.9": [
+   {
+    "say": "Produknya dari katalog yang dijual di Indonesia.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "03_hasil@44.6": [
+   {
+    "say": "Nah, ini penjelasan sistem pakarnya: empat kesimpulan, masing-masing dengan nilai CF.",
+    "rate": "+0%",
+    "pitch": "+2Hz",
+    "pause": 112
+   }
+  ],
+  "03_hasil@56.5": [
+   {
+    "say": "Fakta, aturan, dan langkah inferensinya bisa ditelusuri.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "04_kamera@0": [
+   {
+    "say": "Analisis juga bisa lewat kamera.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 75
+   }
+  ],
+  "04_kamera@4.4": [
+   {
+    "say": "Kamera memandu posisi wajah ke dalam oval, sambil memeriksa cahaya, ketajaman, dan rambut di dahi.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "04_kamera@28.3": [
+   {
+    "say": "Lalu foto diambil otomatis.",
+    "rate": "+0%",
+    "pitch": "+2Hz",
+    "pause": 75
+   }
+  ],
+  "04_kamera@39.5": [
+   {
+    "say": "Titik wajah dihitung di browser, dan fotonya tidak disimpan.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "05_skincare@0": [
+   {
+    "say": "Ada juga Rak Skincare, dengan panduan untuk pemula.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "05_skincare@9.8": [
+   {
+    "say": "Isinya dua ribu tujuh ratus tiga puluh empat produk, dan bisa dicari berdasarkan bahan.",
+    "cap": "Isinya 2.734 produk, dan bisa dicari berdasarkan bahan.",
+    "rate": "-3%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "05_skincare@20.2": [
+   {
+    "say": "Logo BPOM dan halal, dari data resmi.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "05_skincare@24.5": [
+   {
+    "say": "Di detailnya, ada nomor notifikasi BPOM dan sertifikat halal.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Juga bahan aktif, komposisi, dan tautan toko.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "06_kamus_bahan@0": [
+   {
+    "say": "Lalu Kamus Bahan, berisi enam belas bahan aktif.",
+    "cap": "Lalu Kamus Bahan, berisi 16 bahan aktif.",
+    "rate": "-2%",
+    "pitch": "+0Hz",
+    "pause": 187
+   },
+   {
+    "say": "Pilih masalahmu, bahan yang cocok akan menyala.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "06_kamus_bahan@25.2": [
+   {
+    "say": "Ada juga enam bahan yang sering perlu dihindari.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "07_konsultasi@0": [
+   {
+    "say": "Ini Dokter Lumi, asisten AI, bukan dokter sungguhan.",
+    "cap": "Ini Dr. Lumi: asisten AI, bukan dokter sungguhan.",
+    "rate": "+0%",
+    "pitch": "+2Hz",
+    "pause": 187
+   },
+   {
+    "say": "Kita tanya soal komedo.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "07_konsultasi@21.6": [
+   {
+    "say": "Jawabannya memakai kamus bahan dan katalog aplikasi.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 187
+   },
+   {
+    "say": "Ada rutinitas, bahan dengan sumber, dan contoh produk.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "07_konsultasi@42": [
+   {
+    "say": "Pertanyaan lanjutan: sunscreen yang ringan.",
+    "rate": "+0%",
+    "pitch": "+2Hz",
+    "pause": 75
+   }
+  ],
+  "07_konsultasi@55.4": [
+   {
+    "say": "Jawabannya berisi enam tautan produk sunscreen.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 187
+   },
+   {
+    "say": "Tautannya hanya ke toko yang dikenal.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "08_tentang@3": [
+   {
+    "say": "Halaman Tentang menjelaskan delapan langkah, dari foto sampai rekomendasi.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "09a_bahasa@2.2": [
+   {
+    "say": "Tersedia dalam dua bahasa, Indonesia dan Inggris.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "09b_mobile@0": [
+   {
+    "say": "Dan tampilannya pas di layar HP.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 112
+   }
+  ],
+  "resultsDet": [
+   {
+    "say": "Hasil evaluasinya.",
+    "rate": "+0%",
+    "pitch": "+2Hz",
+    "pause": 180
+   },
+   {
+    "say": "Ini tiga run detektor.",
+    "rate": "+0%",
+    "pitch": "+2Hz",
+    "pause": 225
+   },
+   {
+    "say": "Run B yang dipakai: mAP lima puluhnya nol koma tiga tiga sembilan di ACNE nol empat, dan nol koma enam dua tiga di foto web.",
+    "cap": "Run B dipakai: mAP50 0,339 di ACNE04, dan 0,623 di foto web osman.",
+    "rate": "-6%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Keparahan Hayashi: kappa nol koma delapan enam lima.",
+    "cap": "Keparahan Hayashi: QWK 0,865, akurasi grade 0,791.",
+    "rate": "-5%",
+    "pitch": "+0Hz",
+    "pause": 150
+   }
+  ],
+  "resultsTiles": [
+   {
+    "say": "Classifier-nya: makro F satu nol koma enam nol satu, ROC AUC nol koma delapan empat enam.",
+    "cap": "Classifier: macro-F1 0,601 dan ROC-AUC 0,846.",
+    "rate": "-6%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Sistem pakar: sepuluh dari sepuluh skenario sesuai.",
+    "cap": "Sistem pakar: 10 dari 10 skenario sesuai.",
+    "rate": "-4%",
+    "pitch": "+3Hz",
+    "pause": 225
+   },
+   {
+    "say": "Seratus lima puluh tiga unit test, dan empat puluh lima uji end to end, semuanya lolos.",
+    "cap": "153 unit test dan 45 uji end-to-end, lolos semua.",
+    "rate": "-4%",
+    "pitch": "+0Hz",
+    "pause": 150
+   }
+  ],
+  "limits": [
+   {
+    "say": "Recall nodul masih rendah, nol koma tiga nol sembilan.",
+    "cap": "Recall nodul masih rendah: 0,309.",
+    "rate": "-4%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Data didominasi wajah Asia Timur, di studio klinik.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Dan Dermora bukan alat diagnosis medis.",
+    "rate": "-4%",
+    "pitch": "+0Hz",
+    "pause": 150
+   }
+  ],
+  "thanks": [
+   {
+    "say": "Silakan coba aplikasinya; kodenya juga terbuka.",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "pause": 225
+   },
+   {
+    "say": "Hasil Dermora adalah panduan awal, bukan diagnosis medis.",
+    "cap": "Hasil Dermora panduan awal, bukan diagnosis medis.",
+    "rate": "-4%",
+    "pitch": "+0Hz",
+    "pause": 300
+   },
+   {
+    "say": "Terima kasih!",
+    "rate": "+0%",
+    "pitch": "+4Hz",
+    "pause": 150
+   }
+  ]
+ }
+}

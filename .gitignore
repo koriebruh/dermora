@@ -42,3 +42,9 @@ docs/laporan/src/00_meta.local.yaml
 # demo video recordings (scripts/video/record.js); video/SHOTLIST.md stays tracked
 video/raw/
 video/frames/
+
+# Remotion edit (video/remotion): deps, symlinked media, renders
+video/remotion/node_modules/
+video/remotion/public/
+video/remotion/out/
+video/out/
