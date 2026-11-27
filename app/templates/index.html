@@ -21,11 +21,6 @@
         <a href="/analisis" class="btn btn-primary btn-lg">{{ t('nav.cta') }} →</a>
         <a href="#demo" class="btn btn-secondary btn-lg">{{ t('home.cta_demo') }}</a>
       </div>
-      <dl class="rise mt-10 grid max-w-md grid-cols-3 gap-3" style="animation-delay:.32s">
-        <div class="rounded-2xl border-2 border-ink bg-white p-3 text-center"><dt class="text-xs font-bold text-soft">{{ t('home.stat_types') }}</dt><dd class="font-display text-3xl font-bold" data-count="5">5</dd></div>
-        <div class="rounded-2xl border-2 border-ink bg-white p-3 text-center"><dt class="text-xs font-bold text-soft">{{ t('home.stat_rules') }}</dt><dd class="font-display text-3xl font-bold" data-count="38">38</dd></div>
-        <div class="rounded-2xl border-2 border-ink bg-white p-3 text-center"><dt class="text-xs font-bold text-soft">{{ t('home.stat_products') }}</dt><dd class="font-display text-3xl font-bold" data-count="2734">2.734</dd></div>
-      </dl>
     </div>
     <div class="relative mx-auto h-[400px] w-full max-w-md md:h-[470px]" data-tilt>
       <div class="absolute inset-x-4 bottom-0 top-8 rounded-[40px] border-2 border-ink bg-mint-100 shadow-[5px_5px_0_0_#2d2a32]"></div>
@@ -90,7 +85,6 @@
 <section id="cara-pakai" class="sec scroll-mt-16 !pt-0">
   <div class="mx-auto max-w-6xl px-5">
     <div class="reveal sec-head">
-      <p class="eyebrow">{{ ico('kilau') }}{{ t('home.steps_eyebrow') }}</p>
       <h2 class="mt-2 font-display text-4xl font-bold md:text-5xl">{{ t('home.steps_h2') }}</h2>
       <p class="mt-2 text-lg text-soft">{{ t('home.steps_lead') }}</p>
     </div>
@@ -190,13 +184,16 @@
 <section id="kenapa" class="sec">
   <div class="mx-auto max-w-6xl px-5">
     <div class="reveal sec-head">
-      <p class="eyebrow">{{ ico('kilau') }}{{ t('home.why_eyebrow') }}</p>
       <h2 class="mt-2 font-display text-4xl font-bold md:text-5xl">{{ t('home.why_h2') }}</h2>
     </div>
     <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {% for n, icon, bg, tilt in [("1", "hadiah", "bg-butter-100", "tilt-l"), ("2", "gembok", "bg-sky-100", "tilt-r"), ("3", "otak", "bg-bubble-100", "tilt-l"), ("4", "botol", "bg-mint-100", "tilt-r")] %}
+      {% set en = current_lang() == 'en' %}
+      {% for n, icon, bg, tilt, stat in [("1", "hadiah", "bg-butter-100", "tilt-l", ""), ("2", "gembok", "bg-sky-100", "tilt-r", ""), ("3", "otak", "bg-bubble-100", "tilt-l", "38"), ("4", "botol", "bg-mint-100", "tilt-r", "2,734" if en else "2.734")] %}
       <article class="reveal card-ink lift {{ tilt }} {{ bg }} p-6" style="transition-delay: {{ loop.index0 * 80 }}ms">
-        <span class="grid h-16 w-16 place-items-center rounded-2xl border-2 border-ink bg-white"><img src="/static/img/ikon/{{ icon }}.webp" alt="" width="44" height="44" class="h-11 w-11 object-contain" onerror="this.remove()"></span>
+        <div class="flex items-center justify-between gap-3">
+          <span class="grid h-14 w-14 place-items-center rounded-2xl border-2 border-ink bg-white"><img src="/static/img/ikon/{{ icon }}.webp" alt="" width="40" height="40" class="h-10 w-10 object-contain" onerror="this.remove()"></span>
+          {% if stat %}<span class="font-display text-4xl font-bold tabular-nums" aria-hidden="true">{{ stat }}</span>{% endif %}
+        </div>
         <h3 class="mt-4 font-display text-xl font-semibold">{{ t('home.why' ~ n ~ '_t') }}</h3>
         <p class="mt-2 text-soft">{{ t('home.why' ~ n ~ '_b') }}</p>
       </article>
@@ -209,7 +206,6 @@
 <section id="pertanyaan" class="sec scroll-mt-16 !pt-0">
   <div class="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[1fr_1.4fr]">
     <div class="reveal">
-      <p class="eyebrow">{{ ico('chat') }}FAQ</p>
       <h2 class="mt-2 font-display text-4xl font-bold md:text-5xl">{{ t('home.faq_h2') }}</h2>
       <p class="mt-3 text-lg text-soft">{{ t('home.faq_lead') }}</p>
       <img src="/static/img/konsep/maskot-cowo.webp" alt="" width="402" height="900" class="float mt-6 hidden h-72 w-auto md:block">

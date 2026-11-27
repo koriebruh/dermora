@@ -75,17 +75,22 @@ async function checkResult(page, body, label) {
   check('validate: no photo -> message', /foto wajah/i.test(await text(page, '#form-error')));
 
   // ---- camera scan with auto-capture
+  // record in the page whether the hair chip ever turned ✓ (polling innerText from here could miss it)
+  await page.evaluate(() => {
+    window.__sawHair = false;
+    new MutationObserver(() => {
+      if ([...document.querySelectorAll('#cam-checks li')].some((li) => li.textContent.startsWith('✓ Dahi terlihat'))) window.__sawHair = true;
+    }).observe(document.getElementById('cam-live'), { subtree: true, childList: true, characterData: true });
+  });
   await page.click('#cam-open');
   await page.locator('#cam-live').waitFor({ state: 'visible', timeout: 15000 });
-  let sawHairCheck = false, shot = false;
+  let shot = false;
   const t0 = Date.now();
   while (Date.now() - t0 < 60000 && !(await page.locator('#preview-wrap').isVisible())) {
-    const checks = await page.locator('#cam-checks').innerText().catch(() => '');
-    if (/✓ Dahi terlihat/.test(checks)) sawHairCheck = true;  // a real mask said the forehead is clear
     if (!shot && Date.now() - t0 > 2500) { shot = true; await page.screenshot({ path: `${OUT}/02_camera_guide.png` }).catch(() => {}); }
     await page.waitForTimeout(150);
   }
-  check('camera: "Dahi terlihat" passed on a real mask before capture', sawHairCheck);
+  check('camera: "Dahi terlihat" passed on a real mask before capture', await page.evaluate(() => window.__sawHair));  // a real mask said the forehead is clear
   const autoCaptured = await page.locator('#preview-wrap').isVisible();
   check('camera: auto-capture when face fits the oval', autoCaptured, `${((Date.now() - t0) / 1000).toFixed(1)} s`);
   if (!autoCaptured) {

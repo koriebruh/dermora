@@ -343,8 +343,13 @@ function renderOverlay(v, photoUrl) {
 
 // ---------------------------------------------------------------- expert system
 
+// Conclusions under this certainty are folded away: "severe 32%" next to "mild 76%" reads as a contradiction.
+const STRONG_CF = 50;
+
 function renderExpert(e) {
-  fill($('r-conclusions'), e.conclusions.map((c, i) => {
+  const strong = e.conclusions.filter((c) => c.percent >= STRONG_CF);
+  const shown = strong.length ? strong : e.conclusions, weak = strong.length ? e.conclusions.filter((c) => c.percent < STRONG_CF) : [];
+  const conclCard = (c, i) => {
     const card = el('article', 'concl', null, { style: `--d:${0.15 + i * 0.08}s` });
     const top = el('div', 'flex items-start gap-3');
     const head = el('div', 'min-w-0 flex-1');
@@ -361,8 +366,12 @@ function renderExpert(e) {
       card.append(adv);
     }
     return card;
-  }));
+  };
+  fill($('r-conclusions'), shown.map(conclCard));
   if (!e.conclusions.length) fill($('r-conclusions'), [el('p', 'text-sm text-soft', t('js.analisis.noconcl'))]);
+  fill($('r-concl-more'), weak.map(conclCard));
+  $('r-concl-more-n').textContent = `(${weak.length})`;
+  $('r-concl-more-box').hidden = !weak.length;
 
   fill($('r-facts'), Object.entries(e.facts).map(([code, cf]) => {
     const tr = el('tr');
@@ -405,7 +414,10 @@ function ingItem(i, avoid) {
     c.append(ico('peringatan', 'ico mt-0.5 shrink-0'), el('span', '', i.caution));
     li.append(c);
   }
-  li.append(el('p', 'mt-auto break-words pt-3 text-xs text-soft', t('js.analisis.source', { s: i.source })));
+  // the full citation is long: folded under "Source" so the card reads as advice first
+  const src = el('details', 'mt-auto pt-3 text-xs text-soft');
+  src.append(el('summary', 'cursor-pointer font-bold hover:text-ink', t('js.analisis.source_h')), el('p', 'mt-1 break-words', i.source));
+  li.append(src);
   return li;
 }
 

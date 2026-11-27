@@ -41,7 +41,7 @@ const apply = $('#sc-apply'), chipsRow = $('#sc-chips-row'), chips = $('#sc-chip
 const ingRadios = $$('input[name="ingredient"]');
 const ingName = (id) => ingRadios.find((r) => r.value === id)?.nextElementSibling.textContent || id;
 const state = { q: '', category: '', ingredient: '', no_fragrance: false, no_alcohol: false, official_only: false, sort: 'relevance' };
-let page = 1, total = 0, shown = 0, ctrl = null, statsDone = false;
+let page = 1, total = 0, shown = 0, ctrl = null;
 
 // ---------- state <-> URL <-> controls
 function fromURL() {
@@ -167,24 +167,13 @@ function setCounts(d) {
   for (const el of $$('[data-ing-n]')) {
     const n = d.facets.ingredients[el.dataset.ingN] ?? 0, input = el.parentElement.querySelector('input');
     el.textContent = num.format(n);
-    input.disabled = n === 0 && input.value !== state.ingredient;
+    // an ingredient with no product in the current results is hidden, not left greyed out
+    el.parentElement.hidden = n === 0 && input.value !== state.ingredient;
   }
-}
-
-// count-up for the hero stats in the page language (pastel.js' countUp always formats as Indonesian)
-function countUp(el, to) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = num.format(to); return; }
-  const t0 = performance.now();
-  const step = (now) => { const k = Math.min(1, (now - t0) / 1200); el.textContent = num.format(Math.round(to * (1 - (1 - k) ** 3))); if (k < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
 }
 
 function render(d, append) {
   total = d.total;
-  if (!statsDone) {
-    $$('[data-stat]').forEach((el) => countUp(el, d.stats[el.dataset.stat]));
-    statsDone = true;
-  }
   setCounts(d);
   const cards = d.items.map((p, i) => card(p, i));
   if (append) grid.append(...cards); else grid.replaceChildren(...cards);

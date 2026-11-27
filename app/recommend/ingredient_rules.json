@@ -40,7 +40,7 @@
       "source": "AAD_ACNE",
       "caution": "Bisa mengeringkan/perih; mulai 2-3x seminggu. Ekstrak willow bark (salix) bukan salicylic acid murni, jadi efeknya tidak bisa disamakan. 'Ethylhexyl salicylate' adalah filter UV, bukan BHA.",
       "reason_en": "A BHA that helps open clogged pores (comedones) and exfoliates the skin.",
-      "caution_en": "Can dry or sting; start 2-3 times a week. Willow bark (salix) extract is not pure salicylic acid, so its effect cannot be assumed to be the same. 'Ethylhexyl salicylate' is a UV filter, not a BHA."
+      "caution_en": "Can dry or sting; start 2-3 times a week. Willow bark (salix) extract is not pure salicylic acid, so its effect cannot be assumed to be the same. 'Ethylhexyl salicylate' is a UV filter and has no BHA effect."
     },
     "retinoid_otc": {
       "name": "Retinoid bebas (Retinol / Retinal)",
@@ -49,7 +49,7 @@
       "source": "DERMNET_RETINOID",
       "caution": "Pakai malam hari, mulai jarang, wajib tabir surya. Jangan dipakai saat hamil atau merencanakan kehamilan; saat menyusui, tanyakan dokter dulu. Sebagai kehati-hatian, jangan dipakai bersamaan dengan benzoyl peroxide di waktu yang sama.",
       "name_en": "Over-the-counter retinoid (Retinol / Retinal)",
-      "reason_en": "Topical retinoids are first-line for comedones and help texture; retinol/retinal are the retinoids used in cosmetic products, not prescription medicines.",
+      "reason_en": "Topical retinoids are first-line for comedones and help texture; retinol/retinal are the retinoids sold in cosmetic products; prescription retinoids are separate medicines.",
       "caution_en": "Use at night, start infrequently, sunscreen is a must. Do not use while pregnant or planning a pregnancy; if breastfeeding, ask a doctor first. As a precaution, do not apply at the same time as benzoyl peroxide."
     },
     "adapalene": {
@@ -69,7 +69,7 @@
       "source": "SCHULTE2015",
       "caution": "Krim azelaic acid 20% di Indonesia terdaftar di BPOM sebagai obat, sehingga umumnya perlu resep dokter. Potassium azeloyl diglycinate adalah turunan untuk kosmetik, bukan sediaan obat azelaic acid. Bisa terasa gatal/perih di awal.",
       "reason_en": "Antibacterial, mildly anti-comedonal, anti-inflammatory, and helps fade dark marks.",
-      "caution_en": "In Indonesia, azelaic acid 20% cream is registered with BPOM as a medicine, so it usually needs a doctor's prescription. Potassium azeloyl diglycinate is a cosmetic derivative, not the medicinal azelaic acid preparation. May itch/sting at first."
+      "caution_en": "In Indonesia, azelaic acid 20% cream is registered with BPOM as a medicine, so it usually needs a doctor's prescription. Potassium azeloyl diglycinate is a cosmetic derivative and differs from the medicinal azelaic acid preparation. May itch/sting at first."
     },
     "benzoyl_peroxide": {
       "name": "Benzoyl Peroxide (BPO)",
@@ -213,7 +213,7 @@
       "caution": "Fatty alcohol (cetyl, cetearyl, stearyl, behenyl alcohol) adalah pelembut, bukan pengering, dan tidak dihitung. Benzyl/phenethyl alcohol adalah pengawet dalam kadar rendah, juga tidak dihitung (benzyl alcohol masuk daftar alergen pewangi untuk kulit sensitif).",
       "name_en": "Drying alcohol (alcohol / alcohol denat / ethanol)",
       "reason_en": "Ethanol (simple alcohol) applied to the skin can cause irritation or contact dermatitis, so sensitive/dry skin is better off avoiding it.",
-      "caution_en": "Fatty alcohols (cetyl, cetearyl, stearyl, behenyl alcohol) are emollients, not drying, and are not counted. Benzyl/phenethyl alcohol are low-level preservatives and are not counted either (benzyl alcohol is on the fragrance allergen list for sensitive skin)."
+      "caution_en": "Fatty alcohols (cetyl, cetearyl, stearyl, behenyl alcohol) are emollients that don't dry the skin, so they are not counted. Benzyl/phenethyl alcohol are low-level preservatives and are not counted either (benzyl alcohol is on the fragrance allergen list for sensitive skin)."
     },
     "retinoids_all": {
       "name": "Semua retinoid (retinol, retinal, retinyl ester, tretinoin, adapalene)",
@@ -242,7 +242,7 @@
       "source": "RUBENSTEIN2014",
       "caution": "Daftar sengaja dibuat pendek dan konservatif; hanya berlaku bila ada dugaan fungal acne.",
       "name_en": "Certain oils/fatty-acid esters (suspected fungal acne)",
-      "reason_en": "Malassezia needs lipids (C12-C14 fatty acids, sebum triglycerides) to grow. Avoiding these oils/esters is a precaution (heuristic), not a standard clinical rule.",
+      "reason_en": "Malassezia needs lipids (C12-C14 fatty acids, sebum triglycerides) to grow. Avoiding these oils/esters is a precaution (heuristic) and is not a standard clinical rule.",
       "caution_en": "The list is deliberately short and conservative; it only applies when fungal acne is suspected."
     }
   },
@@ -311,7 +311,7 @@
 
     {"id": "RA01", "always": true, "source": "AAD_ACNE",
      "recommend": {"sunscreen": 0.4},
-     "notes": ["Hasil ini adalah prototipe akademik, bukan diagnosis atau resep medis. Konsultasikan ke dokter kulit bila jerawat tidak membaik dalam 6-8 minggu."],
-     "notes_en": ["This result comes from an academic prototype and is not a medical diagnosis or prescription. See a dermatologist if your acne does not improve within 6-8 weeks."]}
+     "notes": ["Hasil ini panduan awal, bukan diagnosis atau resep medis. Konsultasikan ke dokter kulit bila jerawat tidak membaik dalam 6-8 minggu."],
+     "notes_en": ["This result is a first guide, not a medical diagnosis or prescription. See a dermatologist if your acne does not improve within 6-8 weeks."]}
   ]
 }

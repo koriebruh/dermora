@@ -40,11 +40,6 @@
         <a href="#cara-kerja" class="btn btn-primary btn-lg">{{ t('tentang.cta_how') }} <span aria-hidden="true">↓</span></a>
         <a href="#angka" class="btn btn-secondary btn-lg">{{ t('tentang.cta_numbers') }}</a>
       </div>
-      <ul class="rise pg-vps mt-9" style="animation-delay:.32s">
-        {% for icon, k in [("gembok", "vp1"), ("perisai", "vp2"), ("clipboard", "vp3")] %}
-        <li>{{ ico(icon, 36, 'pg-vp-ico') }}<p><b>{{ t('tentang.' ~ k ~ '_t') }}</b><span>{{ t('tentang.' ~ k ~ '_b') }}</span></p></li>
-        {% endfor %}
-      </ul>
     </div>
     <div class="relative mx-auto w-full max-w-md" data-tilt>
       <div class="pg-hero-pic tilt-l aspect-square bg-butter-100">

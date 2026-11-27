@@ -23,7 +23,9 @@ body { background-color: var(--cream); }
 .card-ink { border-radius: 28px; border: 2px solid var(--ink); background: #fff; box-shadow: 5px 5px 0 0 var(--ink); }
 .lift { transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
 .lift:hover { transform: translateY(-4px); }
-.tilt-l { transform: rotate(-1.2deg); } .tilt-r { transform: rotate(1.2deg); }
+/* cards stand straight so their text stays crisp; the sticker tilt is a hover reply (rotate, so .lift's transform still applies) */
+.tilt-l, .tilt-r { transition: rotate .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease); }
+.tilt-l:hover { rotate: -1.2deg; } .tilt-r:hover { rotate: 1.2deg; }
 .sticker { transition: transform .25s var(--ease); } .sticker:hover { transform: rotate(-3deg) scale(1.04); }
 .sticker:hover img.wobble { animation: wobble .6s ease-in-out; }
 

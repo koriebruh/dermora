@@ -14,7 +14,7 @@
 .sc-search:focus-within { outline: 3px solid #5bb4f5; outline-offset: 3px; color: #2d2a32; }
 .sc-search input { flex: 1; min-width: 0; height: 42px; border: 0; background: transparent; font-weight: 700; color: #2d2a32; outline: none; }
 .sc-search input::placeholder { color: #8d8794; font-weight: 600; }
-@media (min-width: 1024px) { .sc-search { flex: 0 1 236px; } }
+@media (min-width: 1024px) { .sc-search { flex: 0 1 300px; } }
 
 /* outlined pill button (mobile "Filter") with an active-count dot */
 .sc-btn { display: inline-flex; flex: none; align-items: center; gap: .4rem; min-height: 46px; padding: .3rem 1rem .3rem .75rem; border: 2px solid #2d2a32; border-radius: 999px;

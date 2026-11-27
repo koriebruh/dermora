@@ -77,8 +77,8 @@ def conclusion_name(code: str) -> str:
 
 
 DISCLAIMER = {
-    "id": "Hasil ini adalah prototipe akademik dan bukan diagnosis medis. Konsultasikan ke dokter kulit untuk penanganan.",
-    "en": "This result comes from an academic prototype and is not a medical diagnosis. "
+    "id": "Hasil ini panduan awal, bukan diagnosis medis. Konsultasikan ke dokter kulit untuk penanganan.",
+    "en": "This result is a first guide, not a medical diagnosis. "
           "See a dermatologist for treatment.",
 }
 

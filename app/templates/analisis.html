@@ -72,7 +72,6 @@
         <div class="step-head">
           <span class="step-badge bg-mint-300">1</span>
           <div class="min-w-0">
-            <p class="hand-note text-mint-700">{{ t('analisis.photo.note') }}</p>
             <h2 id="h-foto" class="font-display text-2xl font-semibold leading-tight md:text-3xl">{{ t('analisis.photo.h') }}</h2>
           </div>
           <img src="{{ K }}langkah-1.webp" alt="" width="64" height="64" class="ml-auto h-14 w-14 object-contain md:h-16 md:w-16" onerror="{{ HIDE }}">
@@ -146,7 +145,6 @@
         <div class="step-head">
           <span class="step-badge bg-peach-300">2</span>
           <div class="min-w-0">
-            <p class="hand-note text-peach-700">{{ t('analisis.q.note') }}</p>
             <h2 id="h-q" class="font-display text-2xl font-semibold leading-tight md:text-3xl">{{ t('analisis.q.h') }}</h2>
           </div>
           <img src="{{ K }}langkah-2.webp" alt="" width="64" height="64" class="ml-auto h-14 w-14 object-contain md:h-16 md:w-16" onerror="{{ HIDE }}">
@@ -273,25 +271,7 @@
         </div>
       </section>
 
-      <!-- 3. expert system -->
-      <section class="sec band band-mint bg-dots" aria-labelledby="h-expert">
-        <div class="wave wave-top" style="--wave:#f1fbf6" aria-hidden="true"></div>
-        <span class="sparkle" style="right:5%;top:6%" aria-hidden="true"></span>
-        <div class="res-head"><span class="sec-icon bg-peach-300"><img src="{{ I }}otak.webp" alt="" width="40" height="40" onerror="this.onerror=null;this.src='{{ K }}langkah-2.webp'"></span>
-          <div><p class="eyebrow">{{ t('analisis.ex.eyebrow') }}</p><h3 id="h-expert" class="sec-title">{{ t('analisis.ex.h') }}</h3><p class="sec-sub">{{ t('analisis.ex.sub') }}</p></div></div>
-        <p class="formula">{{ t('analisis.ex.formula') }}
-          CF<sub>{{ t('analisis.ex.combined') }}</sub> = CF<sub>1</sub> + CF<sub>2</sub> &times; (1 &minus; CF<sub>1</sub>).</p>
-        <h4 class="sub-title">{{ t('analisis.ex.conclusions') }}</h4>
-        <div id="r-conclusions" class="mt-3 grid gap-4 md:grid-cols-2"></div>
-        <h4 class="sub-title">{{ t('analisis.ex.facts') }}</h4>
-        <div class="table-wrap"><table class="tbl"><thead><tr><th scope="col">{{ t('analisis.ex.th.code') }}</th><th scope="col">{{ t('analisis.ex.th.fact') }}</th><th scope="col">CF</th></tr></thead><tbody id="r-facts"></tbody></table></div>
-        <h4 class="sub-title">{{ t('analisis.ex.rules') }}</h4>
-        <div class="table-wrap"><table class="tbl"><thead><tr><th scope="col">ID</th><th scope="col">{{ t('analisis.ex.th.rule') }}</th><th scope="col">{{ t('analisis.ex.th.pcf') }}</th><th scope="col">{{ t('analisis.ex.th.rcf') }}</th><th scope="col">{{ t('analisis.ex.th.res') }}</th><th scope="col">{{ t('analisis.ex.th.src') }}</th></tr></thead><tbody id="r-rules"></tbody></table></div>
-        <details class="trace-box mt-6"><summary class="cursor-pointer rounded font-display text-lg font-semibold">{{ ico('clipboard', 24) }}{{ t('analisis.ex.trace') }} <span id="r-trace-n" class="text-sm font-normal text-soft"></span></summary><ol id="r-trace" class="timeline mt-4"></ol></details>
-        <div class="wave wave-bottom" style="--wave:#f1fbf6" aria-hidden="true"></div>
-      </section>
-
-      <!-- 4. recommendation -->
+      <!-- 3. recommendation: what to do comes before the reasoning -->
       <section class="sec band bg-doodle rec-band" aria-labelledby="h-rec">
         <span class="sparkle" style="right:5%;top:4%" aria-hidden="true"></span>
         <div class="res-head"><span class="sec-icon bg-mint-300"><img src="{{ K }}kat-treatment.webp" alt="" width="40" height="40" onerror="{{ HIDE }}"></span>
@@ -313,6 +293,27 @@
             <p class="mt-2 break-words text-xs text-soft">{{ t('analisis.model') }} <span id="r-model"></span></p>
           </div>
         </div>
+      </section>
+
+      <!-- 4. expert system (why), after what to do -->
+      <section class="sec band band-mint bg-dots" aria-labelledby="h-expert">
+        <div class="wave wave-top" style="--wave:#f1fbf6" aria-hidden="true"></div>
+        <span class="sparkle" style="right:5%;top:6%" aria-hidden="true"></span>
+        <div class="res-head"><span class="sec-icon bg-peach-300"><img src="{{ I }}otak.webp" alt="" width="40" height="40" onerror="this.onerror=null;this.src='{{ K }}langkah-2.webp'"></span>
+          <div><p class="eyebrow">{{ t('analisis.ex.eyebrow') }}</p><h3 id="h-expert" class="sec-title">{{ t('analisis.ex.h') }}</h3><p class="sec-sub">{{ t('analisis.ex.sub') }}</p></div></div>
+        <p class="formula">{{ t('analisis.ex.formula') }}
+          CF<sub>{{ t('analisis.ex.combined') }}</sub> = CF<sub>1</sub> + CF<sub>2</sub> &times; (1 &minus; CF<sub>1</sub>).</p>
+        <h4 class="sub-title">{{ t('analisis.ex.conclusions') }}</h4>
+        <div id="r-conclusions" class="mt-3 grid gap-4 md:grid-cols-2"></div>
+        <details id="r-concl-more-box" class="trace-box mt-4" hidden><summary class="cursor-pointer rounded font-display text-lg font-semibold">{{ t('analisis.ex.more') }} <span id="r-concl-more-n" class="text-sm font-normal text-soft"></span></summary><div id="r-concl-more" class="mt-4 grid gap-4 md:grid-cols-2"></div></details>
+        <details class="trace-box tech-box mt-8"><summary class="cursor-pointer rounded font-display text-lg font-semibold">{{ ico('clipboard', 24) }}{{ t('analisis.ex.tech') }}</summary>
+        <h4 class="sub-title">{{ t('analisis.ex.facts') }}</h4>
+        <div class="table-wrap"><table class="tbl"><thead><tr><th scope="col">{{ t('analisis.ex.th.code') }}</th><th scope="col">{{ t('analisis.ex.th.fact') }}</th><th scope="col">CF</th></tr></thead><tbody id="r-facts"></tbody></table></div>
+        <h4 class="sub-title">{{ t('analisis.ex.rules') }}</h4>
+        <div class="table-wrap"><table class="tbl"><thead><tr><th scope="col">ID</th><th scope="col">{{ t('analisis.ex.th.rule') }}</th><th scope="col">{{ t('analisis.ex.th.pcf') }}</th><th scope="col">{{ t('analisis.ex.th.rcf') }}</th><th scope="col">{{ t('analisis.ex.th.res') }}</th><th scope="col">{{ t('analisis.ex.th.src') }}</th></tr></thead><tbody id="r-rules"></tbody></table></div>
+        <details class="trace-box mt-6" open><summary class="cursor-pointer rounded font-display text-lg font-semibold">{{ ico('clipboard', 24) }}{{ t('analisis.ex.trace') }} <span id="r-trace-n" class="text-sm font-normal text-soft"></span></summary><ol id="r-trace" class="timeline mt-4"></ol></details>
+        </details>
+        <div class="wave wave-bottom" style="--wave:#f1fbf6" aria-hidden="true"></div>
       </section>
     </div>
   </div>

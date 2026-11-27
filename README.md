@@ -576,6 +576,14 @@ lalu badge tepercaya, lalu yang termurah. Di kartu produk ditampilkan maksimal 6
 
 ---
 
+### Performa dan perawatan data
+
+- **CSS:** Tailwind di-build jadi file statis `app/static/css/tw.css` (sekitar 6 KB setelah gzip), bukan Play CDN yang mengompilasi di browser. Setelah menambah class Tailwind baru di template atau JS, jalankan `scripts/build_css.sh` (butuh Node).
+- **Server:** respons HTML/JSON dikompresi gzip. Gambar dan model di-cache browser satu hari, sedangkan CSS/JS divalidasi ulang lewat ETag supaya perubahan langsung terlihat.
+- **Gambar:** ilustrasi di-encode ulang (sekitar 22% lebih kecil). Foto produk BeautyHaul memakai thumbnail 400 px dan otomatis kembali ke 800 px bila versi kecilnya tidak ada.
+- **Database:** sudah ada index di `products` (`product_id`, `category`, `lower(brand)`, GIN `ingredients`) dan di `product_links.product_id`. Semua endpoint API menjawab di bawah 20 ms secara lokal.
+- **Foto produk mati:** toko kadang menghapus thumbnail lama. Jalankan `uv run python scripts/check_product_images.py` untuk mengecek, dan tambahkan `--apply` untuk mengosongkan URL yang sudah mati, supaya katalog tetap menampilkan produk berfoto lebih dulu. Restart server setelahnya karena katalog di-cache per proses.
+
 ## Langkah berikutnya
 
 1. Setel ambang cek kamera (`LIMITS` di `app/static/js/face.js`) di webcam asli.

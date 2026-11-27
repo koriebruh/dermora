@@ -67,12 +67,6 @@
         <a href="#masalah" class="btn btn-primary btn-lg">{{ t('bahan.cta_find') }} <span aria-hidden="true">↓</span></a>
         <a href="/analisis" class="btn btn-secondary btn-lg">{{ ico('kaca-pembesar', 24) }}{{ t('bahan.cta_analyze') }}</a>
       </div>
-      {% set n_src = kb.sources|reject('equalto', 'GENERAL')|list|length %}
-      <dl class="rise mt-9 grid max-w-md grid-cols-3 gap-3" style="animation-delay:.32s">
-        {% for n, k in [(ACTIVE|length, 'stat_active'), (AVOID|length, 'stat_avoid'), (n_src, 'stat_sources')] %}
-        <div class="pg-kpi"><dt>{{ t('bahan.' ~ k) }}</dt><dd data-count="{{ n }}">{{ n }}</dd></div>
-        {% endfor %}
-      </dl>
     </div>
     <div class="relative mx-auto w-full max-w-md" data-tilt>
       <div class="pg-hero-pic tilt-r aspect-square bg-mint-100">

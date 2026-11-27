@@ -24,11 +24,6 @@
         <button type="button" class="sc-quick" data-pick="{{ id }}">{{ ico(icon, 22, 'h-[22px] w-[22px]') }}{{ NAMES[id] }}</button>
         {% endfor %}
       </div>
-      <dl id="sc-stats" class="rise mt-8 grid max-w-md grid-cols-3 gap-3" style="animation-delay:.32s">
-        {% for k, label in [("products", 'stat_products'), ("verified_links", 'stat_links'), ("brands", 'stat_brands')] %}
-        <div class="pg-kpi"><dt>{{ t('skincare.' ~ label) }}</dt><dd data-stat="{{ k }}">…</dd></div>
-        {% endfor %}
-      </dl>
     </div>
     <div class="relative mx-auto h-[340px] w-full max-w-md md:h-[440px]" data-tilt>
       <div class="absolute inset-x-4 bottom-0 top-8 rounded-[40px] border-2 border-ink bg-mint-100 shadow-[5px_5px_0_0_#2d2a32]"></div>
