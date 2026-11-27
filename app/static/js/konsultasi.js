@@ -46,11 +46,15 @@ function md(text) {
   }).join('');
 }
 
+// One chat row; assistant rows carry Dr. Lumi's avatar (CSS hides it on consecutive assistant rows). Returns the bubble.
 function bubble(kind, html) {
+  const row = document.createElement('div');
+  row.className = `row row--${kind}`;
+  if (kind === 'ai') row.innerHTML = '<img class="ava" src="/static/img/konsep/logo.webp" alt="" width="36" height="36">';
   const d = document.createElement('div');
   d.className = `msg msg--${kind}`;
   d.innerHTML = html;          // html is always produced by md()/esc() above
-  log.append(d); log.scrollTop = log.scrollHeight;
+  row.append(d); log.append(row); log.scrollTop = log.scrollHeight;
   return d;
 }
 
@@ -61,7 +65,7 @@ async function ask(text) {
   history.push({ role: 'user', content: text.slice(0, 1500) });
   input.value = ''; input.style.height = '';
   send.disabled = true;
-  const typing = bubble('ai', `<span class="typing" aria-label="${esc(t('js.konsul.typing'))}"><span></span><span></span><span></span></span>`);
+  const typing = bubble('ai', `<span class="typing" aria-hidden="true"><span></span><span></span><span></span></span><span class="typing-label">${esc(t('js.konsul.typing'))}</span>`);
   try {
     const body = { messages: history.slice(-15), lang: LANG };   // odd window: always starts with a user turn
     if (analysis && $('c-use').checked) body.analysis = analysis;
@@ -89,14 +93,14 @@ input.addEventListener('input', () => { input.style.height = 'auto'; input.style
 document.querySelectorAll('.qchip').forEach((b) => b.addEventListener('click', () => ask(b.textContent)));
 $('c-clear').addEventListener('click', () => {
   history.length = 0;
-  [...log.children].slice(1).forEach((n) => n.remove());
+  [...log.children].slice(1).forEach((n) => n.remove());   // keep the intro card
   $('c-tools').textContent = '';
 });
 
+const status = (key, state) => { $('c-status').textContent = t(key); $('c-status').dataset.state = state; };
 fetch('/api/consult/status').then((r) => r.json()).then((s) => {
-  $('c-status').textContent = s.available ? t('js.konsul.online') : t('js.konsul.off');
-  $('c-status').className = `text-xs font-bold ${s.available ? 'text-mint-700' : 'text-bubble-700'}`;
+  status(s.available ? 'js.konsul.online' : 'js.konsul.off', s.available ? 'on' : 'off');
   if (!s.available) { send.disabled = true; input.disabled = true; }
-}).catch(() => { $('c-status').textContent = t('js.konsul.noconn'); });
+}).catch(() => status('js.konsul.noconn', 'off'));
 
 if (new URLSearchParams(location.search).get('pakai') === 'hasil' && analysis) ask(t('js.konsul.auto'));
