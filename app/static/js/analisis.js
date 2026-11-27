@@ -73,6 +73,14 @@ function fitUpload(src) {
   return c;
 }
 
+// Show the photo at once while face detection runs (can take seconds on slow devices), never an empty frame.
+function showPending(canvas) {
+  $('preview').src = canvas.toDataURL('image/jpeg', 0.8);
+  $('preview-note').textContent = t('js.analisis.detecting');
+  $('preview-note').className = 'mt-2 rounded-2xl bg-sky-100 px-3 py-2 text-sm font-bold text-sky-700';
+  $('preview-wrap').classList.remove('hidden');
+}
+
 async function finishStill(canvas) {
   canvas = fitUpload(canvas);
   let res = { faces: 0, points: null }, failed = false;
@@ -105,9 +113,10 @@ $('file').addEventListener('change', async (e) => {
   }
   if (Math.min(bmp.width, bmp.height) < MIN_SIDE) return showFormError(t('js.analisis.err.small', { min: MIN_SIDE }));
   showFormError('');
-  $('preview-note').textContent = t('js.analisis.detecting');
   // Re-encode via canvas: same orientation as the landmarks, and EXIF/GPS metadata is stripped.
-  await finishStill(toCanvas(bmp, bmp.width, bmp.height));
+  const canvas = toCanvas(bmp, bmp.width, bmp.height);
+  showPending(canvas);
+  await finishStill(canvas);
   bmp.close();
 });
 
@@ -217,8 +226,7 @@ async function capture() {
   // Un-mirrored full-resolution frame; landmarks are recomputed on this exact frame (IMAGE mode).
   const canvas = toCanvas(video, video.videoWidth, video.videoHeight);
   stopCamera();
-  $('preview-note').textContent = t('js.analisis.detecting');
-  $('preview-wrap').classList.remove('hidden');
+  showPending(canvas);
   await finishStill(canvas);
   capturing = false;
   $('preview-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
