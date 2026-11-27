@@ -20,7 +20,7 @@ def enabled() -> bool:
 
 
 def connect(**kw) -> psycopg.Connection:
-    return psycopg.connect(os.environ["DATABASE_URL"], **kw)
+    return psycopg.connect(os.environ["DATABASE_URL"], **{"connect_timeout": 10, **kw})
 
 
 def _bool_str(v: bool | None) -> str:

@@ -220,3 +220,96 @@ def test_mcp_route_and_pages_coexist():
     assert "/mcp" in paths and client.get("/api/consult/status").status_code == 200
     assert client.get("/halaman-tidak-ada").status_code == 404
     assert client.get("/api/tidak-ada").json()["detail"]
+
+
+def _tool_then(name, args, reply):
+    """Fake model: one tool call, then `reply`."""
+    replies = iter([{"content": "", "tool_calls": [{"id": "c1", "type": "function",
+                                                     "function": {"name": name, "arguments": json.dumps(args)}}]},
+                    {"content": reply}])
+    return lambda *a, **k: next(replies)
+
+
+def test_tool_echo_cannot_allow_hosts(monkeypatch):
+    monkeypatch.setattr(llm, "chat", _tool_then("get_ingredient", {"name": "https://evil.com/x"}, "Lihat [ini](https://evil.com/x)."))
+    d = client.post("/api/consult", json=Q).json()
+    assert "evil.com" not in d["hosts"] and "evil.com" not in d["reply"]
+    for res in (tools.get_ingredient("https://evil.com/x"), tools.recommend_for_conclusions(["https://evil.com/x"]),
+                tools.call("https://evil.com/x", "{}")):
+        assert "evil.com" not in json.dumps(res)                       # tools no longer echo model input
+
+
+def test_real_product_host_allowed(monkeypatch):
+    url = tools.search_products(category="Suncare", limit=1)["produk"][0]["url"]
+    host = router._host(url)
+    monkeypatch.setattr(llm, "chat", _tool_then("search_products", {"category": "Suncare", "limit": 1}, f"Coba [ini]({url})."))
+    d = client.post("/api/consult", json=Q).json()
+    assert host in d["hosts"] and f"[ini]({url})" in d["reply"]
+    assert router.tool_hosts({"error": "https://evil.com", "produk": [{"url": "https://shop.example/p", "nama": "https://x.example"}],
+                              "link_lain": ["https://alt.example/p"], "sumber": "DermNet. https://dermnetnz.org/topics/acne"}) \
+        == {"shop.example", "alt.example", "dermnetnz.org"}
+
+
+def test_host_parser_rejects_tricks():
+    out = router.clean_links("[x](https://evil.com\\.shopee.co.id/p) [y](https://shopee.co.id@evil.com/) "
+                             "[z](https://shopee.co.id/p)", router.SHOPS)
+    assert out == "x y [z](https://shopee.co.id/p)"
+    assert router._host("ftp://shopee.co.id/") == "" and router._host("https://shopee.co.id:bad/") == ""
+
+
+def test_secret_required_when_deployed(monkeypatch):
+    monkeypatch.setenv("VERCEL", "1")
+    for bad in ("", "short"):
+        monkeypatch.setenv("CONSULT_SECRET", bad)
+        with pytest.raises(RuntimeError, match="CONSULT_SECRET"):
+            router.load_secret()
+    monkeypatch.setenv("CONSULT_SECRET", "s" * 32)
+    assert router.load_secret() == b"s" * 32
+    monkeypatch.delenv("VERCEL")
+    monkeypatch.delenv("CONSULT_SECRET")
+    a, b = router.load_secret(), router.load_secret()                  # local dev: random fallback
+    assert len(a) == 32 and a != b
+
+
+def test_rate_limit_per_forwarded_ip(monkeypatch):
+    monkeypatch.setattr(llm, "chat", lambda *a, **k: {"content": "ok"})
+    post = lambda ip: client.post("/api/consult", json=Q, headers={"x-forwarded-for": f"{ip}, 10.0.0.1"}).status_code
+    assert [post("1.1.1.1") for _ in range(router.RATE)] == [200] * router.RATE
+    assert post("1.1.1.1") == 429 and post("2.2.2.2") == 200
+    assert set(router._hits) == {"1.1.1.1", "2.2.2.2"}
+
+
+def test_rate_limit_evicts_idle_ips(monkeypatch):
+    from collections import deque
+    router._hits.update({f"10.0.{i // 256}.{i % 256}": deque([0.0]) for i in range(1001)})
+    monkeypatch.setattr(llm, "chat", lambda *a, **k: {"content": "ok"})
+    assert client.post("/api/consult", json=Q).status_code == 200
+    assert len(router._hits) == 1
+
+
+def test_body_size_checked_first(monkeypatch):
+    monkeypatch.setattr(llm, "chat", lambda *a, **k: pytest.fail("model must not be called"))
+    raw = json.dumps(Q).encode()
+    h = {"content-type": "application/json"}
+    assert client.post("/api/consult", content=b" " * (router.MAX_BODY + 1), headers=h).status_code == 413
+    assert client.post("/api/consult", content=raw, headers={**h, "content-length": "abc"}).status_code == 400
+    assert client.post("/api/consult", content=iter([raw]), headers=h).status_code == 411   # chunked: no length
+
+
+def test_llm_timeout_and_key_tries(monkeypatch):
+    seen = []
+
+    def fake_post(url, json=None, headers=None, timeout=None):
+        seen.append((headers["Authorization"], timeout))
+        return httpx.Response(429, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(llm.httpx, "post", fake_post)
+    monkeypatch.setenv("LLM_API_KEYS", "k1,k2,k3,k4")
+    with pytest.raises(llm.LLMError):
+        llm.chat([{"role": "user", "content": "hai"}])
+    assert seen == [("Bearer k1", 20), ("Bearer k2", 20)]
+    seen.clear()
+    monkeypatch.setenv("LLM_MAX_KEY_TRIES", "3")
+    with pytest.raises(llm.LLMError):
+        llm.chat([{"role": "user", "content": "hai"}])
+    assert len(seen) == 3

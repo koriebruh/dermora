@@ -153,7 +153,6 @@ export function toCanvas(src, w, h) {
   return c;
 }
 
-export const canvasToJpeg = (c) => new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.92));
 
 // ---------------------------------------------------------------- quality checks
 

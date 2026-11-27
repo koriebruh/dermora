@@ -1,14 +1,16 @@
 // /analisis page: photo input (camera scan or upload), questionnaire, submit, result.
 import {
-  HAIR_MAX, canvasToJpeg, detectStill, evaluate, foreheadHair, getLandmarker, getSegmenter, maskToPng, ovalFor,
+  HAIR_MAX, detectStill, evaluate, foreheadHair, getLandmarker, getSegmenter, maskToPng, ovalFor,
   segmentFrame, segmentStill, toCanvas,
 } from './face.js';
 import { render } from './result.js';
 import { t, LANG } from './pastel.js';
 
 const $ = (id) => document.getElementById(id);
-const MAX_BYTES = 10 * 1024 * 1024;
+const MAX_BYTES = 10 * 1024 * 1024;  // original file; what is uploaded is the re-encoded JPEG below
 const MIN_SIDE = 256;
+const UPLOAD_SIDE = 1600;  // long side of the uploaded JPEG: keeps it far under Vercel's 4.5 MB request limit
+const UPLOAD_QUALITY = 0.85;
 const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const BOOL_FIELDS = ['sensitive', 'pain', 'itchy', 'uniform_small_bumps', 'dark_marks', 'scars', 'menstrual_flare',
   'pregnant_or_breastfeeding', 'avoid_fragrance', 'avoid_alcohol'];
@@ -60,13 +62,25 @@ function setPhoto(blob, landmarks, note, warn = false, seg = null) {
   updateSteps();
 }
 
+/** Downscale so the long side <= UPLOAD_SIDE (short side never below MIN_SIDE). Same canvas for landmarks,
+ * mask and the JPEG, so the normalized points still line up. */
+function fitUpload(src) {
+  const s = Math.min(1, Math.max(UPLOAD_SIDE / Math.max(src.width, src.height), MIN_SIDE / Math.min(src.width, src.height)));
+  if (s === 1) return src;
+  const c = document.createElement('canvas');
+  c.width = Math.round(src.width * s); c.height = Math.round(src.height * s);
+  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+  return c;
+}
+
 async function finishStill(canvas) {
+  canvas = fitUpload(canvas);
   let res = { faces: 0, points: null }, failed = false;
   // Landmarks (zones, face crop) and the hair/skin mask (drops boxes on hair) of the exact photo sent.
   const [lm, mask] = await Promise.allSettled([detectStill(canvas), segmentStill(canvas)]);
   if (lm.status === 'fulfilled') res = lm.value; else failed = true;
   const seg = mask.status === 'fulfilled' ? await maskToPng(mask.value) : null;
-  const blob = await canvasToJpeg(canvas);
+  const blob = await new Promise((ok) => canvas.toBlob(ok, 'image/jpeg', UPLOAD_QUALITY));  // canvas re-encode = no EXIF
   if (failed) setPhoto(blob, null, t('js.analisis.note.lm_fail'), true, seg);
   else if (res.faces === 1 && seg && foreheadHair(mask.value, res.points) > HAIR_MAX) {
     setPhoto(blob, res.points, t('js.analisis.note.hair'), true, seg);

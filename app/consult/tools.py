@@ -35,7 +35,7 @@ def get_ingredient(name: str) -> dict:
                     "dianjurkan_untuk": sorted({CONCLUSIONS[c][1] for c in rec_for if c in CONCLUSIONS}),
                     "dihindari_untuk": sorted({CONCLUSIONS[c][1] for c in avoid_for if c in CONCLUSIONS}),
                     "sumber": rules["sources"].get(ing.get("source", ""), ing.get("source", ""))}
-    return {"error": f"bahan '{name}' tidak ada di kamus", "bahan_tersedia": [i["name"] for i in rules["ingredients"].values()]}
+    return {"error": "bahan tidak ada di kamus", "bahan_tersedia": [i["name"] for i in rules["ingredients"].values()]}
 
 
 def search_products(query: str = "", ingredient: str = "", category: str = "", no_fragrance: bool = False, limit: int = 5) -> dict:
@@ -90,7 +90,7 @@ def recommend_for_conclusions(codes: list[str], percents: list[float] | None = N
     codes = [str(c).strip().upper() for c in codes][:13]
     bad = [c for c in codes if c not in CONCLUSIONS]
     if bad or not codes:
-        return {"error": f"kode tidak dikenal: {bad}", "kode_tersedia": {k: v[1] for k, v in CONCLUSIONS.items()}}
+        return {"error": "kode tidak dikenal", "kode_tersedia": {k: v[1] for k, v in CONCLUSIONS.items()}}
     pct = [max(0.0, min(100.0, float(p))) for p in (percents or [])] + [100.0] * len(codes)
     concl = [Conclusion(code=c, name=conclusion_name(c), category=CONCLUSIONS[c][2], cf=p / 100, percent=p, description="")
              for c, p in zip(codes, pct)]
@@ -139,7 +139,7 @@ FUNCS = {"get_ingredient": get_ingredient, "search_products": search_products, "
 def call(name: str, arguments: str) -> dict:
     fn = FUNCS.get(name)
     if fn is None:
-        return {"error": f"tool {name} tidak ada"}
+        return {"error": "tool tidak ada"}
     try:
         args = json.loads(arguments or "{}")
         return fn(**{k: v for k, v in args.items() if k in fn.__code__.co_varnames})

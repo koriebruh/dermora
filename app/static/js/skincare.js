@@ -4,6 +4,7 @@
 import { t, LANG, shopLogo, thumbChain } from '/static/js/pastel.js';
 
 const IMG = '/static/img/konsep/';
+const safeUrl = (u) => (typeof u === 'string' && /^https?:\/\//i.test(u) ? u : null);  // DB links: no javascript:/data:
 const PER_PAGE = 24;
 const LOCALE = LANG === 'en' ? 'en-US' : 'id-ID';
 const CATS = {   // dataset category -> [icon, tile colour]; label = js.skincare.cat.<key>
@@ -154,7 +155,7 @@ function card(p, i) {
   const official = p.links.some((l) => l.verified && (l.marketplace === 'tokopedia' || l.marketplace === 'blibli'));
   const chips = p.matched_ingredients.slice(0, 3);
   const extra = p.matched_ingredients.length - chips.length;
-  const links = p.links.slice(0, 3);
+  const links = p.links.filter((l) => safeUrl(l.url)).slice(0, 3);
   return h('article', { class: 'card-ink sc-card sc-in', style: `--i:${i % PER_PAGE}`, 'data-card': p.product_id },
     h('div', { class: 'sc-tile', style: `--tile:${cat[2]}` },
       productImage(p, cat),
@@ -278,7 +279,7 @@ mobile.addEventListener('change', () => setSheet(false));
 const dlg = $('#sc-dlg'), dlgBody = $('#sc-dlg-body');
 let opener = null, dctrl = null;
 const fmtDate = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' });
-const ext = (href, label) => h('a', { href, target: '_blank', rel: 'noopener noreferrer', class: 'sc-ext' }, label,
+const ext = (href, label) => safeUrl(href) && h('a', { href, target: '_blank', rel: 'noopener noreferrer', class: 'sc-ext' }, label,
   h('span', { 'aria-hidden': 'true', text: ' ↗' }), h('span', { class: 'sr-only', text: ` ${t('js.skincare.new_tab')}` }));
 const sec = (title, ...kids) => h('section', { class: 'sc-dsec' }, h('h3', { class: 'sc-dh', text: title }), ...kids);
 
@@ -293,6 +294,7 @@ function markRow(ok, title, lines, link, logo) {
 
 function detailView(d) {
   const cat = catOf(d.category), q = d.quality, b = q.bpom, hl = q.halal;
+  const dlinks = d.links.filter((l) => safeUrl(l.url));
   const bpomLines = b ? [t('js.skincare.d_bpom_no', { n: b.number }), t('js.skincare.d_reg_name', { name: b.name }),
     b.registrant && t('js.skincare.d_registrant', { name: b.registrant }),
     b.valid_until && t(b.renewal ? 'js.skincare.d_renewal' : 'js.skincare.d_valid', { date: fmtDate(b.valid_until) })] : [t('js.skincare.d_bpom_none_p')];
@@ -327,7 +329,7 @@ function detailView(d) {
         h('p', { class: 'sc-dnote', text: t('js.skincare.d_inci_note') }),
         h('p', { class: 'sc-inci-list', text: d.ingredients.join(', ') }))),
     sec(t('js.skincare.d_shops'),
-      d.links.length ? h('div', { class: 'sc-dlinks' }, d.links.map((l) => linkPill(l, d))) : h('p', { class: 'sc-dnote', text: t('js.skincare.no_links') })),
+      dlinks.length ? h('div', { class: 'sc-dlinks' }, dlinks.map((l) => linkPill(l, d))) : h('p', { class: 'sc-dnote', text: t('js.skincare.no_links') })),
   ];
 }
 

@@ -73,7 +73,7 @@ def test_override_dependency_receives_jpeg():
 
 @pytest.mark.parametrize("kwargs,status", [
     ({"image": b"hello", "ctype": "text/plain"}, 415),
-    ({"image": b"x" * (10 * 1024 * 1024 + 10)}, 413),
+    ({"image": b"x" * (main.MAX_IMAGE_BYTES + 10)}, 413),
     ({"image": b"not an image at all"}, 400),
     ({"image": jpeg(200, 200)}, 400),
     ({"data": {"questionnaire": "{bad json"}}, 422),

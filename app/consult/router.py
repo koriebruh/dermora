@@ -10,7 +10,8 @@ Anti-bypass (stateless):
   reordered or invented assistant turn is rejected (400), so a client cannot fake "the doctor already agreed".
 - The analysis summary is strictly typed (enums + numbers only) and enters the prompt as a delimited JSON data block
   inside the user turn, never as system text.
-- Links in the reply survive only for hosts seen in this turn's tool results or known Indonesian shops.
+- Links in the reply survive only for known Indonesian shops or hosts from the structured URL fields of this
+  turn's tool results (product `url`, `link_lain`, citation `sumber`), never from free text the model could echo.
 """
 
 import hashlib
@@ -21,12 +22,14 @@ import os
 import re
 import secrets
 import time
-from collections import defaultdict, deque
+from collections import deque
 from typing import Literal
+from urllib.parse import urlsplit
 
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
-from pydantic import BaseModel, Field, model_validator
+from fastapi.exceptions import RequestValidationError
+from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from app import i18n
 from app.consult import llm, tools
@@ -38,10 +41,28 @@ MAX_ROUNDS = 4                     # tool-calling rounds per turn
 MAX_CALLS = 4                      # tool calls per round
 MAX_TOOL_CHARS = 6000              # tool output given back to the model
 MAX_USER, MAX_REPLY = 1500, 4000   # characters
-RATE, WINDOW = 12, 60.0            # requests per IP per minute (in-memory, single process)
-_hits: dict[str, deque] = defaultdict(deque)
-# ponytail: random fallback = signatures die on restart and differ per worker; set CONSULT_SECRET for multi-process.
-SECRET = os.environ.get("CONSULT_SECRET", "").encode() or secrets.token_bytes(32)
+MAX_BODY = 128 * 1024              # bytes, checked from Content-Length before the body is read
+RATE, WINDOW = 12, 60.0            # requests per IP per minute
+# ponytail: in-memory = per instance; on serverless each warm instance limits on its own. Shared store if abused.
+_hits: dict[str, deque] = {}
+
+
+def load_secret() -> bytes:
+    """CONSULT_SECRET (>= 32 chars). Deployed (env VERCEL) it is mandatory: a random per-instance key would make
+    signatures from one serverless instance fail on the next. Locally a random key is fine (dies on restart)."""
+    s = os.environ.get("CONSULT_SECRET", "")
+    if os.environ.get("VERCEL") and len(s) < 32:
+        raise RuntimeError("CONSULT_SECRET must be set to at least 32 characters in the deployment environment "
+                           "(e.g. `python -c 'import secrets; print(secrets.token_hex(32))'`).")
+    if s:
+        if len(s) < 32:
+            log.warning("consult: CONSULT_SECRET is shorter than 32 characters")
+        return s.encode()
+    log.warning("consult: CONSULT_SECRET not set, using a random per-process key (local dev only)")
+    return secrets.token_bytes(32)
+
+
+SECRET = load_secret()
 SHOPS = {"sociolla.com", "beautyhaul.com", "shopee.co.id", "tokopedia.com", "blibli.com"}
 
 SYSTEM = """Kamu adalah "Dr. Lumi", asisten AI di Dermora (klinik skincare spesialis online): asisten virtual yang berperan seperti dokter spesialis dermatologi, venereologi, dan estetika (Sp.DVE) yang hangat, tenang, teliti, jelas, dan berhati-hati. Kamu AI, bukan dokter sungguhan; bila ditanya, katakan terus terang bahwa kamu asisten AI. Hindari bahasa berlebihan atau janji hasil. Bahasamu santai tapi sopan, ringkas (umumnya 3-8 kalimat atau poin), mudah dipahami remaja dan dewasa muda.
@@ -130,12 +151,33 @@ def verify(msgs: list[Turn]) -> str | None:
 
 
 _URL = re.compile(r"https?://[^\s<>()\[\]\"'`]+")
+URL_KEYS = {"url", "link_lain", "sumber"}   # tool-result fields that hold our own data's URLs (sumber: citation text)
 _LINK = re.compile(r"\[([^\]\n]{1,200})\]\(([^)\s]{1,500})\)|(https?://[^\s<>()\[\]\"'`]+)")
 
 
 def _host(url: str) -> str:
-    m = re.match(r"https?://([^/?#:@\s]+)(?::\d+)?(?:[/?#]|$)", url, re.I)
-    return m.group(1).lower().removeprefix("www.") if m else ""
+    """Lower-cased host without www., or "" unless a plain http(s) URL (no userinfo, no backslash tricks)."""
+    if "\\" in url:
+        return ""
+    try:
+        u = urlsplit(url.strip())
+        u.port                                   # raises on a malformed port
+    except ValueError:
+        return ""
+    if u.scheme.lower() not in ("http", "https") or "@" in u.netloc or not u.hostname:
+        return ""
+    return u.hostname.removeprefix("www.")
+
+
+def tool_hosts(obj, key: str = "") -> set[str]:
+    """Hosts from the known URL fields of a tool result only. Free text (errors, names) may echo model input."""
+    if isinstance(obj, dict):
+        return set().union(*(tool_hosts(v, k) for k, v in obj.items()))
+    if isinstance(obj, list):
+        return set().union(*(tool_hosts(v, key) for v in obj))
+    if isinstance(obj, str) and key in URL_KEYS:
+        return {_host(u) for u in _URL.findall(obj)} - {""}
+    return set()
 
 
 def _allowed(url: str, hosts: set[str]) -> bool:
@@ -153,9 +195,19 @@ def clean_links(text: str, hosts: set[str], lang: str = "id") -> str:
     return _LINK.sub(sub, text)
 
 
+def client_ip(request: Request) -> str:
+    # ponytail: trusts X-Forwarded-For, which Vercel's edge overwrites with the real client IP. Behind another proxy
+    # (or exposed directly) a client can spoof it; then key on request.client.host only.
+    xff = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+    return xff or (request.client.host if request.client else "?")
+
+
 def _limit(request: Request, lang: str) -> None:
-    ip = request.client.host if request.client else "?"
-    now, q = time.monotonic(), _hits[ip]
+    now, ip = time.monotonic(), client_ip(request)
+    if len(_hits) > 1000:                        # evict idle IPs so the dict cannot grow forever
+        for k in [k for k, q in _hits.items() if not q or now - q[-1] > WINDOW]:
+            del _hits[k]
+    q = _hits.setdefault(ip, deque())
     while q and now - q[0] > WINDOW:
         q.popleft()
     if len(q) >= RATE:
@@ -196,8 +248,9 @@ def _chat(body: ConsultIn, prev: str) -> dict:
         for c in calls:
             fn = c.get("function", {})
             used.append(fn.get("name", "?"))
-            out = json.dumps(tools.call(fn.get("name", ""), fn.get("arguments", "{}")), ensure_ascii=False)[:MAX_TOOL_CHARS]
-            hosts |= {_host(u) for u in _URL.findall(out)} - {""}
+            res = tools.call(fn.get("name", ""), fn.get("arguments", "{}"))
+            hosts |= tool_hosts(res)
+            out = json.dumps(res, ensure_ascii=False)[:MAX_TOOL_CHARS]
             msgs.append({"role": "tool", "tool_call_id": c.get("id", ""), "content": out})
     else:
         m = llm.chat(msgs)          # out of tool rounds: answer with what it has
@@ -212,8 +265,24 @@ def status():
     return {"available": llm.configured()}
 
 
+async def _read_body(request: Request) -> ConsultIn:
+    """Size check from Content-Length before reading anything, then the usual 422 validation."""
+    n = request.headers.get("content-length")
+    if n is None:
+        raise HTTPException(411, "Content-Length required.")
+    if not n.isdigit():
+        raise HTTPException(400, "Invalid Content-Length.")
+    if int(n) > MAX_BODY:
+        raise HTTPException(413, "Request too large.")
+    try:
+        return ConsultIn.model_validate_json(await request.body())
+    except ValidationError as e:
+        raise RequestValidationError(e.errors(include_url=False))
+
+
 @router.post("/api/consult")
-async def consult(body: ConsultIn, request: Request):
+async def consult(request: Request):
+    body = await _read_body(request)
     _limit(request, body.lang)
     if body.messages[-1].role != "user":
         raise HTTPException(422, "Pesan terakhir harus dari pengguna.")

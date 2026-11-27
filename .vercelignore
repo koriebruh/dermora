@@ -1,0 +1,10 @@
+# Allowlist: upload only what the web app needs. Everything else (.env, data/ with dataset face photos,
+# .venv, runs/, results/, tests, scripts) stays on this machine.
+/*
+!/app
+!/requirements.txt
+!/pyproject.toml
+!/uv.lock
+!/vercel.json
+!/README.md
+/app/**/__pycache__

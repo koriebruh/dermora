@@ -27,38 +27,38 @@ Folder ini `acne-ml`, jadi asumsi topik = **jerawat / acne**. Dua opsi yang coco
 | Alternatif | E. Computer Vision | Klasifikasi/deteksi jerawat dari foto wajah | Boleh, tapi wajib evaluasi dengan data berlabel, izin data foto orang, dan risiko overlap dengan mata kuliah ML/PCD. |
 | Kombinasi | A + E | CV deteksi jenis lesi → jadi fakta input sistem pakar | Paling kuat nilainya, paling berat kerjanya. |
 
-- [ ] Putuskan kategori (default: **A. Sistem Pakar**)
-- [ ] Pastikan bukan tugas lama yang sama persis (kalau lanjutan tugas lama, wajib ada peningkatan signifikan)
+- [x] Putuskan kategori → **A + E (kombinasi)**: computer vision mendeteksi lesi, hasilnya jadi fakta sistem pakar
+- [x] Pastikan bukan tugas lama yang sama persis (proyek baru, dibangun dari nol)
 
 ---
 
 ## 2. Standar teknis minimum (pilih sesuai kategori)
 
 ### Kalau A. Sistem Pakar
-- [ ] ≥ **10 fakta/gejala** (contoh: komedo terbuka, komedo tertutup, benjolan merah, bernanah, nyeri saat disentuh, benjolan dalam/keras, kulit berminyak, gatal, muncul saat haid, area dahi/dagu/punggung, dll.)
-- [ ] ≥ **10 aturan** IF–THEN
-- [ ] ≥ **5 kesimpulan** (contoh: blackhead, whitehead, papula, pustula, nodul, kista, fungal acne)
-- [ ] **2 mekanisme penalaran** yang saling melengkapi (mis. Forward Chaining + Certainty Factor), atau 1 metode dengan pengembangan substantif
-- [ ] Tampilkan: **aturan yang aktif**, **langkah inferensi**, dan **hasil**
-- [ ] Kalau pakai CF: jelaskan **sumber bobot** (jurnal/pakar/dermatolog) dan **rumus kombinasi** CF
+- [x] ≥ **10 fakta/gejala** → 24 fakta (`app/expert/knowledge_base.json`) (contoh: komedo terbuka, komedo tertutup, benjolan merah, bernanah, nyeri saat disentuh, benjolan dalam/keras, kulit berminyak, gatal, muncul saat haid, area dahi/dagu/punggung, dll.)
+- [x] ≥ **10 aturan** IF–THEN → 38 aturan
+- [x] ≥ **5 kesimpulan** → 13 kesimpulan (K01–K13) (contoh: blackhead, whitehead, papula, pustula, nodul, kista, fungal acne)
+- [x] **2 mekanisme penalaran** → Forward Chaining + Certainty Factor (`app/expert/engine.py`) yang saling melengkapi (mis. Forward Chaining + Certainty Factor), atau 1 metode dengan pengembangan substantif
+- [x] Tampilkan: **aturan yang aktif**, **langkah inferensi**, dan **hasil** (halaman hasil, bagian "Detail teknis")
+- [x] Kalau pakai CF: jelaskan **sumber bobot** (8 sumber: AAD 2016/2024, DermNet, Hayashi 2008; README "Referensi basis pengetahuan") (jurnal/pakar/dermatolog) dan **rumus kombinasi** CF
 
 ### Kalau E. Computer Vision
-- [ ] Minimal 1 tugas pengenalan/deteksi yang terdefinisi jelas
-- [ ] Alur: input → prapemrosesan → inferensi → hasil
-- [ ] Evaluasi pakai **sampel berlabel** (akurasi/precision/recall/confusion matrix) atau skenario uji yang bisa direproduksi
-- [ ] Laporkan **batasan kualitas data** dan **kasus gagal**
-- [ ] Cantumkan sumber dataset + lisensi; izin penggunaan foto wajah
+- [x] Minimal 1 tugas pengenalan/deteksi yang terdefinisi jelas → YOLO11s deteksi lesi + EfficientNet-B0 jenis jerawat
+- [x] Alur: input → prapemrosesan → inferensi → hasil (`app/vision/pipeline.py`, runtime ONNX)
+- [x] Evaluasi pakai **sampel berlabel** (mAP50 0,339 ACNE04 / 0,623 osman; QWK keparahan 0,865; README "Hasil") (akurasi/precision/recall/confusion matrix) atau skenario uji yang bisa direproduksi
+- [x] Laporkan **batasan kualitas data** dan **kasus gagal** (README "Keterbatasan data")
+- [x] Cantumkan sumber dataset + lisensi; izin penggunaan foto wajah (README "Data yang dipakai"; wajah contoh di web buatan AI)
 
 ---
 
 ## 3. Fitur minimum aplikasi (wajib semua)
 
-- [ ] **Beranda / petunjuk** singkat: fungsi aplikasi & cara pakai
-- [ ] **Form input / konsultasi** + **validasi input** (mis. gejala kosong, nilai keyakinan di luar range, file bukan gambar)
-- [ ] **Modul inti AI** terpisah & jelas di kode (bisa ditunjuk dan dijelaskan)
-- [ ] **Halaman hasil** + penjelasan: aturan aktif, perhitungan CF/skor, alasan, keterbatasan
-- [ ] **Tombol ulang / konsultasi baru** supaya banyak skenario bisa dites
-- [ ] **Disclaimer**: prototipe akademik, bukan pengganti diagnosis dokter (domain kesehatan = berisiko tinggi)
+- [x] **Beranda / petunjuk** singkat: fungsi aplikasi & cara pakai
+- [x] **Form input / konsultasi** + **validasi input** (foto: tipe, ukuran, resolusi; kuesioner wajib; persetujuan) (mis. gejala kosong, nilai keyakinan di luar range, file bukan gambar)
+- [x] **Modul inti AI** terpisah & jelas di kode (`app/vision`, `app/expert`, `app/recommend`) (bisa ditunjuk dan dijelaskan)
+- [x] **Halaman hasil** + penjelasan: aturan aktif, perhitungan CF/skor, alasan, keterbatasan
+- [x] **Tombol ulang / konsultasi baru** (Ubah jawaban, Analisis ulang) supaya banyak skenario bisa dites
+- [x] **Disclaimer**: bukan diagnosis medis, bukan pengganti dokter kulit (di hasil, konsultasi, footer, FAQ; kredit UAS di halaman Tentang) (domain kesehatan = berisiko tinggi)
 
 Ketentuan umum:
 - Bahasa/platform bebas (Python/PHP/JS/Java; web/desktop)
@@ -75,9 +75,9 @@ Tabel per skenario berisi:
 | No | Input | Hasil yang diharapkan | Hasil aktual | Analisis kesesuaian |
 |---|---|---|---|---|
 
-- [ ] ≥5 skenario, variasikan: kasus normal, kasus campuran gejala, gejala minim, input tidak valid, kasus ambigu/tidak ada aturan yang cocok
-- [ ] Analisis kesalahan & keterbatasan sistem
-- [ ] Simpan data/berkas uji di repo kalau perlu
+- [x] ≥5 skenario, variasikan → 10 skenario, 10/10 sesuai (`scripts/run_scenarios.py`, `results/scenarios/scenarios.md`): kasus normal, kasus campuran gejala, gejala minim, input tidak valid, kasus ambigu/tidak ada aturan yang cocok
+- [x] Analisis kesalahan & keterbatasan sistem (README + halaman Tentang "yang masih kurang")
+- [x] Simpan data/berkas uji di repo (skenario, hasil evaluasi; foto wajah dataset tidak di-commit)
 
 ---
 
@@ -94,11 +94,11 @@ Tabel per skenario berisi:
 
 ## 6. Repository GitHub
 
-- [ ] Nama repo: `uas-ai-nim-nama`
-- [ ] `README.md`: deskripsi, metode, cara install, cara jalanin, contoh input
-- [ ] File dependensi (`requirements.txt` / `package.json` / dll.)
-- [ ] Basis pengetahuan / data / contoh input ikut di repo
-- [ ] Repo **public** (atau ZIP yang bisa dibuka dosen)
+- [x] Nama repo → `dermora` (https://github.com/koriebruh/dermora). Kalau dosen wajib format `uas-ai-nim-nama`, rename lewat Settings GitHub
+- [x] `README.md`: deskripsi, metode, cara install, cara jalanin, contoh input
+- [x] File dependensi (`pyproject.toml` + `uv.lock`; `requirements.txt` untuk runtime/Vercel) (`requirements.txt` / `package.json` / dll.)
+- [x] Basis pengetahuan / data / contoh input ikut di repo (bobot model tidak, karena lisensi ACNE04)
+- [x] Repo **public** (atau ZIP yang bisa dibuka dosen)
 
 ---
 
@@ -126,10 +126,10 @@ Nama file: `UAS_AI_NIM_NamaLengkap.pdf`. Pakai caption gambar/tabel + sitasi.
 
 ## 9. Integritas akademik
 
-- [ ] Cantumkan semua sumber: dataset, library, aturan/bobot CF, dokumentasi, karya orang lain
+- [x] Cantumkan semua sumber: dataset, library, aturan/bobot CF, dokumentasi, karya orang lain
 - [ ] Nyatakan penggunaan AI generatif di laporan
-- [ ] Pastikan aplikasi **bisa dijalankan** (yang tidak jalan dinilai sesuai kebijakan akademik)
-- [ ] Data pribadi / foto orang: ada izin + jelaskan batasan sebagai prototipe
+- [x] Pastikan aplikasi **bisa dijalankan** (lokal: pytest 133, E2E 45/45; online menyusul setelah deploy) (yang tidak jalan dinilai sesuai kebijakan akademik)
+- [x] Data pribadi / foto orang: foto diproses di memori dan tidak disimpan; wajah contoh buatan AI; foto dataset tidak ditampilkan
 
 ---
 
@@ -140,3 +140,68 @@ Nama file: `UAS_AI_NIM_NamaLengkap.pdf`. Pakai caption gambar/tabel + sitasi.
 - [ ] Link video YouTube
 - [ ] Semua link dicek bisa diakses (mode incognito) dan tetap aktif sampai penilaian selesai
 - [ ] Submit lewat Google Form / LMS Mentari sesuai link dosen
+
+---
+
+## 11. Status per 27 Nov 2026
+
+Sudah jadi (web **Dermora**, AI konsultasi **Dr. Lumi**):
+- Analisis foto: kamera dengan panduan oval + cek rambut di dahi, atau upload; deteksi YOLO11s + klasifikasi EfficientNet-B0 (ONNX), filter rambut/latar/mata/bibir
+- Sistem pakar Forward Chaining + CF, rekomendasi bahan aktif dan produk, rutinitas pagi/malam
+- Katalog 2.734 produk Indonesia, filter bahan/kategori, logo resmi BPOM (1.660 produk) dan Halal (848) hanya dari data resmi, detail produk
+- Kamus bahan aktif (klaim divalidasi ke AAD/DermNet/BPOM, tabel di README), section pemula
+- Konsultasi Dr. Lumi (DeepSeek via API kompatibel OpenAI) + tool dari data aplikasi + server MCP `/mcp`; riwayat chat ditandatangani HMAC
+- Dua bahasa (ID/EN), desain pastel dengan ilustrasi buatan ChatGPT, versi HP
+- Tes: pytest 133, skenario 10/10, E2E browser 45/45
+
+Belum:
+- [ ] Deploy publik (lihat bagian 12)
+- [ ] Tes dengan webcam asli (batas posisi wajah + cek rambut baru dites dengan kamera palsu)
+- [ ] Laporan PDF (bagian 7) — bahan sudah ada di README: data, hasil, keterbatasan, skenario, sumber, pernyataan AI generatif
+- [ ] Video YouTube (bagian 8)
+- [ ] Pengumpulan (bagian 10)
+
+---
+
+## 12. Deploy ke Vercel (nanti malam)
+
+Prasyarat: `api.vercel.com` harus bisa diakses (dari jaringan sekarang timeout; pakai VPN sistem atau jaringan lain).
+
+- [ ] Cek `curl -I https://api.vercel.com` bukan timeout, lalu `vercel whoami`
+- [ ] Buat Postgres Neon lewat Vercel Marketplace, ambil `DATABASE_URL`
+- [ ] Salin data: `products`, `product_links`, `brand_stores`, `product_registrations` dari Postgres lokal (`pg_dump --data-only` → `psql`)
+- [ ] Environment variable di Vercel: `DATABASE_URL`, `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEYS`, `CONSULT_SECRET` (jangan pakai nilai lokal yang sama untuk secret baru), opsional `MCP_ALLOWED_HOSTS`
+- [x] `.vercelignore` (allowlist: hanya `app/`, dependensi, `vercel.json`; `.env` dan `data/` tidak ikut) + `vercel.json` (`maxDuration` 60, model ONNX/MediaPipe ikut lewat `includeFiles`). Deploy wajib lewat CLI, bukan dari Git, karena model di-gitignore
+- [ ] Atur memori fungsi 2048 MB di dashboard Vercel (tidak bisa lewat `vercel.json` saat Fluid compute aktif)
+- [ ] `vercel deploy` (preview) → cek semua halaman, analisis foto, chat, katalog, detail produk
+- [ ] `vercel deploy --prod`
+- [ ] Ganti domain/teks bila perlu, cek HTTPS (kamera butuh HTTPS)
+- [ ] Rate limit sekarang di memori per instance: di serverless kurang efektif (lihat bagian 13)
+
+---
+
+## 13. Keamanan (audit 27 Nov 2026)
+
+Sudah dicek dan aman:
+- [x] Tidak ada rahasia di git (`.env` tidak pernah ter-commit; hanya placeholder di `.env.example`)
+- [x] SQL pakai parameter (tidak ada SQL injection); tidak ada server yang mengambil URL dari input (tidak ada SSRF)
+- [x] Template auto-escape; data ditampilkan lewat `textContent`, bukan `innerHTML`
+- [x] Foto tidak disimpan; foto dataset dan bobot model tidak ada di repo publik
+- [x] Riwayat chat Dr. Lumi ditandatangani HMAC (tidak bisa dipalsukan), ringkasan analisis bertipe ketat
+- [x] Resize gambar tidak lagi memakan memori sebesar foto masuk (36 MP: 51 MB)
+
+Diperbaiki sebelum deploy (selesai, dites: pytest 151, E2E 45/45 dengan CSP aktif):
+- [x] Allow-list link chat hanya dari URL produk asli (bukan teks hasil tool) — HIGH
+- [x] `CONSULT_SECRET` wajib ada di Vercel (tanpa itu chat putus antar-instance) — HIGH
+- [x] Rate limit berdasarkan IP asli (`x-forwarded-for`) + batas waktu dan percobaan kunci LLM — HIGH
+- [x] Header keamanan: CSP, anti-clickjacking, nosniff, Referrer-Policy, Permissions-Policy (kamera hanya situs sendiri), HSTS — HIGH
+- [x] Batas gambar 16 MP + decode di thread terpisah; foto diperkecil di browser ke 1600 px (batas body Vercel 4,5 MB)
+- [x] Perbaikan kecil: cookie `Secure`/`HttpOnly`, Content-Length tidak valid → 400, cache API produk, timeout koneksi DB, cek protokol link
+
+Saat deploy (pengaturan di Vercel, bukan kode):
+- [ ] Vercel Firewall: rate limit untuk `/api/consult`, `/api/analyze`, `/mcp` (rate limit di kode hanya per instance)
+- [ ] Batas pengeluaran harian di penyedia LLM
+- [ ] `MCP_ALLOWED_HOSTS` diisi domain produksi, atau biarkan kosong supaya `/mcp` hanya untuk lokal
+- [ ] Jangan set `ACNE_FAKE` (mode demo developer)
+- [ ] Buka `/analisis` di browser setelah deploy: kamera dan model MediaPipe harus tetap jalan dengan CSP
+

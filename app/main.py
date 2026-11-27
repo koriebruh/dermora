@@ -19,7 +19,7 @@ from collections import defaultdict, deque
 from pathlib import Path
 from typing import Callable, Literal
 
-from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, Response, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -39,9 +39,10 @@ from app.schemas import ACNE_TYPE_EN, ACNE_TYPE_ID, ZONE_EN, ZONE_ID, AnalysisRe
 log = logging.getLogger(__name__)
 BASE = Path(__file__).parent
 
-MAX_IMAGE_BYTES = 10 * 1024 * 1024
+MAX_IMAGE_BYTES = 4 * 1024 * 1024                     # Vercel caps a request at 4.5 MB; the browser sends ~0.5 MB
 MAX_BODY_BYTES = MAX_IMAGE_BYTES + 1024 * 1024        # multipart overhead + landmarks JSON
 MIN_SIDE = 256
+MAX_PIXELS = 16_000_000                               # 4000x4000; the browser sends <= 1600 px
 ALLOWED_TYPES = {"image/jpeg": "JPEG", "image/png": "PNG", "image/webp": "WEBP"}
 N_LANDMARKS = 478
 SEG_MAX_SIDE, SEG_CLASSES = 1024, 6                   # MediaPipe selfie_multiclass category mask
@@ -49,7 +50,7 @@ RATE_LIMIT, RATE_WINDOW = 10, 60.0                    # per IP; prototype limit,
 
 # Starlette spools uploads > 1 MB to a temp file. Keep them in RAM so photos never touch the disk.
 MultiPartParser.spool_max_size = MAX_BODY_BYTES
-Image.MAX_IMAGE_PIXELS = 40_000_000                   # decompression-bomb guard (~40 MP)
+Image.MAX_IMAGE_PIXELS = MAX_PIXELS                   # decompression-bomb guard (PIL errors at 2x; we reject at 1x)
 
 app = FastAPI(title="Dermora", docs_url=None, redoc_url=None, lifespan=mcp_server.lifespan)
 app.include_router(consult_router)
@@ -81,7 +82,7 @@ _hits: dict[str, deque] = defaultdict(deque)
 # English versions of the user-facing error messages (the Indonesian text is the key and the default).
 ERR_EN = {
     "Header Content-Length wajib ada.": "The Content-Length header is required.",
-    "Ukuran file terlalu besar (maksimal 10 MB).": "The file is too large (10 MB at most).",
+    "Ukuran file terlalu besar (maksimal 4 MB).": "The file is too large (4 MB at most).",
     f"Terlalu banyak permintaan. Maksimal {RATE_LIMIT} analisis per menit, coba lagi sebentar.": f"Too many requests. At most {RATE_LIMIT} analyses a minute; try again shortly.",
     "Data yang dikirim tidak lengkap atau formatnya salah.": "The data sent is incomplete or badly formatted.",
     "Tidak ditemukan.": "Not found.",
@@ -112,6 +113,49 @@ def error(status: int, msg: str) -> HTTPException:
 
 # ---------------------------------------------------------------- hardening
 
+# Starlette runs the LAST registered middleware first: security_headers -> language -> limit_body -> routes.
+
+def _https(request: Request) -> bool:
+    return request.url.scheme == "https" or request.headers.get("x-forwarded-proto", "").split(",")[0].strip() == "https"
+
+
+def _client_ip(request: Request) -> str:
+    """First X-Forwarded-For hop (Vercel sets it to the real client), else the socket peer."""
+    fwd = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+    return fwd or (request.client.host if request.client else "?")
+
+
+def rate_limited(request: Request) -> bool:
+    """Sliding window of RATE_LIMIT analyses per RATE_WINDOW seconds per client IP."""
+    now = time.monotonic()
+    if len(_hits) > 10_000:  # ponytail: O(n) sweep of idle IPs when the table grows; in-memory, per instance
+        for k in [k for k, v in _hits.items() if not v or now - v[-1] > RATE_WINDOW]:
+            del _hits[k]
+    q = _hits[_client_ip(request)]
+    while q and now - q[0] > RATE_WINDOW:
+        q.popleft()
+    if len(q) >= RATE_LIMIT:
+        return True
+    q.append(now)
+    return False
+
+
+@app.middleware("http")
+async def limit_body(request: Request, call_next):
+    """Rate limit and size check for /api/analyze before the multipart body is read."""
+    if request.method == "POST" and request.url.path == "/api/analyze":
+        if rate_limited(request):
+            return JSONResponse({"detail": msg_(f"Terlalu banyak permintaan. Maksimal {RATE_LIMIT} analisis per menit, coba lagi sebentar.")}, status_code=429)
+        size = request.headers.get("content-length")
+        if size is None:
+            return JSONResponse({"detail": msg_("Header Content-Length wajib ada.")}, status_code=411)
+        if not size.isdigit():
+            return JSONResponse({"detail": msg_("Data yang dikirim tidak lengkap atau formatnya salah.")}, status_code=400)
+        if int(size) > MAX_BODY_BYTES:
+            return JSONResponse({"detail": msg_("Ukuran file terlalu besar (maksimal 4 MB).")}, status_code=413)
+    return await call_next(request)
+
+
 @app.middleware("http")
 async def language(request: Request, call_next):
     """Pick the page language (?lang= then cookie); remember an explicit choice for a year."""
@@ -122,30 +166,52 @@ async def language(request: Request, call_next):
     finally:
         i18n.reset(token)
     if q in i18n.LANGS:
-        response.set_cookie("lang", q, max_age=365 * 24 * 3600, samesite="lax")
+        response.set_cookie("lang", q, max_age=365 * 24 * 3600, samesite="lax", httponly=True, secure=_https(request))
     return response
 
 
+# sha256 of each inline onerror="..." handler in the templates (CSP 'unsafe-hashes'). A new or edited handler
+# needs its hash here; tests/test_security.py renders every page and fails with the missing hash.
+HANDLER_HASHES = (
+    "sha256-R3Wbxdtak37dNZgxWtijv3BQ0N4zWNFdCZ8OMKOGpyo=",  # this.onerror=null;this.src='/static/img/konsep/duo.webp'
+    "sha256-+OAJ7JmW2Ig8iJM44y2ZaZMJLqCeRZulzCNDG20weuE=",  # ... langkah-2.webp
+    "sha256-5Tk/S04ahxd+YTiqXxkJd2CI/VBJbE44kNmul1rsaQg=",  # ... maskot-cewe.webp
+    "sha256-bBMNQcW6KURbnQTrtoSN1UBW3/4YL/To4LpTBaTRvlQ=",  # ... maskot-cowo.webp
+    "sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c=",  # this.remove()
+    "sha256-oHjI+TpJdEdtrSxGQqHv8miQMyS0RygkZ4kLhGVA3Rw=",  # this.replaceWith('!')
+    "sha256-CSMM3QwOYsLqe373y7DsCByREQMOA8knOAz1V079OYk=",  # this.src='/static/img/konsep/error.webp'
+    "sha256-pwQduWxX3Cm7lLbQmAos7n73RLP4QrsCDFejmsBdZ78=",  # this.style.display='none'
+)
+# MediaPipe (app/static/js/face.js): JS + WASM from jsDelivr, model fallback from storage.googleapis.com.
+CSP = "; ".join([
+    "default-src 'self'",
+    "script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'unsafe-hashes' " + " ".join(f"'{h}'" for h in HANDLER_HASHES),
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data: blob: https:",
+    "connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com",
+    "worker-src 'self' blob:",
+    "frame-ancestors 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "object-src 'none'",
+])
+SECURITY_HEADERS = {
+    "Content-Security-Policy": CSP,
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "DENY",
+    "Permissions-Policy": "camera=(self), microphone=(), geolocation=()",
+}
+
+
 @app.middleware("http")
-async def limit_body(request: Request, call_next):
-    if request.method == "POST" and request.url.path == "/api/analyze":
-        size = request.headers.get("content-length")
-        if size is None:
-            return JSONResponse({"detail": msg_("Header Content-Length wajib ada.")}, status_code=411)
-        if int(size) > MAX_BODY_BYTES:
-            return JSONResponse({"detail": msg_("Ukuran file terlalu besar (maksimal 10 MB).")}, status_code=413)
-    return await call_next(request)
-
-
-def rate_limit(request: Request) -> None:
-    ip = request.client.host if request.client else "?"
-    now = time.monotonic()
-    q = _hits[ip]
-    while q and now - q[0] > RATE_WINDOW:
-        q.popleft()
-    if len(q) >= RATE_LIMIT:
-        raise error(429, f"Terlalu banyak permintaan. Maksimal {RATE_LIMIT} analisis per menit, coba lagi sebentar.")
-    q.append(now)
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.update(SECURITY_HEADERS)
+    if _https(request):
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    return response
 
 
 @app.exception_handler(RequestValidationError)
@@ -231,8 +297,11 @@ def health():
 
 # ---------------------------------------------------------------- API
 
+PRODUCTS_CACHE = "public, s-maxage=300, stale-while-revalidate=600"  # catalogue changes rarely; CDN caches per URL
+
+
 @app.get("/api/products")
-def api_products(q: str = Query("", max_length=100), category: str = "", ingredient: str = "",
+def api_products(response: Response, q: str = Query("", max_length=100), category: str = "", ingredient: str = "",
                  no_fragrance: bool = False, no_alcohol: bool = False, official_only: bool = False,
                  page: int = Query(1, ge=1, le=10_000), per_page: int = Query(24, ge=1, le=48),
                  sort: Literal["relevance", "az"] = "relevance"):
@@ -242,16 +311,18 @@ def api_products(q: str = Query("", max_length=100), category: str = "", ingredi
         raise error(422, "Bahan aktif tidak dikenal.")
     if category and category not in recommender.CATEGORIES:
         raise error(422, "Kategori tidak dikenal.")
+    response.headers["Cache-Control"] = PRODUCTS_CACHE
     return catalog.search(q.strip(), category, ingredient, no_fragrance, no_alcohol, official_only, page, per_page,
                           sort, i18n.current())
 
 
 @app.get("/api/products/{product_id}")
-def api_product(product_id: str):
+def api_product(product_id: str, response: Response):
     """One product for the detail dialog: INCI list, matched actives + cautions from the rules, BPOM/halal marks."""
     d = catalog.detail(product_id, i18n.current())
     if d is None:
         raise error(404, "Tidak ditemukan.")
+    response.headers["Cache-Control"] = PRODUCTS_CACHE
     return d
 
 
@@ -309,16 +380,20 @@ def prepare_image(data: bytes, content_type: str | None) -> bytes:
     if content_type not in ALLOWED_TYPES:
         raise error(415, "Format file tidak didukung. Gunakan JPG, PNG, atau WEBP.")
     if len(data) > MAX_IMAGE_BYTES:
-        raise error(413, "Ukuran file terlalu besar (maksimal 10 MB).")
+        raise error(413, "Ukuran file terlalu besar (maksimal 4 MB).")
     if not data:
         raise error(400, "File gambar kosong.")
     try:
         img = Image.open(io.BytesIO(data))
         fmt = img.format
+        if img.width * img.height > MAX_PIXELS:  # header only so far: reject before decoding the pixels
+            raise error(400, "Resolusi gambar terlalu besar.")
+        if fmt in ("JPEG", "MPO"):
+            img.draft("RGB", (2048, 2048))      # decode JPEGs at 1/2, 1/4... scale when they are much larger
         img = ImageOps.exif_transpose(img)
         img.load()
     except Image.DecompressionBombError:
-        raise error(413, "Resolusi gambar terlalu besar.")
+        raise error(400, "Resolusi gambar terlalu besar.")
     except (UnidentifiedImageError, OSError, SyntaxError, ValueError):
         raise error(400, "File tidak dapat dibaca sebagai gambar. Pastikan file tidak rusak.")
     if fmt not in {*ALLOWED_TYPES.values(), "MPO"}:  # MPO = multi-picture JPEG from some cameras
@@ -330,7 +405,7 @@ def prepare_image(data: bytes, content_type: str | None) -> bytes:
     return out.getvalue()
 
 
-@app.post("/api/analyze", response_model=AnalysisResponse, dependencies=[Depends(rate_limit)])
+@app.post("/api/analyze", response_model=AnalysisResponse)  # rate limit + size: limit_body middleware
 async def api_analyze(
     image: UploadFile | None = File(None),
     questionnaire: str | None = Form(None),
@@ -343,9 +418,10 @@ async def api_analyze(
         raise error(400, "Foto wajah wajib dikirim.")
     q = parse_questionnaire(questionnaire)
     pts = parse_landmarks(landmarks)
-    jpeg = prepare_image(await image.read(MAX_IMAGE_BYTES + 1), image.content_type)
-    seg = parse_segmentation(await segmentation.read(MAX_IMAGE_BYTES) if segmentation else None,
-                             Image.open(io.BytesIO(jpeg)).size)
+    # Pillow decoding is CPU work: off the event loop.
+    jpeg = await run_in_threadpool(prepare_image, await image.read(MAX_IMAGE_BYTES + 1), image.content_type)
+    seg = await run_in_threadpool(parse_segmentation, await segmentation.read(MAX_IMAGE_BYTES) if segmentation else None,
+                                  Image.open(io.BytesIO(jpeg)).size)
     def run() -> AnalysisResponse:
         # Output language of the AI modules (they read i18n.current()); set inside the worker thread.
         token = i18n.set_lang(lang)
