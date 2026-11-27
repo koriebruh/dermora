@@ -35,3 +35,5 @@ docs/laporan/out/
 
 # personal data for the report (public repo)
 docs/laporan/src/00_meta.local.yaml
+.vercel
+.env*
