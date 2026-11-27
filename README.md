@@ -1,21 +1,50 @@
-# Dermora — UAS Kecerdasan Buatan
+<p align="center">
+  <img src="app/static/img/konsep/logo.webp" alt="Logo Dermora" width="120">
+</p>
 
-**Aplikasi online:** https://dermora-rho.vercel.app · **Kode:** https://github.com/koriebruh/dermora · **Laporan UAS (PDF):** [UAS_AI_241011402529_SyahwaRahmaAndini.pdf](docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.pdf) ([DOCX](docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.docx))
+<h1 align="center">Dermora</h1>
 
+<p align="center">
+  <b>Kenali jerawatmu dari satu foto.</b><br>
+  Computer vision + sistem pakar <i>Forward Chaining–Certainty Factor</i>, rekomendasi bahan aktif dan produk skincare,<br>
+  dan <b>Dr. Lumi</b>, asisten konsultasi AI. Proyek UAS Kecerdasan Buatan, Universitas Pamulang.
+</p>
 
-Aplikasi web yang menganalisis jerawat dari foto atau kamera, lalu memberi diagnosis,
-rekomendasi bahan aktif (ingredient), dan produk skincare yang cocok.
+<p align="center">
+  <a href="https://dermora-rho.vercel.app"><img alt="Demo online" src="https://img.shields.io/badge/demo-dermora--rho.vercel.app-3dbf95?style=for-the-badge&logo=vercel&logoColor=white"></a>
+  <a href="docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.pdf"><img alt="Laporan PDF" src="https://img.shields.io/badge/laporan-PDF-ff9a7a?style=for-the-badge&logo=adobeacrobatreader&logoColor=white"></a>
+</p>
 
-> Prototipe akademik, **bukan pengganti diagnosis dokter**.
+<p align="center">
+  <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white">
+  <img alt="YOLO11" src="https://img.shields.io/badge/YOLO11-Ultralytics-111F68">
+  <img alt="ONNX Runtime" src="https://img.shields.io/badge/ONNX_Runtime-005CED?logo=onnx&logoColor=white">
+  <img alt="MediaPipe" src="https://img.shields.io/badge/MediaPipe-0097A7?logo=google&logoColor=white">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql&logoColor=white">
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white">
+  <img alt="Vercel" src="https://img.shields.io/badge/deploy-Vercel-000000?logo=vercel&logoColor=white">
+</p>
 
-Aplikasi ini sebelumnya bernama **Analisis Jerawat** (Acne Analyzer). Sekarang bernama **Dermora**, dengan konsep klinik
-skincare spesialis online, dan asisten konsultasi AI-nya bernama **Dr. Lumi** (sebelumnya "Dokter Kulit AI").
+<p align="center">
+  <img src="docs/laporan/gambar/ss_beranda.png" alt="Beranda Dermora" width="860">
+</p>
 
-Tugas UAS ada di [`TASKS.md`](TASKS.md).
+| 🔍 Analisis foto | 🧠 Sistem pakar | 🛍️ Katalog + BPOM/Halal | 💬 Dr. Lumi |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/laporan/gambar/ss_hasil_peta_jerawat.png" alt="Peta jerawat" width="200"> | <img src="docs/laporan/gambar/ss_hasil_ringkasan.png" alt="Ringkasan hasil" width="200"> | <img src="docs/laporan/gambar/ss_dialog_produk.png" alt="Detail produk" width="200"> | <img src="docs/laporan/gambar/ss_konsultasi_lumi.png" alt="Konsultasi Dr. Lumi" width="200"> |
+| YOLO11s menandai tiap jerawat, EfficientNet-B0 mengenali 5 jenisnya | 24 fakta · 38 aturan · 13 kesimpulan, lengkap dengan langkah inferensinya | 2.734 produk Indonesia; logo BPOM/Halal hanya dari data resmi | Asisten AI yang memakai data aplikasi, bukan dokter sungguhan |
+
+**🔗 Tautan:** [Aplikasi online](https://dermora-rho.vercel.app) · [Kode](https://github.com/koriebruh/dermora) · 📄 [Laporan UAS (PDF)](docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.pdf) ([DOCX](docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.docx)) · ✅ [`TASKS.md`](TASKS.md)
+
+> ⚠️ Hasil Dermora adalah panduan awal, **bukan diagnosis medis** dan bukan pengganti pemeriksaan dokter kulit.
+
+> ℹ️ Aplikasi ini sebelumnya bernama **Analisis Jerawat** (Acne Analyzer). Sekarang bernama **Dermora**, dengan konsep
+> klinik skincare spesialis online, dan asisten konsultasi AI-nya bernama **Dr. Lumi** (sebelumnya "Dokter Kulit AI").
 
 ---
 
-## Rencana alur aplikasi
+## 🗺️ Rencana alur aplikasi
 
 ```
 Kamera / upload foto
@@ -41,10 +70,10 @@ sangat dipengaruhi pencahayaan, jadi model foto paling jauh hanya jadi masukan s
 
 ---
 
-## Data yang dipakai
+## 📦 Data yang dipakai
 
 Semua data mentah ada di `data/raw/` (tidak di-commit). Semua folder turunan bisa dibuat ulang
-dengan perintah di bagian [Membangun ulang data](#membangun-ulang-data).
+dengan perintah di bagian [Membangun ulang data](#-membangun-ulang-data).
 
 | Kode | Dataset | Sumber | Lisensi | Dipakai untuk |
 |---|---|---|---|---|
@@ -94,7 +123,7 @@ Kelas `dark spot` dari asmr dibuang karena itu bekas/pigmentasi, bukan jerawat a
 
 ---
 
-## Pembersihan data
+## 🧹 Pembersihan data
 
 Urutan pemeriksaan yang dilakukan (`scripts/audit_data.py`, hasil lengkap di `data/audit/audit.json`):
 
@@ -136,7 +165,7 @@ Urutan pemeriksaan yang dilakukan (`scripts/audit_data.py`, hasil lengkap di `da
 
 ---
 
-## Keterbatasan data (wajib masuk laporan BAB IV)
+## ⚠️ Keterbatasan data (wajib masuk laporan BAB IV)
 
 - **Wajah ACNE04 hampir semuanya Asia Timur**, difoto di studio klinik. Akurasi pada warna kulit lain
   dan foto webcam bisa lebih rendah. osman (foto web, kebanyakan kulit terang) sedikit menambah variasi.
@@ -157,7 +186,7 @@ Urutan pemeriksaan yang dilakukan (`scripts/audit_data.py`, hasil lengkap di `da
 
 ---
 
-## Membangun ulang data
+## 🔁 Membangun ulang data
 
 ```bash
 uv sync --all-groups                     # Python 3.12, torch (CUDA), ultralytics, timm (grup "train")
@@ -187,7 +216,7 @@ Isi `scripts/`:
 
 ---
 
-## Training & evaluasi
+## 🏋️ Training & evaluasi
 
 ```bash
 uv run python scripts/train_detect.py --name A_acne04_640 --data det_acne04 --imgsz 640   # baseline
@@ -235,7 +264,7 @@ sekali, untuk laporan saja.
 
 ---
 
-## Hasil
+## 📊 Hasil
 
 Semua angka di bawah berasal dari `results/<run>/metrics.json`. Ambang dipilih di val, dan test hanya dipakai untuk melaporkan.
 
@@ -403,7 +432,7 @@ Catatan analisis:
 
 ---
 
-## Aplikasi web
+## 🌐 Aplikasi web
 
 ```bash
 uv run uvicorn app.main:app --port 8000          # model asli (butuh results/<run>/ + bobot di runs/)
@@ -607,7 +636,7 @@ uv run --all-groups python scripts/check_onnx_parity.py   # torch vs ONNX pada 2
 - CPU: `analyze_image` median ~330 ms/foto. Ukuran: `app/models` 53 MB, dependensi `requirements.txt` terpasang 264 MB.
 - `requirements.txt` = dependensi runtime saja, dibuat dengan `uv export --no-default-groups --no-hashes --no-emit-project --no-annotate --no-header -o requirements.txt`.
 
-## Perintah cepat (Makefile)
+## ⚡ Perintah cepat (Makefile)
 
 Jalankan `make` untuk melihat semua perintah. Yang paling sering dipakai:
 
@@ -622,7 +651,7 @@ Jalankan `make` untuk melihat semua perintah. Yang paling sering dipakai:
 | `make deploy` | Deploy ke Vercel (lewat CLI, karena model ONNX tidak ada di git) |
 | `make video-record` / `make video-render` | Rekam ulang klip demo / render video Remotion |
 
-## Laporan UAS
+## 📄 Laporan UAS
 
 Sumber laporan ada di `docs/laporan/src/` (Markdown per bab), gambar di `docs/laporan/gambar/` (diagram Graphviz
 `.dot` + PNG, grafik dari `results/`, screenshot aplikasi), dan aturan penulisannya di `docs/laporan/PANDUAN.md`
@@ -637,7 +666,7 @@ Hasilnya `docs/laporan/out/UAS_AI_<NIM>_<Nama>.docx` dan `.pdf` (folder `out/` t
 4-3-3-3 cm, Times New Roman 12 (di Linux memakai Liberation Serif yang lebarnya sama), spasi 1,5, daftar isi/gambar/
 tabel otomatis. Saat DOCX dibuka di Word, pilih *Yes* untuk memperbarui field supaya daftar isi terisi.
 
-## Langkah berikutnya
+## 🧭 Langkah berikutnya
 
 1. Setel ambang cek kamera (`LIMITS` di `app/static/js/face.js`) di webcam asli.
 2. Link Shopee: perlu cara resmi, misalnya Shopee Affiliate/Open API, karena halaman publik diblokir.
