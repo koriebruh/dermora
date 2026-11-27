@@ -1,0 +1,190 @@
+{
+  "meta": {
+    "method": "Forward Chaining + Certainty Factor (MYCIN)",
+    "cf_rule_basis": "Bobot CF aturan ditetapkan penulis berdasarkan literatur yang dicantumkan pada kunci 'source' tiap aturan. Angka CF tidak dikutip dari satu makalah tertentu.",
+    "cf_combination": "Premis AND: CF_premis = min(CF fakta premis). CF hasil aturan = CF_premis x CF_aturan. Beberapa aturan dengan kesimpulan sama: CF_gabungan = CF1 + CF2 x (1 - CF1) (semua CF positif).",
+    "method_sources": ["janapati2017", "intech2019", "busiti2022"],
+    "questionnaire_cf": "Jawaban kuesioner yang bernilai 'ya' dianggap fakta yang dilaporkan sendiri oleh pengguna dengan CF 1,0. Pengecualian: tipe kulit 'kombinasi' dianggap berminyak sebagian (CF 0,6)."
+  },
+  "params": {
+    "min_premise_cf": 0.2,
+    "type_cf_cap": 0.95,
+    "quality_penalty_per_warning": 0.85,
+    "no_face_penalty": 0.8,
+    "quality_floor": 0.5,
+    "zone_pattern_min_lesions": 3,
+    "refer_to_doctor_cf": 0.5,
+    "severity_precision": {"0": 0.756, "1": 0.833, "2": 0.682, "3": 0.846},
+    "severity_precision_source": "eval_acne04"
+  },
+  "facts": {
+    "F01": {"name": "Terdapat komedo hitam (blackhead)", "name_en": "Blackheads present (open comedones)", "origin": "vision"},
+    "F02": {"name": "Terdapat komedo putih (whitehead)", "name_en": "Whiteheads present (closed comedones)", "origin": "vision"},
+    "F03": {"name": "Terdapat papula (benjolan merah tanpa nanah)", "name_en": "Papules present (red bumps without pus)", "origin": "vision"},
+    "F04": {"name": "Terdapat pustula (benjolan bernanah)", "name_en": "Pustules present (pus-filled bumps)", "origin": "vision"},
+    "F05": {"name": "Terdapat nodul (benjolan besar dan dalam)", "name_en": "Nodules present (large, deep bumps)", "origin": "vision"},
+    "F06": {"name": "Jumlah lesi 0-5 (grade Hayashi ringan)", "name_en": "0-5 lesions (Hayashi grade: mild)", "origin": "vision"},
+    "F07": {"name": "Jumlah lesi 6-20 (grade Hayashi sedang)", "name_en": "6-20 lesions (Hayashi grade: moderate)", "origin": "vision"},
+    "F08": {"name": "Jumlah lesi 21-50 (grade Hayashi parah)", "name_en": "21-50 lesions (Hayashi grade: severe)", "origin": "vision"},
+    "F09": {"name": "Jumlah lesi lebih dari 50 (grade Hayashi sangat parah)", "name_en": "More than 50 lesions (Hayashi grade: very severe)", "origin": "vision"},
+    "F10": {"name": "Lesi terkonsentrasi di dagu", "name_en": "Lesions concentrated on the chin", "origin": "vision"},
+    "F11": {"name": "Lesi terkonsentrasi di dahi", "name_en": "Lesions concentrated on the forehead", "origin": "vision"},
+    "F12": {"name": "Sebagian besar lesi berupa komedo", "name_en": "Most lesions are comedones", "origin": "vision"},
+    "F13": {"name": "Sebagian besar lesi berupa lesi meradang", "name_en": "Most lesions are inflamed", "origin": "vision"},
+    "F14": {"name": "Tidak terdeteksi nodul", "name_en": "No nodules detected", "origin": "vision"},
+    "F15": {"name": "Kulit berminyak", "name_en": "Oily skin", "origin": "kuesioner"},
+    "F16": {"name": "Jerawat terasa nyeri saat disentuh", "name_en": "Acne is painful to the touch", "origin": "kuesioner"},
+    "F17": {"name": "Kulit terasa gatal", "name_en": "Skin feels itchy", "origin": "kuesioner"},
+    "F18": {"name": "Bintik kecil seragam di dahi", "name_en": "Small uniform bumps on the forehead", "origin": "kuesioner"},
+    "F19": {"name": "Meninggalkan noda gelap/kecokelatan", "name_en": "Leaves dark/brownish marks", "origin": "kuesioner"},
+    "F20": {"name": "Terdapat bekas bopeng", "name_en": "Pitted scars present", "origin": "kuesioner"},
+    "F21": {"name": "Memburuk menjelang haid", "name_en": "Worsens before menstruation", "origin": "kuesioner"},
+    "F22": {"name": "Jerawat berlangsung lebih dari 6 bulan", "name_en": "Acne has lasted more than 6 months", "origin": "kuesioner"},
+    "F23": {"name": "Sedang hamil atau menyusui", "name_en": "Pregnant or breastfeeding", "origin": "kuesioner"},
+    "F24": {"name": "Tekstur kulit kasar/bergelombang", "name_en": "Rough/uneven skin texture", "origin": "kuesioner"}
+  },
+  "intermediate": {
+    "H01": "Ada lesi komedonal (non-inflamasi)",
+    "H02": "Ada lesi inflamasi",
+    "H03": "Ada inflamasi dalam",
+    "H04": "Keparahan tinggi",
+    "H05": "Pola folikulitis Malassezia"
+  },
+  "intermediate_en": {
+    "H01": "Comedonal (non-inflammatory) lesions present",
+    "H02": "Inflammatory lesions present",
+    "H03": "Deep inflammation present",
+    "H04": "High severity",
+    "H05": "Malassezia folliculitis pattern"
+  },
+  "rules": [
+    {"id": "R01", "if": ["F01"], "then": "H01", "cf": 0.9, "source": "zaenglein2016"},
+    {"id": "R02", "if": ["F02"], "then": "H01", "cf": 0.9, "source": "zaenglein2016"},
+    {"id": "R03", "if": ["F03"], "then": "H02", "cf": 0.9, "source": "zaenglein2016"},
+    {"id": "R04", "if": ["F04"], "then": "H02", "cf": 0.95, "source": "zaenglein2016"},
+    {"id": "R05", "if": ["F05"], "then": "H02", "cf": 0.9, "source": "zaenglein2016"},
+    {"id": "R06", "if": ["F05"], "then": "H03", "cf": 0.9, "source": "zaenglein2016"},
+    {"id": "R07", "if": ["F16", "H02"], "then": "H03", "cf": 0.5, "source": "dermnet_acne"},
+    {"id": "R08", "if": ["F08"], "then": "H04", "cf": 1.0, "source": "hayashi2008"},
+    {"id": "R09", "if": ["F09"], "then": "H04", "cf": 1.0, "source": "hayashi2008"},
+    {"id": "R10", "if": ["F18", "F17"], "then": "H05", "cf": 0.9, "source": "dermnet_malassezia"},
+    {"id": "R11", "if": ["H01", "F12"], "then": "K01", "cf": 0.85, "source": "zaenglein2016"},
+    {"id": "R12", "if": ["H01", "F24"], "then": "K01", "cf": 0.5, "source": "dermnet_acne"},
+    {"id": "R13", "if": ["H02", "F13"], "then": "K02", "cf": 0.85, "source": "zaenglein2016"},
+    {"id": "R14", "if": ["F03", "F04"], "then": "K02", "cf": 0.6, "source": "zaenglein2016"},
+    {"id": "R15", "if": ["F05"], "then": "K03", "cf": 0.8, "source": "zaenglein2016"},
+    {"id": "R16", "if": ["F05", "F16"], "then": "K03", "cf": 0.9, "source": "dermnet_acne"},
+    {"id": "R17", "if": ["H05"], "then": "K04", "cf": 0.7, "source": "dermnet_malassezia"},
+    {"id": "R18", "if": ["H05", "F11"], "then": "K04", "cf": 0.85, "source": "dermnet_malassezia"},
+    {"id": "R19", "if": ["H05", "F15"], "then": "K04", "cf": 0.5, "source": "dermnet_malassezia"},
+    {"id": "R20", "if": ["F10", "F21"], "then": "K05", "cf": 0.8, "source": "dermnet_acne"},
+    {"id": "R21", "if": ["F21", "H02"], "then": "K05", "cf": 0.5, "source": "zaenglein2016"},
+    {"id": "R22", "if": ["F19"], "then": "K06", "cf": 0.7, "source": "dermnet_acne"},
+    {"id": "R23", "if": ["F19", "H02"], "then": "K06", "cf": 0.85, "source": "zaenglein2016"},
+    {"id": "R24", "if": ["F20"], "then": "K07", "cf": 0.9, "source": "dermnet_acne"},
+    {"id": "R25", "if": ["F20", "F24"], "then": "K07", "cf": 0.6, "source": "dermnet_acne"},
+    {"id": "R26", "if": ["F06"], "then": "K08", "cf": 1.0, "source": "hayashi2008"},
+    {"id": "R27", "if": ["F07"], "then": "K09", "cf": 1.0, "source": "hayashi2008"},
+    {"id": "R28", "if": ["F08"], "then": "K10", "cf": 1.0, "source": "hayashi2008"},
+    {"id": "R29", "if": ["F09"], "then": "K11", "cf": 1.0, "source": "hayashi2008"},
+    {"id": "R30", "if": ["F05"], "then": "K10", "cf": 1.0, "source": "zaenglein2016"},
+    {"id": "R31", "if": ["F20", "H02"], "then": "K10", "cf": 0.4, "source": "zaenglein2016"},
+    {"id": "R32", "if": ["F06", "F14"], "then": "K12", "cf": 0.9, "source": "zaenglein2016"},
+    {"id": "R33", "if": ["F07", "F14"], "then": "K12", "cf": 0.7, "source": "zaenglein2016"},
+    {"id": "R34", "if": ["H04"], "then": "K13", "cf": 0.85, "source": "zaenglein2016"},
+    {"id": "R35", "if": ["H03"], "then": "K13", "cf": 0.8, "source": "zaenglein2016"},
+    {"id": "R36", "if": ["F20"], "then": "K13", "cf": 0.7, "source": "zaenglein2016"},
+    {"id": "R37", "if": ["F22", "H02"], "then": "K13", "cf": 0.6, "source": "zaenglein2016"},
+    {"id": "R38", "if": ["F23"], "then": "K13", "cf": 0.8, "source": "zaenglein2016"}
+  ],
+  "conclusions": {
+    "K01": {
+      "description": "Lesi didominasi komedo terbuka (blackhead) dan tertutup (whitehead) tanpa peradangan berarti. Komedo terbentuk dari sumbatan sebum dan sel kulit mati di folikel rambut.",
+      "advice": "Bersihkan wajah dua kali sehari dengan pembersih lembut. Bahan seperti salicylic acid (BHA) atau adapalene dapat membantu membuka sumbatan. Hindari memencet komedo dan gunakan produk berlabel non-comedogenic.",
+      "description_en": "Lesions are mostly open comedones (blackheads) and closed comedones (whiteheads) without significant inflammation. Comedones form when sebum and dead skin cells plug a hair follicle.",
+      "advice_en": "Wash your face twice a day with a gentle cleanser. Ingredients such as salicylic acid (BHA) or adapalene can help clear the plugs. Avoid squeezing comedones and use products labelled non-comedogenic."
+    },
+    "K02": {
+      "description": "Terdapat lesi meradang berupa papula (benjolan merah) dan/atau pustula (benjolan bernanah). Peradangan dipicu bakteri C. acnes dan respons imun kulit.",
+      "advice": "Benzoyl peroxide yang dikombinasikan dengan retinoid topikal (mis. adapalene) adalah pilihan lini pertama untuk jerawat ringan-sedang. Jangan memencet jerawat agar tidak meninggalkan noda atau bekas. Bila tidak membaik dalam 8-12 minggu, konsultasikan ke dokter.",
+      "description_en": "Inflamed lesions are present: papules (red bumps) and/or pustules (pus-filled bumps). The inflammation is driven by C. acnes bacteria and the skin's immune response.",
+      "advice_en": "Benzoyl peroxide combined with a topical retinoid (e.g. adapalene) is a first-line option for mild to moderate acne. Do not squeeze spots, so they do not leave marks or scars. If there is no improvement within 8-12 weeks, see a doctor."
+    },
+    "K03": {
+      "description": "Terdapat nodul, yaitu benjolan besar, dalam, dan sering nyeri. Jerawat nodular berisiko tinggi meninggalkan bekas permanen.",
+      "advice": "Jerawat nodular umumnya memerlukan terapi resep dokter (mis. antibiotik oral, retinoid oral, atau terapi hormonal). Jangan memencet atau menusuk nodul. Segera konsultasikan ke dokter kulit.",
+      "description_en": "Nodules are present: large, deep and often painful bumps. Nodular acne carries a high risk of permanent scarring.",
+      "advice_en": "Nodular acne usually needs prescription treatment from a doctor (e.g. oral antibiotics, oral retinoids or hormonal therapy). Do not squeeze or pierce nodules. See a dermatologist soon."
+    },
+    "K04": {
+      "description": "Bintik kecil seragam yang gatal, terutama di dahi, mengarah pada dugaan folikulitis Malassezia (fungal acne). Ini hanya dugaan; pemastian memerlukan pemeriksaan dokter.",
+      "advice": "Produk antijerawat biasa sering kurang efektif untuk kondisi ini. Pembersih/sampo berbahan ketoconazole atau selenium sulfide kadang dipakai, tetapi sebaiknya pastikan dulu diagnosisnya ke dokter. Hindari produk dengan minyak yang dapat menjadi makanan jamur Malassezia.",
+      "description_en": "Small, uniform, itchy bumps, mainly on the forehead, point to suspected Malassezia folliculitis (fungal acne). This is only a suspicion; confirming it requires a doctor's examination.",
+      "advice_en": "Regular acne products often work poorly for this condition. Cleansers/shampoos with ketoconazole or selenium sulfide are sometimes used, but it is best to have the diagnosis confirmed by a doctor first. Avoid products with oils that can feed Malassezia yeast."
+    },
+    "K05": {
+      "description": "Pola jerawat di area dagu/rahang yang memburuk menjelang haid mengarah pada pengaruh hormonal.",
+      "advice": "Catat siklus kambuhnya jerawat. Bila berat atau menetap, dokter dapat mempertimbangkan terapi hormonal (mis. kontrasepsi oral atau spironolactone) yang hanya boleh diberikan dengan resep.",
+      "description_en": "Acne on the chin/jaw that worsens before menstruation points to a hormonal influence.",
+      "advice_en": "Keep track of when your acne flares in your cycle. If it is severe or persistent, a doctor may consider hormonal therapy (e.g. oral contraceptives or spironolactone), which is available only on prescription."
+    },
+    "K06": {
+      "description": "Jerawat meninggalkan noda gelap/kecokelatan (hiperpigmentasi pasca-inflamasi/PIH). Noda ini bukan bekas permanen dan dapat memudar perlahan.",
+      "advice": "Gunakan tabir surya setiap hari agar noda tidak makin gelap. Bahan seperti niacinamide, azelaic acid, atau retinoid dapat membantu memudarkan noda. Kendalikan jerawat aktif agar tidak muncul noda baru.",
+      "description_en": "Acne leaves dark/brownish marks (post-inflammatory hyperpigmentation/PIH). These marks are not permanent scars and can fade slowly.",
+      "advice_en": "Use sunscreen every day so the marks do not darken. Ingredients such as niacinamide, azelaic acid or retinoids can help fade the marks. Keep active acne under control so new marks do not appear."
+    },
+    "K07": {
+      "description": "Terdapat bekas jerawat berupa bopeng (scar atrofik). Bekas ini merupakan perubahan struktur kulit yang permanen.",
+      "advice": "Produk perawatan rumahan umumnya tidak dapat menghilangkan bopeng. Tindakan seperti microneedling, laser, atau chemical peel dilakukan oleh dokter kulit. Kendalikan jerawat aktif agar tidak timbul bekas baru.",
+      "description_en": "Pitted acne scars (atrophic scars) are present. These scars are a permanent change in skin structure.",
+      "advice_en": "Home-care products generally cannot remove pitted scars. Procedures such as microneedling, laser or chemical peels are done by a dermatologist. Keep active acne under control so new scars do not form."
+    },
+    "K08": {
+      "description": "Jumlah lesi yang terdeteksi tergolong ringan (0-5 lesi menurut kriteria Hayashi).",
+      "advice": "Perawatan mandiri dengan produk bebas biasanya cukup. Jaga kebersihan wajah dan rutin memakai pelembap serta tabir surya.",
+      "description_en": "The number of detected lesions is mild (0-5 lesions by the Hayashi criteria).",
+      "advice_en": "Self-care with over-the-counter products is usually enough. Keep your face clean and use a moisturiser and sunscreen regularly."
+    },
+    "K09": {
+      "description": "Jumlah lesi yang terdeteksi tergolong sedang (6-20 lesi menurut kriteria Hayashi).",
+      "advice": "Perawatan mandiri dengan bahan aktif (BHA, benzoyl peroxide, adapalene) dapat dicoba secara konsisten 8-12 minggu. Bila tidak membaik, konsultasikan ke dokter.",
+      "description_en": "The number of detected lesions is moderate (6-20 lesions by the Hayashi criteria).",
+      "advice_en": "Self-care with active ingredients (BHA, benzoyl peroxide, adapalene) can be tried consistently for 8-12 weeks. If there is no improvement, see a doctor."
+    },
+    "K10": {
+      "description": "Kondisi jerawat tergolong parah (21-50 lesi menurut kriteria Hayashi, atau terdapat peradangan dalam/bekas).",
+      "advice": "Kondisi ini sebaiknya ditangani dokter kulit karena sering memerlukan obat resep untuk mencegah bekas permanen.",
+      "description_en": "The acne is severe (21-50 lesions by the Hayashi criteria, or deep inflammation/scars are present).",
+      "advice_en": "This condition is best managed by a dermatologist, as it often needs prescription medicine to prevent permanent scars."
+    },
+    "K11": {
+      "description": "Jumlah lesi yang terdeteksi tergolong sangat parah (lebih dari 50 lesi menurut kriteria Hayashi).",
+      "advice": "Segera konsultasikan ke dokter kulit. Jerawat sangat parah biasanya memerlukan terapi sistemik.",
+      "description_en": "The number of detected lesions is very severe (more than 50 lesions by the Hayashi criteria).",
+      "advice_en": "See a dermatologist soon. Very severe acne usually needs systemic therapy."
+    },
+    "K12": {
+      "description": "Kondisi ringan-sedang tanpa nodul dapat dicoba dirawat secara mandiri dengan produk bebas.",
+      "advice": "Gunakan rutinitas sederhana: pembersih lembut, bahan aktif sesuai jenis jerawat, pelembap non-comedogenic, dan tabir surya. Perkenalkan satu bahan aktif dalam satu waktu dan evaluasi setelah 8-12 minggu.",
+      "description_en": "A mild-to-moderate condition without nodules can be tried with self-care using over-the-counter products.",
+      "advice_en": "Use a simple routine: a gentle cleanser, an active ingredient suited to your acne type, a non-comedogenic moisturiser and sunscreen. Introduce one active ingredient at a time and review after 8-12 weeks."
+    },
+    "K13": {
+      "description": "Terdapat kondisi yang sebaiknya diperiksa dokter kulit (jerawat nodular atau parah, bekas bopeng, jerawat meradang yang menetap lebih dari 6 bulan, atau sedang hamil/menyusui).",
+      "advice": "Konsultasikan ke dokter kulit untuk diagnosis dan terapi yang tepat. Bila sedang hamil atau menyusui, konsultasikan ke dokter sebelum memakai bahan aktif apa pun, terutama retinoid.",
+      "description_en": "There is a condition that a dermatologist should examine (nodular or severe acne, pitted scars, inflamed acne lasting more than 6 months, or pregnancy/breastfeeding).",
+      "advice_en": "See a dermatologist for a proper diagnosis and treatment. If you are pregnant or breastfeeding, talk to a doctor before using any active ingredient, especially retinoids."
+    }
+  },
+  "sources": {
+    "zaenglein2016": "Zaenglein AL, dkk. Guidelines of care for the management of acne vulgaris. J Am Acad Dermatol. 2016;74(5):945-973.e33. doi:10.1016/j.jaad.2015.12.037",
+    "hayashi2008": "Hayashi N, dkk. Establishment of grading criteria for acne severity. J Dermatol. 2008;35(5):255-260. doi:10.1111/j.1346-8138.2007.00403.x-i1",
+    "dermnet_acne": "DermNet. Acne vulgaris. https://dermnetnz.org/topics/acne",
+    "dermnet_malassezia": "DermNet. Malassezia folliculitis. https://dermnetnz.org/topics/malassezia-folliculitis",
+    "janapati2017": "Sistem Pakar Diagnosis Penyakit Jerawat di Wajah dengan Metode Certainty Factor. JANAPATI. 2017;6(2). doi:10.23887/janapati.v6i2.11496",
+    "intech2019": "Penggunaan Certainty Factor dalam Sistem Pakar Diagnosa Penyakit Jerawat. Intech. 2019;1(2). doi:10.46772/intech.v1i02.72",
+    "busiti2022": "Sistem Pakar Pendiagnosa Jenis Jerawat Berbasis Web (Certainty Factor). BUSITI. 2022;3(1). doi:10.33096/busiti.v3i1.956",
+    "eval_acne04": "Evaluasi internal proyek ini (data val ACNE04, 116 gambar, detektor run B + post-processing di results/B_merged_640/postprocess.json): presisi tiap grade Hayashi hasil prediksi, yaitu peluang grade sebenarnya sama dengan grade yang diprediksi, dengan Laplace smoothing: ringan 0,756; sedang 0,833; parah 0,682; sangat parah 0,846. Dipakai sebagai CF fakta keparahan. Presisi (bukan akurasi per kelas) dipilih karena CF menjawab: jika sistem memprediksi grade g, seberapa yakin grade-nya benar g."
+  }
+}

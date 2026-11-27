@@ -1,0 +1,30 @@
+{
+  "acne04_labelled": {
+    "images": 6,
+    "n_none": 69,
+    "n_colour": 69,
+    "n_mask": 69,
+    "tp_none": 46,
+    "tp_colour": 46,
+    "tp_mask": 46,
+    "images_with_detections": {
+      "none": 5,
+      "colour": 5,
+      "mask": 5
+    }
+  },
+  "clear_skin": {
+    "images": 32,
+    "n_none": 37,
+    "n_colour": 29,
+    "n_mask": 28,
+    "tp_none": 0,
+    "tp_colour": 0,
+    "tp_mask": 0,
+    "images_with_detections": {
+      "none": 14,
+      "colour": 10,
+      "mask": 9
+    }
+  }
+}

@@ -1,0 +1,6 @@
+true\pred,blackhead,whitehead,papule,pustule,nodule
+blackhead,60,17,15,2,0
+whitehead,14,208,26,32,2
+papule,15,16,206,28,15
+pustule,7,37,45,102,0
+nodule,2,6,44,4,25

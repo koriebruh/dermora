@@ -1,0 +1,5 @@
+path: /home/jamalkya/dev-ai/acne-ml/data
+train: /home/jamalkya/dev-ai/acne-ml/data/det_merged/test_acne04.txt
+val: /home/jamalkya/dev-ai/acne-ml/data/det_merged/test_acne04.txt
+nc: 1
+names: ['acne']

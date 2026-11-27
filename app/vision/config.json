@@ -1,0 +1,4 @@
+{
+  "detector_run": "results/B_merged_640",
+  "classifier_run": "results/T_effb0_224"
+}

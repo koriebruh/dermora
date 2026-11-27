@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konsep A · Klinik Ceria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { cream: '#fff8f1', ink: '#2d2a32', soft: '#6b6570', mint: { 100: '#e3f7ee', 300: '#a8e6cf', 500: '#3dbf95', 700: '#1f8a68' },
+            peach: { 100: '#ffeee6', 300: '#ffc4ad', 500: '#ff9a7a' }, sky: { 100: '#e6f4ff', 300: '#a8d8ff', 500: '#5bb4f5' },
+            butter: { 100: '#fff7d6', 300: '#ffe38a' } },
+  fontFamily: { display: ['Fredoka', 'system-ui', 'sans-serif'], sans: ['Nunito', 'system-ui', 'sans-serif'] },
+  boxShadow: { sticker: '0 10px 0 -2px rgba(45,42,50,.08), 0 18px 40px -18px rgba(45,42,50,.25)' },
+} } };
+</script>
+<style>
+  @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+  @keyframes drift { 0%,100% { transform: translate(0,0) scale(1) } 50% { transform: translate(18px,-14px) scale(1.06) } }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
+  @keyframes wobble { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-6deg) } 75% { transform: rotate(6deg) } }
+  @keyframes scan { 0% { top: 6% } 100% { top: 88% } }
+  .float { animation: float 4.5s ease-in-out infinite; }
+  .blob { animation: drift 9s ease-in-out infinite; filter: blur(2px); }
+  .rise { animation: rise .7s cubic-bezier(.22,1,.36,1) both; }
+  .sticker:hover img { animation: wobble .6s ease-in-out; }
+  .scanline { animation: scan 2.6s ease-in-out infinite alternate; }
+  .card-lift { transition: transform .25s cubic-bezier(.22,1,.36,1); } .card-lift:hover { transform: translateY(-4px); }
+  .btn-pop { transition: transform .15s; } .btn-pop:hover { transform: translateY(-2px); } .btn-pop:active { transform: translateY(1px) scale(.98); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body class="bg-cream font-sans text-ink antialiased">
+  <header class="sticky top-0 z-30 border-b border-ink/5 bg-cream/90 backdrop-blur">
+    <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+      <a href="#" class="flex items-center gap-2 font-display text-xl font-semibold"><span class="grid h-9 w-9 place-items-center rounded-2xl bg-mint-300 text-lg">🔍</span>Analisis Jerawat</a>
+      <div class="hidden items-center gap-6 text-[15px] font-bold text-soft md:flex"><a href="#langkah" class="hover:text-ink">Cara pakai</a><a href="#jenis" class="hover:text-ink">Jenis jerawat</a><a href="#hasil" class="hover:text-ink">Contoh hasil</a></div>
+      <a href="/analisis" class="btn-pop rounded-full bg-ink px-5 py-2.5 font-display text-[15px] font-semibold text-cream">Mulai analisis</a>
+    </nav>
+  </header>
+  <section class="relative overflow-hidden">
+    <div class="blob absolute -left-24 top-10 h-72 w-72 rounded-full bg-mint-300/60"></div>
+    <div class="blob absolute right-10 top-40 h-60 w-60 rounded-full bg-peach-300/60" style="animation-delay:-3s"></div>
+    <div class="blob absolute bottom-0 left-1/3 h-48 w-48 rounded-full bg-sky-300/50" style="animation-delay:-6s"></div>
+    <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-6 pb-16 pt-14 md:grid-cols-2 md:pb-24 md:pt-20">
+      <div>
+        <span class="rise inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-bold text-mint-700 shadow-sticker">✨ Gratis · tanpa akun · foto tidak disimpan</span>
+        <h1 class="rise mt-5 font-display text-5xl font-bold leading-[1.05] md:text-6xl" style="animation-delay:.08s">Kenali jerawatmu dari <span class="relative whitespace-nowrap"><span class="relative z-10">satu foto</span><span class="absolute inset-x-0 bottom-1 z-0 h-4 rounded-full bg-butter-300"></span></span></h1>
+        <p class="rise mt-5 max-w-md text-lg text-soft" style="animation-delay:.16s">Foto lewat kamera atau unggah. AI menandai tiap jerawat, mengenali 5 jenisnya, menilai keparahan, lalu menyarankan bahan aktif dan produk yang cocok.</p>
+        <div class="rise mt-8 flex flex-wrap gap-3" style="animation-delay:.24s">
+          <a href="/analisis" class="btn-pop rounded-full bg-mint-500 px-7 py-3.5 font-display text-lg font-semibold text-white shadow-sticker">Mulai analisis →</a>
+          <a href="#langkah" class="btn-pop rounded-full bg-white px-7 py-3.5 font-display text-lg font-semibold shadow-sticker">Lihat cara pakai</a>
+        </div>
+      </div>
+      <div class="relative flex items-end justify-center gap-2">
+        <div class="absolute bottom-0 h-16 w-3/4 rounded-[50%] bg-ink/5"></div>
+        <img src="/static/img/konsep/maskot-cewe.webp" alt="Maskot dokter kulit perempuan" class="float relative h-[380px] w-auto drop-shadow-xl md:h-[440px]">
+        <img src="/static/img/konsep/maskot-cowo.webp" alt="Maskot dokter kulit laki-laki" class="float relative h-[360px] w-auto drop-shadow-xl md:h-[420px]" style="animation-delay:-2s" onerror="this.remove()">
+      </div>
+    </div>
+  </section>
+  <section id="langkah" class="mx-auto max-w-6xl px-6 py-20">
+    <h2 class="font-display text-4xl font-bold">Cara pakai, 3 langkah</h2>
+    <div class="mt-10 grid gap-6 md:grid-cols-3"><div class="card-lift sticker rounded-[28px] bg-mint-100 p-6 shadow-sticker"><div class="flex items-center gap-3"><img src="/static/img/konsep/langkah-1.webp" alt="" class="h-16 w-16 object-contain" onerror="this.outerHTML='<span class=&quot;grid h-12 w-12 place-items-center rounded-2xl bg-white font-display text-xl font-bold&quot;>1</span>'"><span class="font-display text-sm font-semibold text-soft">Langkah 1</span></div><h3 class="mt-4 font-display text-2xl font-semibold">Ambil foto</h3><p class="mt-2 text-soft">Panduan oval memotret otomatis saat posisi, cahaya, dan dahi sudah pas.</p></div><div class="card-lift sticker rounded-[28px] bg-peach-100 p-6 shadow-sticker"><div class="flex items-center gap-3"><img src="/static/img/konsep/langkah-2.webp" alt="" class="h-16 w-16 object-contain" onerror="this.outerHTML='<span class=&quot;grid h-12 w-12 place-items-center rounded-2xl bg-white font-display text-xl font-bold&quot;>2</span>'"><span class="font-display text-sm font-semibold text-soft">Langkah 2</span></div><h3 class="mt-4 font-display text-2xl font-semibold">Isi kuesioner</h3><p class="mt-2 text-soft">14 pertanyaan singkat soal kulit, keluhan, dan bahan yang ingin dihindari.</p></div><div class="card-lift sticker rounded-[28px] bg-sky-100 p-6 shadow-sticker"><div class="flex items-center gap-3"><img src="/static/img/konsep/langkah-3.webp" alt="" class="h-16 w-16 object-contain" onerror="this.outerHTML='<span class=&quot;grid h-12 w-12 place-items-center rounded-2xl bg-white font-display text-xl font-bold&quot;>3</span>'"><span class="font-display text-sm font-semibold text-soft">Langkah 3</span></div><h3 class="mt-4 font-display text-2xl font-semibold">Lihat hasil</h3><p class="mt-2 text-soft">Letak jerawat, jenis, keparahan, dan penjelasan sistem pakar.</p></div></div>
+  </section>
+  <section id="jenis" class="bg-white py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class="font-display text-4xl font-bold">Kenalan dulu sama 5 jenis jerawat</h2>
+      <p class="mt-3 max-w-2xl text-lg text-soft">Tiap kotak di hasil analisis diberi warna sesuai jenisnya.</p>
+      <div class="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5"><div class="card-lift sticker rounded-[28px] border border-ink/5 bg-cream p-5 text-center"><img src="/static/img/konsep/jenis-blackhead.webp" alt="" class="mx-auto h-24 w-24 object-contain"><p class="mt-3 flex items-center justify-center gap-2 font-display text-lg font-semibold"><span class="h-3 w-3 rounded border-2" style="border-color:#475569"></span>Komedo hitam</p><p class="mt-1 text-sm text-soft">Pori tersumbat yang menghitam di permukaan.</p></div><div class="card-lift sticker rounded-[28px] border border-ink/5 bg-cream p-5 text-center"><img src="/static/img/konsep/jenis-whitehead.webp" alt="" class="mx-auto h-24 w-24 object-contain"><p class="mt-3 flex items-center justify-center gap-2 font-display text-lg font-semibold"><span class="h-3 w-3 rounded border-2" style="border-color:#0ea5e9"></span>Komedo putih</p><p class="mt-1 text-sm text-soft">Benjolan kecil tertutup, warna kulit atau putih.</p></div><div class="card-lift sticker rounded-[28px] border border-ink/5 bg-cream p-5 text-center"><img src="/static/img/konsep/jenis-papule.webp" alt="" class="mx-auto h-24 w-24 object-contain"><p class="mt-3 flex items-center justify-center gap-2 font-display text-lg font-semibold"><span class="h-3 w-3 rounded border-2" style="border-color:#f97316"></span>Papula</p><p class="mt-1 text-sm text-soft">Benjolan merah tanpa nanah, sering terasa nyeri.</p></div><div class="card-lift sticker rounded-[28px] border border-ink/5 bg-cream p-5 text-center"><img src="/static/img/konsep/jenis-pustule.webp" alt="" class="mx-auto h-24 w-24 object-contain"><p class="mt-3 flex items-center justify-center gap-2 font-display text-lg font-semibold"><span class="h-3 w-3 rounded border-2" style="border-color:#eab308"></span>Pustula</p><p class="mt-1 text-sm text-soft">Benjolan merah dengan puncak berisi nanah.</p></div><div class="card-lift sticker rounded-[28px] border border-ink/5 bg-cream p-5 text-center"><img src="/static/img/konsep/jenis-nodule.webp" alt="" class="mx-auto h-24 w-24 object-contain"><p class="mt-3 flex items-center justify-center gap-2 font-display text-lg font-semibold"><span class="h-3 w-3 rounded border-2" style="border-color:#dc2626"></span>Nodul</p><p class="mt-1 text-sm text-soft">Benjolan besar dan dalam, sebaiknya ke dokter.</p></div></div>
+    </div>
+  </section>
+  <section id="hasil" class="mx-auto grid max-w-6xl items-center gap-10 px-6 py-20 md:grid-cols-2">
+    <div class="relative overflow-hidden rounded-[32px] bg-white p-3 shadow-sticker">
+      <img src="/static/img/contoh-hasil.webp" alt="Contoh hasil: delapan jerawat ditandai" class="aspect-[4/5] w-full rounded-[24px] object-cover object-top">
+      <div class="scanline pointer-events-none absolute inset-x-3 h-1 rounded-full bg-mint-500/70 shadow-[0_0_24px_6px_rgba(61,191,149,.45)]"></div>
+    </div>
+    <div>
+      <h2 class="font-display text-4xl font-bold">Hasilnya jelas, nggak bikin bingung</h2>
+      <div class="mt-8 space-y-4">
+        <div class="card-lift rounded-3xl bg-mint-100 p-5"><p class="font-display text-lg font-semibold">8 jerawat · keparahan ringan</p><p class="text-soft">6 papula dan 2 pustula di dahi dan pipi.</p></div>
+        <div class="card-lift rounded-3xl bg-peach-100 p-5"><p class="font-display text-lg font-semibold">Sistem pakar: papulopustular 76%</p><p class="text-soft">38 aturan Forward Chaining + Certainty Factor, tiap langkahnya bisa dibaca.</p></div>
+        <div class="card-lift rounded-3xl bg-sky-100 p-5"><p class="font-display text-lg font-semibold">Niacinamide, BHA, sulfur</p><p class="text-soft">Plus produk yang cocok, dengan link toko resmi.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="px-6 pb-20">
+    <div class="relative mx-auto max-w-6xl overflow-hidden rounded-[40px] bg-mint-300 px-8 py-14 md:px-14">
+      <div class="blob absolute -right-10 -top-10 h-56 w-56 rounded-full bg-butter-300/70"></div>
+      <h2 class="relative font-display text-4xl font-bold">Siap cek kulitmu?</h2>
+      <p class="relative mt-2 max-w-md text-lg">Gratis, tanpa akun, dan fotomu tidak disimpan.</p>
+      <a href="/analisis" class="btn-pop relative mt-6 inline-block rounded-full bg-ink px-7 py-3.5 font-display text-lg font-semibold text-cream">Mulai analisis →</a>
+      <img src="/static/img/konsep/loading.webp" alt="" class="float absolute -bottom-4 right-8 hidden h-60 md:block" onerror="this.src='/static/img/konsep/maskot-cewe.webp'">
+    </div>
+  </section>
+  <footer class="pb-10 text-center text-sm text-soft">Prototipe UAS Kecerdasan Buatan · bukan diagnosis medis · ilustrasi dibuat dengan ChatGPT</footer>
+</body>
+</html>

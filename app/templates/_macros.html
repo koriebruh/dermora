@@ -1,0 +1,4 @@
+{#- Shared template helpers. Import with: {% from "_macros.html" import ico %} -#}
+{% macro ico(name, size=24, cls='ico') -%}
+<img class="{{ cls }}" src="/static/img/ikon/{{ name }}.webp" alt="" width="{{ size }}" height="{{ size }}" onerror="this.remove()">
+{%- endmacro %}

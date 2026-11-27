@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="{{ current_lang() }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}Analisis Jerawat{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ t('meta.description') }}{% endblock %}">
+  <meta name="theme-color" content="#fff8f1">
+  <link rel="icon" href="/static/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Gochi+Hand&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    // Pastel design system ("gabungan" concept): cream ground, ink outlines, mint/peach/sky/butter/pink/lime.
+    tailwind.config = { theme: { extend: {
+      colors: {
+        cream: '#fff8f1', ink: '#2d2a32', soft: '#625d68', line: 'rgb(45 42 50 / 0.12)',
+        mint: { 50: '#f1fbf6', 100: '#e3f7ee', 300: '#a8e6cf', 500: '#3dbf95', 700: '#1c7d5e' },
+        peach: { 100: '#ffeee6', 300: '#ffc4ad', 500: '#ff9a7a', 700: '#b4532f' },
+        sky: { 100: '#e6f4ff', 300: '#a8d8ff', 500: '#5bb4f5', 700: '#1f6fa8' },
+        butter: { 100: '#fff7d6', 300: '#ffe38a', 700: '#8a6a00' },
+        bubble: { 100: '#ffe8f0', 300: '#ffb3cb', 700: '#a3264f' },
+        lime: { 100: '#f1fbd9', 300: '#c9f27b', 700: '#4d6b0f' },
+      },
+      fontFamily: { display: ['Fredoka', 'system-ui', 'sans-serif'], sans: ['Nunito', 'system-ui', 'sans-serif'], hand: ['"Gochi Hand"', 'cursive'] },
+    } } };
+  </script>
+  <link rel="stylesheet" href="/static/css/pastel.css">
+  <link rel="stylesheet" href="/static/css/app.css">
+  {% block head %}{% endblock %}
+</head>
+<body class="min-h-screen bg-cream font-sans text-ink antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:border-2 focus:border-ink focus:bg-white focus:px-4 focus:py-2">{{ t('skip') }}</a>
+  {% set path = request.url.path %}
+  {% set menu = [
+    ("/", t("nav.home"), "rumah", ""), ("/analisis", t("nav.analyze"), "kaca-pembesar", ""), ("/skincare", t("nav.skincare"), "botol", ""),
+    ("/bahan-aktif", t("nav.ingredients"), "labu", ""), ("/konsultasi", t("nav.consult"), "chat", t("nav.new")), ("/tentang", t("nav.about"), "topi-wisuda", ""),
+  ] %}
+  <header class="sticky top-0 z-40 border-b-2 border-ink bg-cream/95 backdrop-blur">
+    <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5" aria-label="{{ t('nav.aria') }}">
+      <a href="/" class="flex shrink-0 items-center gap-2 font-display text-lg font-semibold sm:text-xl">
+        <img src="/static/img/konsep/logo.webp" alt="" width="40" height="40" class="h-10 w-10 rounded-full border-2 border-ink bg-mint-300 object-cover">
+        <span class="hidden min-[400px]:inline">{{ t('brand') }}</span>
+      </a>
+      <ul class="hidden items-center gap-0.5 text-[15px] font-bold xl:flex">
+        {% for href, label, icon, badge in menu %}
+        {% set on = (path == href) or (href != "/" and path.startswith(href)) %}
+        <li><a href="{{ href }}" class="nav-link{% if on %} is-on{% endif %}"{% if on %} aria-current="page"{% endif %}>{{ label }}{% if badge %}<span class="ml-1 rounded-full border-2 border-ink bg-butter-300 px-1.5 text-[11px] leading-4">{{ badge }}</span>{% endif %}</a></li>
+        {% endfor %}
+      </ul>
+      <div class="flex items-center gap-2">
+        {% set other = 'en' if current_lang() == 'id' else 'id' %}
+        <a href="{{ request.url.path }}?lang={{ other }}" class="lang-switch" hreflang="{{ other }}" aria-label="{{ t('nav.lang') }}: {{ 'English' if other == 'en' else 'Bahasa Indonesia' }}"><img src="/static/img/ikon/dunia.webp" alt="" width="20" height="20" class="h-5 w-5" onerror="this.remove()"><span class="{{ 'is-on' if current_lang() == 'id' }}">ID</span><span class="{{ 'is-on' if current_lang() == 'en' }}">EN</span></a>
+        {% block navcta %}<a href="/analisis" class="btn btn-primary hidden whitespace-nowrap !px-4 text-[15px] sm:inline-flex sm:!px-5">{{ t('nav.cta') }}</a>{% endblock %}
+        <button type="button" id="nav-toggle" class="btn btn-secondary !h-11 !w-11 !p-0 xl:hidden" aria-expanded="false" aria-controls="nav-sheet" aria-label="{{ t('nav.menu_open') }}">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div id="nav-sheet" class="nav-sheet xl:hidden" hidden>
+      <ul class="mx-auto grid max-w-6xl gap-2 px-5 pb-5 pt-2">
+        {% for href, label, icon, badge in menu %}
+        {% set on = (path == href) or (href != "/" and path.startswith(href)) %}
+        <li><a href="{{ href }}" class="flex items-center gap-3 rounded-2xl border-2 border-ink px-4 py-3 font-display text-lg font-semibold {{ 'bg-mint-300' if on else 'bg-white' }}"{% if on %} aria-current="page"{% endif %}><img src="/static/img/ikon/{{ icon }}.webp" alt="" width="28" height="28" class="h-7 w-7" onerror="this.remove()">{{ label }}{% if badge %}<span class="ml-auto rounded-full border-2 border-ink bg-butter-300 px-2 text-xs">{{ badge }}</span>{% endif %}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </header>
+  {% if fake %}
+  <div class="border-b-2 border-ink bg-butter-300 px-4 py-2 text-center text-sm font-bold" role="status">
+    {{ t('demo_banner') }}
+  </div>
+  {% endif %}
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="relative mt-16 bg-white">
+    <div class="wave wave-top" style="--wave:#fff"></div>
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 pb-10 pt-12 md:grid-cols-[1.3fr_repeat(3,1fr)]">
+      <div>
+        <a href="/" class="flex items-center gap-2 font-display text-2xl font-semibold"><img src="/static/img/konsep/logo.webp" alt="" width="44" height="44" class="h-11 w-11 rounded-full border-2 border-ink bg-mint-300">{{ t('brand') }}</a>
+        <p class="mt-3 max-w-xs text-soft">{{ t('footer.tagline') }}</p>
+        <img src="/static/img/konsep/duo.webp" alt="" width="720" height="534" loading="lazy" class="mt-4 w-44">
+      </div>
+      {% for title, links in [
+        (t('footer.features'), [("/analisis", t('footer.f_analyze')), ("/skincare", t('footer.f_catalog')), ("/bahan-aktif", t('footer.f_ingredients')), ("/konsultasi", t('footer.f_consult'))]),
+        (t('footer.learn'), [("/#jenis", t('footer.l_types')), ("/#keparahan", t('footer.l_severity')), ("/tentang#cara-kerja", t('footer.l_how')), ("/#pertanyaan", t('footer.l_faq'))]),
+        (t('footer.project'), [("/tentang", t('footer.p_about')), ("/tentang#data", t('footer.p_data')), ("/tentang#privasi", t('footer.p_privacy'))]),
+      ] %}
+      <nav aria-label="{{ title }}">
+        <h2 class="font-hand text-2xl text-mint-700">{{ title }}</h2>
+        <ul class="mt-3 grid gap-2 text-soft">{% for href, label in links %}<li><a class="foot-link" href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul>
+      </nav>
+      {% endfor %}
+    </div>
+    <div class="border-t-2 border-ink/10 bg-mint-50">
+      <div class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-4 text-sm text-soft md:flex-row md:items-center md:justify-between">
+        <span>{{ t('footer.legal') }} · <b class="text-ink">{{ t('footer.not_diagnosis') }}</b></span>
+        <span>{{ t('footer.privacy_line') }}</span>
+      </div>
+      <p class="mx-auto max-w-6xl px-5 pb-4 text-xs text-soft">{{ t('footer.logos') }}</p>
+    </div>
+  </footer>
+  <script id="i18n" type="application/json">{{ js_strings()|tojson }}</script>
+  <script type="module" src="/static/js/pastel.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

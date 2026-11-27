@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+{% block title %}{{ t('home.title') }}{% endblock %}
+{% set types = [
+  ("blackhead", "#475569", "bg-sky-100"), ("whitehead", "#0ea5e9", "bg-mint-100"), ("papule", "#f97316", "bg-peach-100"),
+  ("pustule", "#eab308", "bg-butter-100"), ("nodule", "#dc2626", "bg-bubble-100"),
+] %}
+{% from "_macros.html" import ico %}
+{% block head %}<link rel="preload" as="image" href="/static/img/demo-wajah.webp"><link rel="stylesheet" href="/static/css/home.css">{% endblock %}
+{% block content %}
+<!-- hero -->
+<section class="sec bg-doodle overflow-hidden !pt-12 md:!pt-16">
+  <div class="blob -left-24 top-10 h-72 w-72 bg-mint-300/60"></div>
+  <div class="blob right-0 top-24 h-64 w-64 bg-peach-300/60" style="animation-delay:-3s"></div>
+  <span class="sparkle" style="left:6%;top:70%"></span><span class="sparkle" style="left:46%;top:12%;animation-delay:-1s"></span><span class="sparkle" style="left:92%;top:78%;animation-delay:-2s"></span>
+  <div class="relative mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[1.05fr_1fr]">
+    <div>
+      <p class="rise eyebrow">{{ ico('otak', 28, '') }}{{ t('home.chip_ai') }}</p>
+      <h1 class="rise mt-3 font-display text-5xl font-bold leading-[1.04] md:text-[64px]" style="animation-delay:.08s">{{ t('home.h1_a') }} <span class="underline-butter relative z-0">{{ t('home.h1_b') }}</span></h1>
+      <p class="rise mt-5 max-w-md text-lg text-soft" style="animation-delay:.16s">{{ t('home.lead') }}</p>
+      <div class="rise mt-8 flex flex-wrap gap-3" style="animation-delay:.24s">
+        <a href="/analisis" class="btn btn-primary btn-lg">{{ t('nav.cta') }} →</a>
+        <a href="#demo" class="btn btn-secondary btn-lg">{{ t('home.cta_demo') }}</a>
+      </div>
+      <dl class="rise mt-10 grid max-w-md grid-cols-3 gap-3" style="animation-delay:.32s">
+        <div class="rounded-2xl border-2 border-ink bg-white p-3 text-center"><dt class="text-xs font-bold text-soft">{{ t('home.stat_types') }}</dt><dd class="font-display text-3xl font-bold" data-count="5">5</dd></div>
+        <div class="rounded-2xl border-2 border-ink bg-white p-3 text-center"><dt class="text-xs font-bold text-soft">{{ t('home.stat_rules') }}</dt><dd class="font-display text-3xl font-bold" data-count="38">38</dd></div>
+        <div class="rounded-2xl border-2 border-ink bg-white p-3 text-center"><dt class="text-xs font-bold text-soft">{{ t('home.stat_products') }}</dt><dd class="font-display text-3xl font-bold" data-count="2734">2.734</dd></div>
+      </dl>
+    </div>
+    <div class="relative mx-auto h-[400px] w-full max-w-md md:h-[470px]" data-tilt>
+      <div class="absolute inset-x-4 bottom-0 top-8 rounded-[40px] border-2 border-ink bg-mint-100 shadow-[5px_5px_0_0_#2d2a32]"></div>
+      <svg class="spin-slow absolute -right-1 top-0 h-24 w-24" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2l9 20 22-6-6 22 20 9-20 9 6 22-22-6-9 20-9-20-22 6 6-22-20-9 20-9-6-22 22 6z" fill="#ffe38a" stroke="#2d2a32" stroke-width="2.5"/></svg>
+      <img src="/static/img/konsep/maskot-cewe.webp" alt="" width="472" height="900" class="float absolute bottom-4 left-6 h-[330px] w-auto md:h-[395px]">
+      <img src="/static/img/konsep/maskot-cowo.webp" alt="" width="402" height="900" class="float absolute bottom-4 right-6 h-[315px] w-auto md:h-[380px]" style="animation-delay:-2s">
+      <p class="hand-note absolute -left-2 top-16 hidden rotate-[-6deg] rounded-2xl border-2 border-ink bg-white px-3 py-1.5 text-xl shadow-[3px_3px_0_0_#2d2a32] md:block">{{ t('home.bubble') }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- ribbon -->
+<div class="marquee-wrap -rotate-1 border-y-2 border-ink bg-bubble-300 py-3" aria-label="{{ t('home.marquee_label') }}">
+  <div class="marquee gap-10 whitespace-nowrap font-display text-2xl font-semibold">
+    {% for _ in range(2) %}{% for k, _c, _b in types %}<span class="flex items-center gap-3 pr-10"><img src="/static/img/konsep/jenis-{{ k }}.webp" alt="" width="40" height="40" class="h-10 w-10 object-contain">{{ t('home.t_' ~ k) }} ✦</span>{% endfor %}{% endfor %}
+  </div>
+</div>
+
+<!-- live demo -->
+<section id="demo" class="sec scroll-mt-16">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="reveal flex flex-wrap items-end justify-between gap-4">
+      <div class="sec-head">
+        <p class="eyebrow">{{ ico('kaca-pembesar') }}{{ t('home.demo_eyebrow') }}</p>
+        <h2 class="mt-2 font-display text-4xl font-bold md:text-5xl">{{ t('home.demo_h2') }}</h2>
+        <p class="mt-2 text-lg text-soft">{{ t('home.demo_lead') }}</p>
+      </div>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="{{ t('home.filter_group') }}">
+        <button type="button" data-filter="all" aria-pressed="true" class="chip">{{ t('home.filter_all') }} (8)</button>
+        <button type="button" data-filter="papule" aria-pressed="false" class="chip"><i style="--c:#f97316"></i>{{ t('home.t_papule') }} (6)</button>
+        <button type="button" data-filter="pustule" aria-pressed="false" class="chip"><i style="--c:#eab308"></i>{{ t('home.t_pustule') }} (2)</button>
+      </div>
+    </div>
+    <div class="reveal mt-8 grid items-start gap-6 md:grid-cols-[1.15fr_1fr]">
+      <div class="card-ink p-3">
+        <div id="demo-stage" class="relative overflow-hidden rounded-[20px]">
+          <img src="/static/img/demo-wajah.webp" alt="{{ t('home.demo_img_alt') }}" width="900" height="1125" class="block aspect-[4/5] w-full object-cover">
+        </div>
+      </div>
+      <div class="grid gap-4 md:sticky md:top-24">
+        <div id="demo-detail" class="card-ink pop bg-white p-6" aria-live="polite">
+          <div class="flex items-center gap-4">
+            <div class="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-butter-100"><img data-d="img" src="/static/img/konsep/jenis-pustule.webp" alt="" width="64" height="64" class="h-16 w-16 object-contain"></div>
+            <div><p data-d="name" class="font-display text-2xl font-semibold"></p><p data-d="zone" class="text-soft"></p></div>
+          </div>
+          <p class="mt-5 text-sm font-bold text-soft">{{ t('home.probs') }}</p>
+          <div data-d="probs" class="mt-2 grid gap-2"></div>
+        </div>
+        <div class="card-ink bg-mint-100 p-5">
+          <p class="flex items-center gap-2 font-display text-lg font-semibold">{{ ico('otak') }}{{ t('home.expert_box') }}</p>
+          <ul class="mt-2 grid gap-1.5 text-[15px]">
+            <li>✅ {{ t('home.expert_1')|safe }}</li><li>✅ {{ t('home.expert_2')|safe }}</li><li>✅ {{ t('home.expert_3')|safe }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script id="demo-data" type="application/json">[{"id": 1, "box": [0.5724, 0.2833, 0.6157, 0.3212], "type": "pustule", "zone": "forehead", "det": 0.44, "probs": {"blackhead": 0.13, "whitehead": 0.04, "papule": 0.18, "pustule": 0.56, "nodule": 0.09}}, {"id": 2, "box": [0.6988, 0.5739, 0.746, 0.6108], "type": "pustule", "zone": "left_cheek", "det": 0.43, "probs": {"blackhead": 0.05, "whitehead": 0.03, "papule": 0.27, "pustule": 0.59, "nodule": 0.05}}, {"id": 3, "box": [0.7006, 0.6272, 0.7453, 0.6598], "type": "papule", "zone": "left_cheek", "det": 0.33, "probs": {"blackhead": 0.02, "whitehead": 0.04, "papule": 0.85, "pustule": 0.02, "nodule": 0.07}}, {"id": 4, "box": [0.2875, 0.6253, 0.3329, 0.6583], "type": "papule", "zone": "right_cheek", "det": 0.31, "probs": {"blackhead": 0.0, "whitehead": 0.01, "papule": 0.95, "pustule": 0.01, "nodule": 0.02}}, {"id": 5, "box": [0.2349, 0.5818, 0.2731, 0.6131], "type": "papule", "zone": "right_cheek", "det": 0.24, "probs": {"blackhead": 0.15, "whitehead": 0.07, "papule": 0.7, "pustule": 0.01, "nodule": 0.07}}, {"id": 6, "box": [0.2773, 0.6508, 0.3149, 0.6812], "type": "papule", "zone": "right_cheek", "det": 0.23, "probs": {"blackhead": 0.02, "whitehead": 0.02, "papule": 0.88, "pustule": 0.03, "nodule": 0.05}}, {"id": 7, "box": [0.719, 0.5342, 0.7578, 0.5643], "type": "papule", "zone": "left_cheek", "det": 0.19, "probs": {"blackhead": 0.02, "whitehead": 0.11, "papule": 0.78, "pustule": 0.02, "nodule": 0.07}}, {"id": 8, "box": [0.531, 0.2922, 0.5662, 0.3252], "type": "papule", "zone": "forehead", "det": 0.11, "probs": {"blackhead": 0.05, "whitehead": 0.08, "papule": 0.43, "pustule": 0.02, "nodule": 0.41}}]</script>
+</section>
+
+<!-- steps -->
+<section id="cara-pakai" class="sec scroll-mt-16 !pt-0">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="reveal sec-head">
+      <p class="eyebrow">{{ ico('kilau') }}{{ t('home.steps_eyebrow') }}</p>
+      <h2 class="mt-2 font-display text-4xl font-bold md:text-5xl">{{ t('home.steps_h2') }}</h2>
+      <p class="mt-2 text-lg text-soft">{{ t('home.steps_lead') }}</p>
+    </div>
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {% for n, bg, tilt in [("1", "bg-mint-100", "tilt-l"), ("2", "bg-butter-100", "tilt-r"), ("3", "bg-bubble-100", "tilt-l")] %}
+      <article class="reveal card-ink lift {{ tilt }} {{ bg }} p-6" style="transition-delay: {{ loop.index0 * 90 }}ms">
+        <div class="flex items-center justify-between">
+          <span class="grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-white font-display text-xl font-bold">{{ n }}</span>
+          <img src="/static/img/konsep/langkah-{{ n }}.webp" alt="" width="80" height="80" class="h-20 w-20 object-contain">
+        </div>
+        <h3 class="mt-4 font-display text-2xl font-semibold">{{ t('home.step' ~ n ~ '_t') }}</h3>
+        <p class="mt-2 text-soft">{{ t('home.step' ~ n ~ '_b') }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- acne types -->
+<section id="jenis" class="sec bg-bubbles scroll-mt-16">
+  <div class="wave wave-top" style="--wave:#e6f4ff"></div>
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="reveal sec-head">
+      <p class="eyebrow">{{ ico('hati') }}{{ t('home.types_eyebrow') }}</p>
+      <h2 class="mt-2 font-display text-4xl font-bold md:text-5xl">{{ t('home.types_h2') }}</h2>
+      <p class="mt-2 text-lg text-soft">{{ t('home.types_lead') }}</p>
+    </div>
+    <div class="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
+      {% for k, color, bg in types %}
+      <button type="button" class="flip reveal h-72 text-left" aria-pressed="false" aria-label="{{ t('home.flip_aria', name=t('home.t_' ~ k)) }}" style="transition-delay: {{ loop.index0 * 70 }}ms">
+        <span class="flip__inner">
+          <span class="flip__face card-ink flex flex-col items-center justify-center bg-white p-4 text-center">
+            <span class="grid h-28 w-28 place-items-center rounded-full {{ bg }}"><img src="/static/img/konsep/jenis-{{ k }}.webp" alt="" width="96" height="96" class="h-24 w-24 object-contain"></span>
+            <span class="mt-3 flex items-center gap-2 font-display text-lg font-semibold"><span class="h-3.5 w-3.5 rounded border-[3px]" style="border-color:{{ color }}"></span>{{ t('home.t_' ~ k) }}</span>
+            <span class="hand-note mt-1 text-soft">{{ t('home.flip_hint') }}</span>
+          </span>
+          <span class="flip__face flip__back card-ink flex flex-col justify-center {{ bg }} p-4">
+            <span class="font-display text-lg font-semibold">{{ t('home.t_' ~ k) }}</span>
+            <span class="mt-2 text-sm">{{ t('home.d_' ~ k) }}</span>
+            <span class="mt-3 text-sm"><b>{{ t('home.helps') }}</b> {{ t('home.i_' ~ k) }}</span>
+          </span>
+        </span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="wave wave-bottom" style="--wave:#e6f4ff"></div>
+</section>
+
+<!-- severity simulator -->
+<section id="keparahan" class="sec scroll-mt-16">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-2">
+    <div class="reveal">
+      <p class="eyebrow">{{ ico('peringatan') }}{{ t('home.sev_eyebrow') }}</p>
+      <h2 class="mt-2 font-display text-4xl font-bold md:text-5xl">{{ t('home.sev_h2') }}</h2>
+      <p class="mt-3 text-lg text-soft">{{ t('home.sev_lead')|safe }}</p>
+      <label for="sev-range" class="mt-8 block font-bold">{{ t('home.sev_label') }} <span id="sev-count" class="font-display text-2xl">8</span></label>
+      <input id="sev-range" type="range" min="0" max="60" value="8" class="range mt-3 w-full">
+      <div class="mt-2 flex justify-between text-xs font-bold text-soft"><span>0</span><span>5</span><span>20</span><span>50</span><span>60+</span></div>
+    </div>
+    <div class="reveal card-ink bg-white p-8 text-center" data-tilt>
+      <img id="sev-img" src="/static/img/konsep/ringan.webp" alt="" width="220" height="212" class="pop mx-auto h-52 w-auto object-contain">
+      <p id="sev-badge" class="mt-4 inline-block rounded-full border-2 border-ink bg-mint-300 px-4 py-1 font-display text-lg font-semibold"><span id="sev-label"></span></p>
+      <p id="sev-text" class="mx-auto mt-3 max-w-xs text-soft"></p>
+    </div>
+  </div>
+</section>
+
+<!-- CF calculator -->
+<section id="keyakinan" class="sec bg-mint-100 scroll-mt-16">
+  <div class="wave wave-top" style="--wave:#e3f7ee"></div>
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="reveal card-ink grid items-center gap-8 bg-white p-6 md:grid-cols-[1.2fr_1fr] md:p-10">
+      <div>
+        <p class="eyebrow">{{ ico('otak') }}{{ t('home.cf_eyebrow') }}</p>
+        <h2 class="mt-2 font-display text-3xl font-bold md:text-4xl">{{ t('home.cf_h2') }}</h2>
+        <p class="mt-2 text-soft">{{ t('home.cf_lead') }}</p>
+        <label for="cf1" class="mt-6 flex justify-between font-bold"><span>{{ t('home.cf_1') }}</span><span id="cf1-out" class="tabular-nums">0.60</span></label>
+        <input id="cf1" type="range" min="0" max="100" value="60" class="range mt-2 w-full">
+        <label for="cf2" class="mt-5 flex justify-between font-bold"><span>{{ t('home.cf_2') }}</span><span id="cf2-out" class="tabular-nums">0.40</span></label>
+        <input id="cf2" type="range" min="0" max="100" value="40" class="range mt-2 w-full">
+        <p class="mt-6 rounded-2xl bg-butter-100 p-4 font-mono text-sm">CF<sub>gabungan</sub> = CF<sub>1</sub> + CF<sub>2</sub> × (1 − CF<sub>1</sub>)<br><span id="cf-formula" class="font-bold"></span></p>
+      </div>
+      <div class="relative mx-auto h-56 w-56">
+        <svg viewBox="0 0 120 120" class="h-full w-full -rotate-90" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" fill="#fff8f1" stroke="#2d2a3222" stroke-width="12"/>
+          <circle id="cf-ring" cx="60" cy="60" r="52" fill="none" stroke="#3dbf95" stroke-width="12" stroke-linecap="round" style="transition: stroke-dashoffset .5s cubic-bezier(.22,1,.36,1)"/>
+        </svg>
+        <div class="absolute inset-0 grid place-items-center text-center"><div><p id="cf-out" class="font-display text-5xl font-bold" aria-live="polite">76%</p><p class="text-sm font-bold text-soft">{{ t('home.cf_conf') }}</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="wave wave-bottom" style="--wave:#e3f7ee"></div>
+</section>
+
+<!-- why (marketing) -->
+<section id="kenapa" class="sec">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="reveal sec-head">
+      <p class="eyebrow">{{ ico('kilau') }}{{ t('home.why_eyebrow') }}</p>
+      <h2 class="mt-2 font-display text-4xl font-bold md:text-5xl">{{ t('home.why_h2') }}</h2>
+    </div>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {% for n, icon, bg, tilt in [("1", "hadiah", "bg-butter-100", "tilt-l"), ("2", "gembok", "bg-sky-100", "tilt-r"), ("3", "otak", "bg-bubble-100", "tilt-l"), ("4", "botol", "bg-mint-100", "tilt-r")] %}
+      <article class="reveal card-ink lift {{ tilt }} {{ bg }} p-6" style="transition-delay: {{ loop.index0 * 80 }}ms">
+        <span class="grid h-16 w-16 place-items-center rounded-2xl border-2 border-ink bg-white"><img src="/static/img/ikon/{{ icon }}.webp" alt="" width="44" height="44" class="h-11 w-11 object-contain" onerror="this.remove()"></span>
+        <h3 class="mt-4 font-display text-xl font-semibold">{{ t('home.why' ~ n ~ '_t') }}</h3>
+        <p class="mt-2 text-soft">{{ t('home.why' ~ n ~ '_b') }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- faq -->
+<section id="pertanyaan" class="sec scroll-mt-16 !pt-0">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[1fr_1.4fr]">
+    <div class="reveal">
+      <p class="eyebrow">{{ ico('chat') }}FAQ</p>
+      <h2 class="mt-2 font-display text-4xl font-bold md:text-5xl">{{ t('home.faq_h2') }}</h2>
+      <p class="mt-3 text-lg text-soft">{{ t('home.faq_lead') }}</p>
+      <img src="/static/img/konsep/maskot-cowo.webp" alt="" width="402" height="900" class="float mt-6 hidden h-72 w-auto md:block">
+    </div>
+    <div class="grid content-start gap-4">
+      {% for n in ["1", "2", "3", "4", "5"] %}
+      <details class="reveal card-ink group p-5" {% if loop.first %}open{% endif %}>
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold">{{ t('home.q' ~ n) }}<span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-ink bg-butter-100 transition-transform group-open:rotate-45">+</span></summary>
+        <p class="mt-3 text-soft">{{ t('home.a' ~ n) }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- cta -->
+<section class="px-5 pb-8">
+  <div class="reveal card-ink relative mx-auto max-w-6xl overflow-hidden bg-mint-300 px-8 py-14 md:px-14">
+    <div class="blob -right-10 -top-10 h-56 w-56 bg-butter-300/80"></div>
+    <span class="sparkle" style="left:40%;top:18%"></span><span class="sparkle" style="left:58%;top:70%;animation-delay:-1.4s"></span>
+    <h2 class="relative font-display text-4xl font-bold md:text-5xl">{{ t('home.cta_h2') }}</h2>
+    <p class="relative mt-2 max-w-md text-lg">{{ t('home.cta_lead') }}</p>
+    <a href="/analisis" class="btn btn-dark btn-lg relative mt-6">{{ t('nav.cta') }} →</a>
+    <img src="/static/img/konsep/kosong.webp" alt="" width="300" height="300" class="float absolute -bottom-2 right-8 hidden h-60 w-auto md:block">
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/home.js"></script>{% endblock %}

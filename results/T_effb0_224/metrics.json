@@ -1,0 +1,149 @@
+{
+  "name": "T_effb0_224",
+  "model": "efficientnet_b0.ra_in1k",
+  "imgsz": 224,
+  "weights": "runs/types/T_effb0_224/best.pt",
+  "train_counts": {
+    "blackhead": 374,
+    "whitehead": 863,
+    "papule": 1093,
+    "pustule": 727,
+    "nodule": 120
+  },
+  "val": {
+    "n": 480,
+    "accuracy": 0.6833333333333333,
+    "balanced_accuracy": 0.6374407840930368,
+    "macro_f1": 0.6296245284193898,
+    "weighted_f1": 0.6808917772317119,
+    "roc_auc_macro_ovr": 0.8293853943888703,
+    "pr_auc_macro": 0.6251694905364038,
+    "per_class": {
+      "blackhead": {
+        "precision": 0.717948717948718,
+        "recall": 0.8484848484848485,
+        "f1-score": 0.7777777777777778,
+        "support": 33.0
+      },
+      "whitehead": {
+        "precision": 0.7962962962962963,
+        "recall": 0.7747747747747747,
+        "f1-score": 0.7853881278538812,
+        "support": 111.0
+      },
+      "papule": {
+        "precision": 0.6995073891625616,
+        "recall": 0.7064676616915423,
+        "f1-score": 0.7029702970297029,
+        "support": 201.0
+      },
+      "pustule": {
+        "precision": 0.6074766355140186,
+        "recall": 0.6074766355140186,
+        "f1-score": 0.6074766355140186,
+        "support": 107.0
+      },
+      "nodule": {
+        "precision": 0.30434782608695654,
+        "recall": 0.25,
+        "f1-score": 0.27450980392156865,
+        "support": 28.0
+      },
+      "accuracy": 0.6833333333333333,
+      "macro avg": {
+        "precision": 0.6251153730017103,
+        "recall": 0.6374407840930368,
+        "f1-score": 0.6296245284193898,
+        "support": 480.0
+      },
+      "weighted avg": {
+        "precision": 0.6795915019443881,
+        "recall": 0.6833333333333333,
+        "f1-score": 0.6808917772317119,
+        "support": 480.0
+      }
+    },
+    "roc_auc_per_class": {
+      "blackhead": 0.9457663887194089,
+      "whitehead": 0.941478063429283,
+      "papule": 0.814030207386009,
+      "pustule": 0.8340056625992832,
+      "nodule": 0.6116466498103668
+    },
+    "pr_auc_per_class": {
+      "blackhead": 0.762447492346672,
+      "whitehead": 0.8478794241774527,
+      "papule": 0.7224552060347474,
+      "pustule": 0.6329037797233433,
+      "nodule": 0.16016155039980332
+    }
+  },
+  "test": {
+    "n": 928,
+    "accuracy": 0.6476293103448276,
+    "balanced_accuracy": 0.5908548398916376,
+    "macro_f1": 0.6007125382750971,
+    "weighted_f1": 0.6408937426189316,
+    "roc_auc_macro_ovr": 0.8460662566841977,
+    "pr_auc_macro": 0.6177660044519235,
+    "per_class": {
+      "blackhead": {
+        "precision": 0.6122448979591837,
+        "recall": 0.6382978723404256,
+        "f1-score": 0.625,
+        "support": 94.0
+      },
+      "whitehead": {
+        "precision": 0.7323943661971831,
+        "recall": 0.7375886524822695,
+        "f1-score": 0.734982332155477,
+        "support": 282.0
+      },
+      "papule": {
+        "precision": 0.6130952380952381,
+        "recall": 0.7357142857142858,
+        "f1-score": 0.6688311688311688,
+        "support": 280.0
+      },
+      "pustule": {
+        "precision": 0.6071428571428571,
+        "recall": 0.5340314136125655,
+        "f1-score": 0.5682451253481894,
+        "support": 191.0
+      },
+      "nodule": {
+        "precision": 0.5952380952380952,
+        "recall": 0.30864197530864196,
+        "f1-score": 0.4065040650406504,
+        "support": 81.0
+      },
+      "accuracy": 0.6476293103448276,
+      "macro avg": {
+        "precision": 0.6320230909265115,
+        "recall": 0.5908548398916376,
+        "f1-score": 0.6007125382750971,
+        "support": 928.0
+      },
+      "weighted avg": {
+        "precision": 0.6464778769084126,
+        "recall": 0.6476293103448276,
+        "f1-score": 0.6408937426189316,
+        "support": 928.0
+      }
+    },
+    "roc_auc_per_class": {
+      "blackhead": 0.8633476197765193,
+      "whitehead": 0.8859923588696397,
+      "papule": 0.8472332451499118,
+      "pustule": 0.820298791620195,
+      "nodule": 0.8134592680047226
+    },
+    "pr_auc_per_class": {
+      "blackhead": 0.6122619042352125,
+      "whitehead": 0.7737166728147069,
+      "papule": 0.6597996006182577,
+      "pustule": 0.5924500811261247,
+      "nodule": 0.45060176346531544
+    }
+  }
+}

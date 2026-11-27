@@ -1,0 +1,17 @@
+/* Consultation chat. */
+.chat-log { max-height: 62vh; scroll-behavior: smooth; }
+.msg { max-width: 85%; padding: .75rem 1rem; border: 2px solid #2d2a32; border-radius: 20px; line-height: 1.55; animation: msg-in .35s cubic-bezier(.22, 1, .36, 1) both; overflow-wrap: anywhere; }
+.msg--ai { background: #e6f4ff; border-bottom-left-radius: 6px; }
+.msg--me { margin-left: auto; background: #a8e6cf; border-bottom-right-radius: 6px; }
+.msg--err { background: #ffe8f0; }
+.msg p + p, .msg ul, .msg ol { margin-top: .5rem; }
+.msg ul { list-style: disc; padding-left: 1.2rem; } .msg ol { list-style: decimal; padding-left: 1.2rem; }
+.msg strong { font-weight: 800; }
+.msg a { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; color: #1c7d5e; }
+.typing span { display: inline-block; width: 8px; height: 8px; margin: 0 2px; border-radius: 50%; background: #2d2a32; animation: dot 1.2s infinite; }
+.typing span:nth-child(2) { animation-delay: .15s } .typing span:nth-child(3) { animation-delay: .3s }
+.qchip { padding: .4rem .85rem; border: 2px solid #2d2a32; border-radius: 999px; background: #fff7d6; font-size: .875rem; font-weight: 700; transition: transform .15s, background-color .15s; }
+.qchip:hover { transform: translateY(-2px); background: #ffe38a; }
+.qchip:focus-visible { outline: 3px solid #5bb4f5; outline-offset: 2px; }
+@keyframes msg-in { from { opacity: 0; transform: translateY(8px) scale(.98) } to { opacity: 1; transform: none } }
+@keyframes dot { 0%, 60%, 100% { opacity: .25; transform: translateY(0) } 30% { opacity: 1; transform: translateY(-3px) } }

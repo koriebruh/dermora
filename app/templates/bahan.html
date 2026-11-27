@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+{% block title %}{{ t('bahan.title') }} · {{ t('brand') }}{% endblock %}
+{% block description %}{{ t('bahan.description') }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/pages.css">{% endblock %}
+{#- Everything below is derived from app/recommend/ingredient_rules.json (kb, already localised by the route: *_en fields win
+    in English) and app.schemas.CONCLUSIONS. The 16 actives go in the card grid; the 6 avoid-only entries go in
+    "Bahan yang sering perlu dihindari". UI texts live in app/locales/*/bahan.json. -#}
+{% set ACTIVE = ["salicylic_acid", "aha", "retinoid_otc", "adapalene", "benzoyl_peroxide", "azelaic_acid", "sulfur", "tea_tree",
+                 "antifungal", "niacinamide", "panthenol", "vitamin_c", "ceramide", "hyaluronic_acid", "glycerin", "sunscreen"] %}
+{% set AVOID = ["fragrance", "essential_oils", "drying_alcohol", "retinoids_all", "salicylic_high", "malassezia_lipids"] %}
+{#- category -> tile colour -#}
+{% set CATS = {"eksfoliasi": "bg-sky-100", "antibakteri": "bg-peach-100", "menenangkan": "bg-mint-100",
+               "mencerahkan": "bg-butter-100", "melembapkan": "bg-sky-100", "tabir-surya": "bg-butter-100"} %}
+{% set CAT_OF = {
+  "salicylic_acid": "eksfoliasi", "aha": "eksfoliasi", "retinoid_otc": "eksfoliasi", "adapalene": "eksfoliasi",
+  "benzoyl_peroxide": "antibakteri", "azelaic_acid": "antibakteri", "sulfur": "antibakteri", "tea_tree": "antibakteri", "antifungal": "antibakteri",
+  "niacinamide": "menenangkan", "panthenol": "menenangkan", "vitamin_c": "mencerahkan",
+  "ceramide": "melembapkan", "hyaluronic_acid": "melembapkan", "glycerin": "melembapkan", "sunscreen": "tabir-surya",
+} %}
+{#- questionnaire answers -> short labels (wording follows analisis.html) -#}
+{% set ANSWER = {
+  "skin_type:dry": "dry", "hydration:dehydrated": "tight",
+  "skin_type:oily": "oily", "skin_type:combination": "oily", "hydration:oily_shiny": "oily",
+  "sensitive:True": "sensitive", "texture:rough": "rough", "texture:bumpy": "rough",
+  "pregnant_or_breastfeeding:True": "pregnant", "avoid_fragrance:True": "no_fragrance", "avoid_alcohol:True": "no_alcohol",
+} %}
+{#- (rule id, picture, generated icon, tone) -#}
+{% set CONCERNS = [
+  ("RR01", "/static/img/konsep/jenis-blackhead.webp", "", "#e6f4ff"),
+  ("RR02", "/static/img/konsep/jenis-papule.webp", "", "#ffeee6"),
+  ("RR03", "/static/img/konsep/jenis-nodule.webp", "", "#ffe8f0"),
+  ("RR04", "", "daun", "#f1fbd9"),
+  ("RR06", "", "kilau", "#fff7d6"),
+  ("RR07", "", "stetoskop", "#e3f7ee"),
+  ("RQ05", "", "hati", "#ffe8f0"),
+  ("RQ07", "", "perisai", "#e6f4ff"),
+] %}
+{% from "_macros.html" import ico %}
+
+{% macro rule_labels(r) -%}
+  {%- if r.if_conclusion -%}{{ conclusions[r.if_conclusion][1] if current_lang() == 'id' else t('bahan.concl.' ~ r.if_conclusion) }}
+  {%- elif r.if_answer -%}{% for k, vals in r.if_answer.items() %}{% for v in vals %}{{ t('bahan.ans.' ~ ANSWER[k ~ ':' ~ v]) if (k ~ ':' ~ v) in ANSWER else k }}|{% endfor %}{% endfor %}
+  {%- elif r.always -%}{{ t('bahan.everyone') }}{%- endif -%}
+{%- endmacro %}
+
+{#- labels of the rules that recommend (good) or avoid/remove (bad) one ingredient, de-duplicated, in rule order -#}
+{% macro labels_for(id, bad=False) -%}
+  {%- set ns = namespace(out=[]) -%}
+  {%- for r in kb.rules -%}
+    {%- set hit = (id in ((r.avoid or [])|map(attribute='id')|list) or id in (r.remove or [])) if bad else id in (r.recommend or {}) -%}
+    {%- if hit -%}{%- for l in rule_labels(r).split('|') if l and l not in ns.out -%}{%- set ns.out = ns.out + [l] -%}{%- endfor -%}{%- endif -%}
+  {%- endfor -%}{{ ns.out|join('|') }}
+{%- endmacro %}
+
+{% block content %}
+<!-- hero -->
+<section class="sec bg-doodle overflow-hidden !pt-10 md:!pt-14">
+  <div class="blob -left-24 top-8 h-72 w-72 bg-mint-300/60"></div>
+  <div class="blob right-0 top-28 h-64 w-64 bg-sky-300/60" style="animation-delay:-3s"></div>
+  <span class="sparkle" style="left:5%;top:72%"></span><span class="sparkle" style="left:48%;top:10%;animation-delay:-1s"></span><span class="sparkle" style="left:93%;top:80%;animation-delay:-2s"></span>
+  <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[1.1fr_1fr]">
+    <div>
+      <p class="rise eyebrow">{{ ico('labu', 28, '') }}{{ t('bahan.badge') }}</p>
+      <h1 class="rise mt-3 font-display text-[42px] font-bold leading-[1.04] md:text-[60px]" style="animation-delay:.08s">{{ t('bahan.h1_a') }} <span class="underline-butter relative z-0">{{ t('bahan.h1_b') }}</span> {{ t('bahan.h1_c') }}</h1>
+      <p class="rise mt-5 max-w-lg text-lg text-soft" style="animation-delay:.16s">{{ t('bahan.lead') }}</p>
+      <div class="rise mt-7 flex flex-wrap gap-3" style="animation-delay:.24s">
+        <a href="#masalah" class="btn btn-primary btn-lg">{{ t('bahan.cta_find') }} <span aria-hidden="true">↓</span></a>
+        <a href="/analisis" class="btn btn-secondary btn-lg">{{ ico('kaca-pembesar', 24) }}{{ t('bahan.cta_analyze') }}</a>
+      </div>
+      {% set n_src = kb.sources|reject('equalto', 'GENERAL')|list|length %}
+      <dl class="rise mt-9 grid max-w-md grid-cols-3 gap-3" style="animation-delay:.32s">
+        {% for n, k in [(ACTIVE|length, 'stat_active'), (AVOID|length, 'stat_avoid'), (n_src, 'stat_sources')] %}
+        <div class="pg-kpi"><dt>{{ t('bahan.' ~ k) }}</dt><dd data-count="{{ n }}">{{ n }}</dd></div>
+        {% endfor %}
+      </dl>
+    </div>
+    <div class="relative mx-auto w-full max-w-md" data-tilt>
+      <div class="pg-hero-pic tilt-r aspect-square bg-mint-100">
+        <img src="/static/img/konsep/hero-bahan.webp" alt="{{ t('bahan.hero_alt') }}" width="900" height="900" class="float"
+             onerror="this.onerror=null;this.src='/static/img/konsep/maskot-cewe.webp'">
+      </div>
+      <p class="pg-note -left-3 bottom-8 rotate-[-6deg] bg-white">{{ t('bahan.note1') }}</p>
+      <p class="pg-note -right-2 top-6 rotate-[5deg] bg-butter-100">{{ t('bahan.note2') }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- concern filter + search -->
+<section id="masalah" class="sec bg-dots scroll-mt-16">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="reveal">
+      <div class="sec-head">
+        <p class="eyebrow">{{ ico('kaca-pembesar', 28, '') }}{{ t('bahan.pick_eyebrow') }}</p>
+        <h2 class="pg-h2">{{ t('bahan.pick_h') }}</h2>
+        <p class="pg-lead">{{ t('bahan.pick_p') }}</p>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-2.5" role="group" aria-label="{{ t('bahan.pick_label') }}">
+        {% for rid, img, icon, tone in CONCERNS %}{% set label = t('bahan.c.' ~ rid) %}
+        <button type="button" class="pg-chip" data-concern="{{ rid }}" data-label="{{ label }}" aria-pressed="false" style="--t:{{ tone }}">
+          <span class="pg-chip-ico" aria-hidden="true"><img src="{{ img or '/static/img/ikon/' ~ icon ~ '.webp' }}" alt="" width="30" height="30" onerror="this.remove()"><span class="pg-fb">{{ label[0] }}</span></span>{{ label }}
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="mt-8 grid items-stretch gap-5 md:grid-cols-[1fr_1.1fr]">
+      <div id="concern-panel" class="card-ink flex items-start gap-4 bg-white p-5" aria-live="polite">
+        <img data-p="pic" src="/static/img/konsep/maskot-cowo.webp" alt="" width="402" height="900" class="h-24 w-auto shrink-0 sm:h-28">
+        <div class="min-w-0">
+          <p data-p="title" class="font-display text-xl font-semibold">{{ t('bahan.panel_title') }}</p>
+          <p data-p="body" class="mt-1 text-[15px] text-soft">{{ t('bahan.panel_body') }}</p>
+          <ul data-p="notes" class="mt-2 grid gap-2 text-sm"></ul>
+        </div>
+      </div>
+      <div class="flex flex-col justify-center">
+        <label for="ing-q" class="font-display text-lg font-semibold">{{ t('bahan.search_label') }}</label>
+        <div class="relative mt-2">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-soft"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <input id="ing-q" type="search" class="pg-search" placeholder="{{ t('bahan.search_ph') }}" autocomplete="off" aria-describedby="ing-count">
+        </div>
+        <p id="ing-count" class="mt-3 text-sm font-bold text-soft" aria-live="polite">{{ t('bahan.count', n=ACTIVE|length) }}</p>
+      </div>
+    </div>
+
+    <ul id="ing-grid" class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-label="{{ t('bahan.grid_label') }}">
+      {% for id in ACTIVE %}{% set ing = kb.ingredients[id] %}{% set cat = CAT_OF[id] %}{% set cat_label = t('bahan.cat.' ~ cat) %}
+      {% set good = labels_for(id) %}{% set bad = labels_for(id, True) %}
+      <li class="pg-ing" data-ing="{{ id }}" data-search="{{ (ing.name ~ ' ' ~ ing.match_terms|join(' ') ~ ' ' ~ cat_label ~ ' ' ~ ing.reason)|lower }}">
+        <article class="card-ink flex flex-col p-5" aria-labelledby="h-{{ id }}">
+          <span class="pg-badge" data-badge hidden></span>
+          <div class="flex items-center gap-3">
+            <span class="pg-ico {{ CATS[cat] }}" aria-hidden="true"><img src="/static/img/konsep/bahan-{{ cat }}.webp" alt="" width="56" height="56" loading="lazy" onerror="this.remove()"><span class="pg-fb">{{ ing.name[0] }}</span></span>
+            <div class="min-w-0">
+              <h3 id="h-{{ id }}" class="font-display text-xl font-semibold leading-tight">{{ ing.name }}</h3>
+              <p class="mt-1 font-hand text-lg leading-none text-mint-700">{{ cat_label }}</p>
+            </div>
+          </div>
+          <p class="mt-3 text-[15px]">{{ ing.reason }}</p>
+          {% if good %}
+          <p class="mt-4 text-xs font-extrabold uppercase tracking-wide text-soft">{{ t('bahan.good_for') }}</p>
+          <ul class="mt-1.5 flex flex-wrap gap-1.5">{% for l in good.split('|') %}<li class="pg-tag bg-mint-100">{{ l }}</li>{% endfor %}</ul>
+          {% endif %}
+          {% if bad %}
+          <p class="mt-3 text-xs font-extrabold uppercase tracking-wide text-soft">{{ t('bahan.avoid_if') }}</p>
+          <ul class="mt-1.5 flex flex-wrap gap-1.5">{% for l in bad.split('|') %}<li class="pg-tag bg-bubble-100">{{ l }}</li>{% endfor %}</ul>
+          {% endif %}
+          {% if ing.caution %}
+          <p class="mt-4 flex items-start gap-2 rounded-2xl border-2 border-ink bg-butter-100 p-3 text-sm">{{ ico('peringatan', 22, 'h-[22px] w-[22px] shrink-0') }}<span><strong>{{ t('bahan.caution') }}</strong> {{ ing.caution }}</span></p>
+          {% endif %}
+          <details class="pg-more mt-4">
+            <summary>{{ t('bahan.details') }}</summary>
+            <div class="pb-1 text-sm">
+              <p class="font-bold">{{ t('bahan.inci') }}</p>
+              <p class="mt-1 flex flex-wrap gap-1.5">{% for term in ing.match_terms %}<code class="pg-tag bg-sky-100 font-sans">{{ term }}</code>{% endfor %}</p>
+              <p class="pg-cite mt-3 text-xs text-soft"><strong>{{ t('bahan.source') }}</strong> {{ kb.sources[ing.source] }}</p>
+            </div>
+          </details>
+          <a href="/skincare?ingredient={{ id }}" class="mt-auto inline-flex min-h-[44px] items-center gap-1.5 self-start pt-2 font-bold text-mint-700 underline decoration-2 underline-offset-4 hover:text-ink">{{ ico('botol', 22) }}{{ t('bahan.shop') }} <span aria-hidden="true">→</span></a>
+        </article>
+      </li>
+      {% endfor %}
+    </ul>
+    <div id="ing-empty" class="mt-8 flex flex-col items-center gap-3 text-center" hidden>
+      <img src="/static/img/konsep/kosong.webp" alt="" width="180" height="180" class="h-40 w-auto">
+      <p class="font-display text-xl font-semibold">{{ t('bahan.empty_h') }}</p>
+      <p class="text-soft">{{ t('bahan.empty_p') }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- don't layer together: only combinations stated in the data's cautions -->
+<section class="sec bg-peach-100">
+  <div class="wave wave-top" style="--wave:#ffeee6"></div>
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="sec-head reveal">
+      <p class="eyebrow !text-peach-700">{{ ico('peringatan', 28, '') }}{{ t('bahan.mix_eyebrow') }}</p>
+      <h2 class="pg-h2">{{ t('bahan.mix_h') }}</h2>
+      <p class="pg-lead">{{ t('bahan.mix_p') }}</p>
+    </div>
+    {#- (quoted caution, left, right, tip key, the other ingredient whose caution says the same) -#}
+    {% set PAIRS = [
+      ("benzoyl_peroxide", "Retinoid", "BPO", "tip_bpo", "retinoid_otc", "tilt-l"),
+      ("aha", "AHA", "BHA / retinoid", "tip_aha", "", "tilt-r"),
+    ] %}
+    <div class="reveal mt-10 grid gap-6 md:grid-cols-2">
+      {% for src, la, lb, tip, also, tilt in PAIRS %}
+      <article class="card-ink sticker {{ tilt }} flex h-full flex-col bg-white p-5">
+        <div class="pg-pair">
+          <span class="pg-tag bg-sky-100 !text-base">{{ la }}</span><span class="pg-pair-x bg-bubble-300" role="img" aria-label="{{ t('bahan.not_with') }}">✕</span><span class="pg-tag bg-peach-300 !text-base">{{ lb }}</span>
+        </div>
+        <h3 class="mt-4 font-display text-lg font-semibold">{{ t('bahan.' ~ tip) }}</h3>
+        <blockquote class="mt-2 border-l-4 border-butter-300 pl-3 text-sm text-soft">“{{ kb.ingredients[src].caution }}”</blockquote>
+        <p class="mt-auto pt-2 text-xs text-soft">{{ t('bahan.from_note', name=kb.ingredients[src].name) }}{% if also %}{{ t('bahan.same_note', name=kb.ingredients[also].name) }}{% endif %}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <article class="reveal card-ink mt-6 flex flex-col items-center gap-4 bg-mint-100 p-5 text-center sm:flex-row sm:text-left">
+      <div class="pg-pair shrink-0"><span class="pg-tag bg-white !text-base">{{ t('bahan.pair_a') }}</span><span class="pg-pair-x bg-lime-300" role="img" aria-label="{{ t('bahan.always_with') }}">+</span><span class="pg-tag bg-butter-300 !text-base">{{ t('bahan.pair_b') }}</span></div>
+      <p class="text-sm"><strong class="font-display text-base">{{ t('bahan.pair_must') }}</strong> {{ kb.ingredients.sunscreen.reason }}</p>
+    </article>
+  </div>
+  <div class="wave wave-bottom" style="--wave:#ffeee6"></div>
+</section>
+
+<!-- avoid-only entries -->
+<section class="sec">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="sec-head reveal">
+      <p class="eyebrow !text-bubble-700">{{ ico('clipboard', 28, '') }}{{ t('bahan.avoid_eyebrow') }}</p>
+      <h2 class="pg-h2">{{ t('bahan.avoid_h') }}</h2>
+      <p class="pg-lead">{{ t('bahan.avoid_p') }}</p>
+    </div>
+    <ul id="avoid-grid" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-label="{{ t('bahan.avoid_label') }}">
+      {% for id in AVOID %}{% set ing = kb.ingredients[id] %}{% set bad = labels_for(id, True) %}
+      <li class="pg-ing" data-ing="{{ id }}" data-search="{{ (ing.name ~ ' ' ~ ing.match_terms|join(' ') ~ ' ' ~ ing.reason)|lower }}">
+        <article class="card-ink flex flex-col bg-white p-5" aria-labelledby="h-{{ id }}">
+          <span class="pg-badge" data-badge hidden></span>
+          <div class="flex items-center gap-3">
+            <span class="pg-ico bg-bubble-100" aria-hidden="true">{{ ico('peringatan', 36, '!h-9 !w-9 !object-contain') }}<span class="pg-fb">!</span></span>
+            <h3 id="h-{{ id }}" class="font-display text-lg font-semibold leading-tight">{{ ing.name }}</h3>
+          </div>
+          <p class="mt-3 text-[15px]">{{ ing.reason }}</p>
+          {% if bad %}
+          <p class="mt-4 text-xs font-extrabold uppercase tracking-wide text-soft">{{ t('bahan.avoided_if') }}</p>
+          <ul class="mt-1.5 flex flex-wrap gap-1.5">{% for l in bad.split('|') %}<li class="pg-tag bg-bubble-100">{{ l }}</li>{% endfor %}</ul>
+          {% endif %}
+          {% if ing.caution %}<p class="mt-4 flex items-start gap-2 rounded-2xl border-2 border-ink bg-butter-100 p-3 text-sm">{{ ico('clipboard', 22, 'h-[22px] w-[22px] shrink-0') }}<span><strong>{{ t('bahan.note') }}</strong> {{ ing.caution }}</span></p>{% endif %}
+          <details class="pg-more mt-auto pt-3">
+            <summary>{{ t('bahan.details') }}</summary>
+            <div class="pb-1 text-sm">
+              <p class="font-bold">{{ t('bahan.inci_short') }}</p>
+              <p class="mt-1 flex flex-wrap gap-1.5">{% for term in ing.match_terms %}<code class="pg-tag bg-sky-100 font-sans">{{ term }}</code>{% endfor %}</p>
+              <p class="pg-cite mt-3 text-xs text-soft"><strong>{{ t('bahan.source') }}</strong> {{ kb.sources[ing.source] }}</p>
+            </div>
+          </details>
+        </article>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<!-- closing CTA -->
+<section class="sec !pt-0">
+  <div class="mx-auto max-w-5xl px-5">
+    <div class="pg-cta reveal bg-sky-100">
+      <img src="/static/img/konsep/maskot-cewe.webp" alt="" width="472" height="900" loading="lazy" class="float h-40 w-auto shrink-0">
+      <div class="min-w-0">
+        <p class="eyebrow">{{ ico('chat', 28, '') }}{{ t('bahan.end_eyebrow') }}</p>
+        <h2 class="mt-1 font-display text-3xl font-bold">{{ t('bahan.end_h') }}</h2>
+        <p class="mt-2 text-soft">{{ t('bahan.end_p') }}</p>
+        <div class="mt-5 flex flex-wrap justify-center gap-3 md:justify-start">
+          <a href="/analisis" class="btn btn-primary btn-lg">{{ ico('kaca-pembesar', 24) }}{{ t('bahan.end_cta') }} <span aria-hidden="true">→</span></a>
+          <a href="/konsultasi" class="btn btn-secondary btn-lg">{{ ico('chat', 24) }}{{ t('bahan.end_cta2') }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="kb-rules">{{ kb.rules|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/bahan.js"></script>{% endblock %}

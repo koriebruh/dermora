@@ -1,0 +1,28 @@
+data/
+.venv/
+__pycache__/
+runs/
+*.pt
+logs/
+results/**/*.pt
+.pytest_cache/
+
+# local secrets
+.env
+.playwright-mcp/
+
+# face photos (ACNE04 is academic-use only + personal data): keep metrics/plots, not sample images
+results/**/*batch*.jpg
+results/scenarios/*.jpg
+results/e2e/download.json
+.taste-skill/
+app/static/models/
+
+# local tooling and test artefacts
+node_modules/
+scripts/browser/node_modules
+results/e2e/*.png
+*.log
+
+# course assignment brief (not ours to publish)
+Penugasan_*.pdf

@@ -1,0 +1,39 @@
+{
+  "contain_thr": 0.7,
+  "count_conf": 0.07,
+  "val_qwk": 0.882,
+  "test": {
+    "images": 292,
+    "accuracy": 0.8082191780821918,
+    "qwk": 0.8677091706247717,
+    "count_mae": 4.739726027397261,
+    "count_spearman": 0.9028196988664522,
+    "confusion": [
+      [
+        84,
+        19,
+        0,
+        0
+      ],
+      [
+        14,
+        104,
+        9,
+        0
+      ],
+      [
+        0,
+        6,
+        28,
+        2
+      ],
+      [
+        0,
+        2,
+        4,
+        20
+      ]
+    ]
+  },
+  "note": "Chosen on ACNE04 val by QWK; test reported once. NMS IoU 0.6 inside YOLO."
+}

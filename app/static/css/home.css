@@ -1,0 +1,39 @@
+/* Home page only: demo boxes, filter chips, flip cards, range sliders, pop-in. */
+.chip { display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .4rem .95rem; border: 2px solid #2d2a32; border-radius: 999px;
+        background: #fff; font-weight: 800; font-size: .9rem; box-shadow: 2px 2px 0 0 #2d2a32; transition: transform .15s, background-color .15s; }
+.chip i { width: 12px; height: 12px; border-radius: 3px; border: 3px solid var(--c); }
+.chip:hover { transform: translate(-1px, -1px); }
+.chip[aria-pressed="true"] { background: #c9f27b; }
+
+.demo-box { position: absolute; border: 3px solid var(--c); border-radius: 8px; background: transparent; cursor: pointer;
+            animation: box-in .5s cubic-bezier(.34, 1.56, .64, 1) both; animation-delay: calc(var(--i) * 90ms + .2s);
+            transition: background-color .2s, box-shadow .2s, transform .2s; }
+.demo-box span { pointer-events: none; position: absolute; top: -22px; left: -3px; min-width: 20px; padding: 0 5px; border-radius: 6px; background: var(--c); color: #fff;
+                 font: 700 12px/20px Nunito, sans-serif; text-align: center; }
+.demo-box:hover, .demo-box.is-on { background: rgb(255 255 255 / .28); box-shadow: 0 0 0 4px rgb(255 255 255 / .85), 0 0 0 7px var(--c); transform: scale(1.12); z-index: 2; }
+.demo-box.is-on::after { content: ""; position: absolute; inset: -10px; border: 2px dashed var(--c); border-radius: 12px; animation: spin 6s linear infinite; }
+.demo-box:focus-visible { outline: 3px solid #5bb4f5; outline-offset: 4px; }
+@keyframes box-in { from { opacity: 0; transform: scale(.3) } to { opacity: 1; transform: none } }
+
+.pop { animation: pop .45s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes pop { from { transform: scale(.85); opacity: .4 } to { transform: none; opacity: 1 } }
+
+/* flip cards: a button whose two faces turn over on click */
+.flip { perspective: 900px; background: none; border: 0; padding: 0; cursor: pointer; }
+.flip__inner { position: relative; display: block; height: 100%; transition: transform .6s cubic-bezier(.22, 1, .36, 1); transform-style: preserve-3d; }
+.flip[aria-pressed="true"] .flip__inner { transform: rotateY(180deg); }
+.flip:hover .flip__inner { transform: rotateY(-8deg); }
+.flip[aria-pressed="true"]:hover .flip__inner { transform: rotateY(172deg); }
+.flip__face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip__back { transform: rotateY(180deg); }
+.flip:focus-visible { outline: 3px solid #5bb4f5; outline-offset: 4px; border-radius: 28px; }
+
+/* range sliders: chunky pastel track filled to --p, ink thumb */
+.range { -webkit-appearance: none; appearance: none; height: 18px; border: 2px solid #2d2a32; border-radius: 999px; cursor: pointer;
+         background: linear-gradient(90deg, #a8e6cf 0 var(--p, 50%), #fff var(--p, 50%)); }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border: 3px solid #2d2a32; border-radius: 50%; background: #ffe38a; box-shadow: 2px 2px 0 0 #2d2a32; transition: transform .15s; }
+.range::-moz-range-thumb { width: 26px; height: 26px; border: 3px solid #2d2a32; border-radius: 50%; background: #ffe38a; }
+.range:active::-webkit-slider-thumb { transform: scale(1.15); }
+.range:focus-visible { outline: 3px solid #5bb4f5; outline-offset: 4px; }
+/* lesions are small: give every box an invisible 12px larger tap area (44px+ on a phone) */
+.demo-box::before { content: ""; position: absolute; inset: -12px; }

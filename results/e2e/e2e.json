@@ -1,0 +1,227 @@
+[
+  {
+    "name": "home: loads with how-to + disclaimer",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "home: link to /analisis works",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "validate: no photo -> message",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "camera: \"Dahi terlihat\" passed on a real mask before capture",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "camera: auto-capture when face fits the oval",
+    "ok": true,
+    "info": "15.6 s"
+  },
+  {
+    "name": "camera: face detected on captured photo",
+    "ok": true,
+    "info": "Wajah terdeteksi. Foto siap dianalisis."
+  },
+  {
+    "name": "validate: unanswered questions -> message",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "validate: consent required",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "analyze (camera): HTTP 200",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "analyze (camera): landmarks used (face detected)",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "analyze (camera): hair/skin mask used",
+    "ok": true,
+    "info": "segmentasi MediaPipe"
+  },
+  {
+    "name": "result (camera): annotated image shown",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "result (camera): summary cards",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "result (camera): count per type + zone",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "result (camera): conclusions with CF",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "result (camera): active rules + inference steps",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "result (camera): facts listed",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "result (camera): ingredients + routine",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "result (camera): products shown",
+    "ok": true,
+    "info": "12 produk"
+  },
+  {
+    "name": "result (camera): disclaimer",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "result (camera): model info",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "download: JSON file with result",
+    "ok": true,
+    "info": "hasil-analisis-jerawat-2026-11-27T04-23-50.json"
+  },
+  {
+    "name": "edit: back to form, photo kept",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "edit: re-analysis with changed answer",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "reset: form cleared, photo removed",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "camera stops when switching tab",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "upload: non-image rejected",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "upload: too-small image rejected",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "upload: bangs over the forehead are flagged",
+    "ok": true,
+    "info": "Rambut menutupi dahi: jerawat di balik rambut tidak terlihat. Rapikan rambut lalu ulangi foto bila bisa, atau tetap kirim foto ini."
+  },
+  {
+    "name": "upload: face detected on photo",
+    "ok": true,
+    "info": "Wajah terdeteksi. Foto siap dianalisis."
+  },
+  {
+    "name": "analyze (upload): HTTP 200 + mask used",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "result (upload): annotated image shown",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "result (upload): summary cards",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "result (upload): count per type + zone",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "result (upload): conclusions with CF",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "result (upload): active rules + inference steps",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "result (upload): facts listed",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "result (upload): ingredients + routine",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "result (upload): products shown",
+    "ok": true,
+    "info": "12 produk"
+  },
+  {
+    "name": "result (upload): disclaimer",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "result (upload): model info",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "hair check: hair on forehead detected / clear forehead passes",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "mobile: no horizontal scroll on /",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "mobile: no horizontal scroll on /analisis",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "name": "no console errors",
+    "ok": true,
+    "info": ""
+  }
+]

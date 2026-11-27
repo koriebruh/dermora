@@ -1,0 +1,100 @@
+/* Shared pastel design system (concept "gabungan": A's cream, mint, peach and sky + B's ink outlines,
+   block shadows, tilted stickers and the marquee). Used by base.html (every page). Page-specific
+   rules live in app.css. Every animation stops under prefers-reduced-motion. */
+:root { --ink: #2d2a32; --cream: #fff8f1; --ease: cubic-bezier(.22, 1, .36, 1); }
+body { background-color: var(--cream); }
+
+/* buttons: pill, 2px ink outline, block shadow that steps on hover and presses on click */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .7rem 1.4rem;
+       border: 2px solid var(--ink); border-radius: 999px; font-family: Fredoka, system-ui, sans-serif; font-weight: 600; font-size: 1rem;
+       box-shadow: 3px 3px 0 0 var(--ink); transition: transform .15s var(--ease), box-shadow .15s var(--ease), background-color .15s; cursor: pointer; }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 0 var(--ink); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 var(--ink); }
+.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: 3px 3px 0 0 var(--ink); }
+.btn-lg { min-height: 52px; padding: .85rem 1.8rem; font-size: 1.125rem; }
+.btn-primary { background: #3dbf95; color: #fff; }
+.btn-primary:hover { background: #33ad86; }
+.btn-secondary { background: #fff; color: var(--ink); }
+.btn-dark { background: var(--ink); color: var(--cream); }
+.btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible + span, summary:focus-visible { outline: 3px solid #5bb4f5; outline-offset: 3px; }
+
+/* cards: soft "sticker" card, and the outlined one with a block shadow */
+.card-soft { border-radius: 28px; background: #fff; box-shadow: 0 10px 0 -2px rgba(45, 42, 50, .06), 0 18px 40px -20px rgba(45, 42, 50, .25); }
+.card-ink { border-radius: 28px; border: 2px solid var(--ink); background: #fff; box-shadow: 5px 5px 0 0 var(--ink); }
+.lift { transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.lift:hover { transform: translateY(-4px); }
+.tilt-l { transform: rotate(-1.2deg); } .tilt-r { transform: rotate(1.2deg); }
+.sticker { transition: transform .25s var(--ease); } .sticker:hover { transform: rotate(-3deg) scale(1.04); }
+.sticker:hover img.wobble { animation: wobble .6s ease-in-out; }
+
+/* decoration */
+.blob { position: absolute; border-radius: 9999px; filter: blur(2px); animation: drift 9s ease-in-out infinite; pointer-events: none; }
+.float { animation: float 4.5s ease-in-out infinite; }
+.rise { animation: rise .7s var(--ease) both; }
+.marquee-wrap { overflow: hidden; }
+.marquee { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+.marquee-wrap:hover .marquee { animation-play-state: paused; }
+.underline-butter { position: relative; white-space: nowrap; }
+.underline-butter::after { content: ""; position: absolute; left: 0; right: 0; bottom: .08em; height: .32em; border-radius: 99px; background: #ffe38a; z-index: -1; }
+.spin-slow { animation: spin 18s linear infinite; }
+.scanline { top: 6%; animation: scan 2.6s ease-in-out infinite alternate; }
+
+@keyframes float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+@keyframes drift { 0%, 100% { transform: translate(0, 0) scale(1) } 50% { transform: translate(18px, -14px) scale(1.06) } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
+@keyframes wobble { 0%, 100% { transform: rotate(0) } 25% { transform: rotate(-6deg) } 75% { transform: rotate(6deg) } }
+@keyframes marquee { to { transform: translateX(-50%) } }
+@keyframes spin { to { transform: rotate(360deg) } }
+@keyframes scan { from { top: 6% } to { top: 92% } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- textures and decoration (shared) ---------- */
+/* fine paper grain over the whole page (SVG noise, 4% ink) */
+body::before { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* tiled ChatGPT doodle / bubble patterns (seamless), and a dotted grid */
+.bg-doodle { background-color: #fff8f1; background-image: url(/static/img/konsep/pola-doodle.webp); background-size: 360px auto; }
+.bg-bubbles { background-color: #e6f4ff; background-image: url(/static/img/konsep/pola-gelembung.webp); background-size: 320px auto; }
+.bg-dots { background-image: radial-gradient(rgb(45 42 50 / .09) 1.2px, transparent 1.2px); background-size: 22px 22px; }
+/* wavy section edges: put <div class="wave wave-top" style="--wave:#e6f4ff"></div> as the first child of a relative section */
+.wave { position: absolute; left: 0; right: 0; height: 28px; pointer-events: none; background: var(--wave, #fff8f1);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 28' preserveAspectRatio='none'%3E%3Cpath d='M0 28V14C20 0 40 0 60 14s40 14 60 0v14z'/%3E%3C/svg%3E") repeat-x 0 0 / 120px 28px;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 28' preserveAspectRatio='none'%3E%3Cpath d='M0 28V14C20 0 40 0 60 14s40 14 60 0v14z'/%3E%3C/svg%3E") repeat-x 0 0 / 120px 28px; }
+.wave-top { top: -27px; }
+.wave-bottom { bottom: -27px; transform: scaleY(-1); }
+/* twinkling sparkles: <span class="sparkle" style="left:10%;top:20%"></span> */
+.sparkle { position: absolute; width: 18px; height: 18px; pointer-events: none; animation: twinkle 2.8s ease-in-out infinite;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z' fill='%23ffd24d' stroke='%232d2a32' stroke-width='1.2'/%3E%3C/svg%3E") center / contain no-repeat; }
+@keyframes twinkle { 0%, 100% { transform: scale(.6) rotate(0); opacity: .5 } 50% { transform: scale(1.1) rotate(20deg); opacity: 1 } }
+/* reveal on scroll: add .reveal; pastel.js adds .is-in when it enters the viewport */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } body::before { display: none; } }
+
+/* ---------- nav and footer ---------- */
+.nav-link { display: inline-flex; align-items: center; gap: .25rem; min-height: 40px; padding: .4rem .7rem; white-space: nowrap; border: 2px solid transparent; border-radius: 999px; transition: background-color .15s, border-color .15s, transform .15s; }
+.nav-link:hover { background: #fff7d6; transform: translateY(-1px); }
+.nav-link.is-on { border-color: var(--ink); background: #a8e6cf; box-shadow: 2px 2px 0 0 var(--ink); }
+.nav-sheet { border-top: 2px solid var(--ink); background: var(--cream); animation: rise .35s var(--ease) both; }
+.foot-link { display: inline-flex; align-items: center; gap: .4rem; min-height: 32px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .25s var(--ease), color .15s; }
+.foot-link:hover { color: var(--ink); background-size: 100% 2px; }
+
+/* ---------- language switch ---------- */
+.lang-switch { display: inline-flex; align-items: center; gap: .2rem; min-height: 40px; padding: .2rem .35rem .2rem .5rem; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font: 700 13px/1 Nunito, sans-serif; box-shadow: 2px 2px 0 0 var(--ink); transition: transform .15s; }
+.lang-switch:hover { transform: translate(-1px, -1px); }
+.lang-switch span { padding: .3rem .45rem; border-radius: 999px; color: #625d68; }
+.lang-switch span.is-on { background: #a8e6cf; color: var(--ink); }
+
+/* ---------- section system: one rhythm, one divider ----------
+   Every page section: <section class="sec [bg-…]">. Sections on the same ground are parted by space only;
+   where the ground changes, the section that changes it carries .wave.wave-top (and .wave-bottom when the
+   next one returns to the page ground) in its own colour. No borders or rules between sections. */
+.sec { position: relative; padding-block: clamp(4rem, 8vw, 6rem); }
+.sec-head { max-width: min(42rem, 100%); }
+.eyebrow { display: inline-flex; align-items: center; gap: .4rem; font: 400 1.35rem/1 "Gochi Hand", cursive; color: #1c7d5e; transform: rotate(-2deg); }
+.eyebrow img { width: 28px; height: 28px; }
+.hand-note { font-family: "Gochi Hand", cursive; font-size: 1.15rem; }
+.ico { display: inline-block; width: 1.5em; height: 1.5em; vertical-align: -.35em; object-fit: contain; }
+.shop-logo { flex-shrink: 0; width: 22px; height: 22px; border-radius: 7px; background: #fff; padding: 1px; object-fit: contain; }

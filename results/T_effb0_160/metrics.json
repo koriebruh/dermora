@@ -1,0 +1,149 @@
+{
+  "name": "T_effb0_160",
+  "model": "efficientnet_b0.ra_in1k",
+  "imgsz": 160,
+  "weights": "runs/types/T_effb0_160/best.pt",
+  "train_counts": {
+    "blackhead": 374,
+    "whitehead": 863,
+    "papule": 1093,
+    "pustule": 727,
+    "nodule": 120
+  },
+  "val": {
+    "n": 480,
+    "accuracy": 0.6625,
+    "balanced_accuracy": 0.6292003405129364,
+    "macro_f1": 0.6150929614133172,
+    "weighted_f1": 0.6572002563143883,
+    "roc_auc_macro_ovr": 0.8334531780579232,
+    "pr_auc_macro": 0.6255005268756968,
+    "per_class": {
+      "blackhead": {
+        "precision": 0.6363636363636364,
+        "recall": 0.8484848484848485,
+        "f1-score": 0.7272727272727273,
+        "support": 33.0
+      },
+      "whitehead": {
+        "precision": 0.725,
+        "recall": 0.7837837837837838,
+        "f1-score": 0.7532467532467533,
+        "support": 111.0
+      },
+      "papule": {
+        "precision": 0.6868686868686869,
+        "recall": 0.6766169154228856,
+        "f1-score": 0.681704260651629,
+        "support": 201.0
+      },
+      "pustule": {
+        "precision": 0.5959595959595959,
+        "recall": 0.5514018691588785,
+        "f1-score": 0.5728155339805825,
+        "support": 107.0
+      },
+      "nodule": {
+        "precision": 0.42105263157894735,
+        "recall": 0.2857142857142857,
+        "f1-score": 0.3404255319148936,
+        "support": 28.0
+      },
+      "accuracy": 0.6625,
+      "macro avg": {
+        "precision": 0.6130489101541733,
+        "recall": 0.6292003405129364,
+        "f1-score": 0.6150929614133172,
+        "support": 480.0
+      },
+      "weighted avg": {
+        "precision": 0.6564432427343612,
+        "recall": 0.6625,
+        "f1-score": 0.6572002563143883,
+        "support": 480.0
+      }
+    },
+    "roc_auc_per_class": {
+      "blackhead": 0.9614263439766796,
+      "whitehead": 0.935374398789033,
+      "papule": 0.8120508568269763,
+      "pustule": 0.8177695372203151,
+      "nodule": 0.6406447534766119
+    },
+    "pr_auc_per_class": {
+      "blackhead": 0.7605432840555922,
+      "whitehead": 0.8154976629669831,
+      "papule": 0.7236554869255972,
+      "pustule": 0.6375464271946745,
+      "nodule": 0.1902597732356372
+    }
+  },
+  "test": {
+    "n": 928,
+    "accuracy": 0.6390086206896551,
+    "balanced_accuracy": 0.5726139365759135,
+    "macro_f1": 0.5786967347998442,
+    "weighted_f1": 0.6271270893974732,
+    "roc_auc_macro_ovr": 0.8467007763387258,
+    "pr_auc_macro": 0.6172649726832945,
+    "per_class": {
+      "blackhead": {
+        "precision": 0.5769230769230769,
+        "recall": 0.6382978723404256,
+        "f1-score": 0.6060606060606061,
+        "support": 94.0
+      },
+      "whitehead": {
+        "precision": 0.7174603174603175,
+        "recall": 0.8014184397163121,
+        "f1-score": 0.7571189279731994,
+        "support": 282.0
+      },
+      "papule": {
+        "precision": 0.6125,
+        "recall": 0.7,
+        "f1-score": 0.6533333333333333,
+        "support": 280.0
+      },
+      "pustule": {
+        "precision": 0.5796178343949044,
+        "recall": 0.47643979057591623,
+        "f1-score": 0.5229885057471264,
+        "support": 191.0
+      },
+      "nodule": {
+        "precision": 0.625,
+        "recall": 0.24691358024691357,
+        "f1-score": 0.35398230088495575,
+        "support": 81.0
+      },
+      "accuracy": 0.6390086206896551,
+      "macro avg": {
+        "precision": 0.6223002457556597,
+        "recall": 0.5726139365759135,
+        "f1-score": 0.5786967347998442,
+        "support": 928.0
+      },
+      "weighted avg": {
+        "precision": 0.6351148546594887,
+        "recall": 0.6390086206896551,
+        "f1-score": 0.6271270893974732,
+        "support": 928.0
+      }
+    },
+    "roc_auc_per_class": {
+      "blackhead": 0.8885274758916271,
+      "whitehead": 0.9082625211338735,
+      "papule": 0.8427248677248679,
+      "pustule": 0.7876135742041813,
+      "nodule": 0.8063754427390791
+    },
+    "pr_auc_per_class": {
+      "blackhead": 0.5818083840034519,
+      "whitehead": 0.8072410117586989,
+      "papule": 0.6890199352192238,
+      "pustule": 0.5431808474395299,
+      "nodule": 0.465074684995568
+    }
+  }
+}

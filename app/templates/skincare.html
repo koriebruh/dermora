@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+{% block title %}{{ t('skincare.title') }} · {{ t('brand') }}{% endblock %}
+{% block description %}{{ t('skincare.description') }}{% endblock %}
+{#- texts: app/locales/*/skincare.json; `actives` = [(rule id, short label in the page language)] from the route -#}
+{% set cats = [("Cleanser", "cleanser"), ("Treatment", "treatment"), ("Moisturizer", "moisturizer"), ("Suncare", "suncare")] %}
+{% set QUICK = [("niacinamide", "kilau"), ("salicylic_acid", "daun"), ("ceramide", "perisai"), ("sunscreen", "matahari")] %}
+{% set NAMES = dict(actives) %}
+{% from "_macros.html" import ico %}
+{% block head %}<link rel="stylesheet" href="/static/css/pages.css"><link rel="stylesheet" href="/static/css/skincare.css">{% endblock %}
+{% block content %}
+<!-- hero -->
+<section class="sec bg-doodle overflow-hidden !pt-10 !pb-16 md:!pt-14">
+  <div class="blob -left-24 top-10 h-72 w-72 bg-sky-300/60"></div>
+  <div class="blob right-0 top-24 h-64 w-64 bg-bubble-300/60" style="animation-delay:-3s"></div>
+  <span class="sparkle" style="left:5%;top:78%"></span><span class="sparkle" style="left:48%;top:10%;animation-delay:-1s"></span><span class="sparkle" style="left:93%;top:70%;animation-delay:-2s"></span>
+  <div class="relative mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[1.1fr_1fr]">
+    <div>
+      <p class="rise eyebrow">{{ ico('botol', 28, '') }}{{ t('skincare.eyebrow') }}</p>
+      <h1 class="rise mt-3 font-display text-[44px] font-bold leading-[1.04] md:text-6xl" style="animation-delay:.08s">{{ t('skincare.h1_a') }} <span class="underline-butter relative z-0">{{ t('skincare.h1_b') }}</span></h1>
+      <p class="rise mt-4 max-w-md text-lg text-soft" style="animation-delay:.16s">{{ t('skincare.lead') }}</p>
+      <div class="rise mt-6 flex flex-wrap items-center gap-2" style="animation-delay:.24s">
+        <span class="mr-1 font-hand text-xl text-mint-700">{{ t('skincare.quick') }}</span>
+        {% for id, icon in QUICK %}
+        <button type="button" class="sc-quick" data-pick="{{ id }}">{{ ico(icon, 22, 'h-[22px] w-[22px]') }}{{ NAMES[id] }}</button>
+        {% endfor %}
+      </div>
+      <dl id="sc-stats" class="rise mt-8 grid max-w-md grid-cols-3 gap-3" style="animation-delay:.32s">
+        {% for k, label in [("products", 'stat_products'), ("verified_links", 'stat_links'), ("brands", 'stat_brands')] %}
+        <div class="pg-kpi"><dt>{{ t('skincare.' ~ label) }}</dt><dd data-stat="{{ k }}">…</dd></div>
+        {% endfor %}
+      </dl>
+    </div>
+    <div class="relative mx-auto h-[340px] w-full max-w-md md:h-[440px]" data-tilt>
+      <div class="absolute inset-x-4 bottom-0 top-8 rounded-[40px] border-2 border-ink bg-mint-100 shadow-[5px_5px_0_0_#2d2a32]"></div>
+      <svg class="spin-slow absolute -right-1 top-0 h-20 w-20 md:h-24 md:w-24" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2l9 20 22-6-6 22 20 9-20 9 6 22-22-6-9 20-9-20-22 6 6-22-20-9 20-9-6-22 22 6z" fill="#ffb3cb" stroke="#2d2a32" stroke-width="2.5"/></svg>
+      <img src="/static/img/konsep/hero-skincare.webp" alt="{{ t('skincare.hero_alt') }}" width="720" height="720"
+           class="float absolute bottom-4 left-1/2 h-[300px] w-auto max-w-[95%] -translate-x-1/2 object-contain md:h-[390px]"
+           onerror="this.onerror=null;this.src='/static/img/konsep/maskot-cewe.webp'">
+      <p class="pg-note left-0 top-14 rotate-[-6deg] bg-white">{{ t('skincare.note1') }}</p>
+      <p class="pg-note bottom-10 right-0 rotate-[5deg] bg-butter-300">✓ {{ t('skincare.note2') }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- beginner guide: every claim from the AAD pages in BEG_SRC -->
+{% set BEG_STEPS = [("1", "Cleanser", "cleanser", "bg-mint-100", "tilt-l"), ("2", "Moisturizer", "moisturizer", "bg-sky-100", "tilt-r"), ("3", "Suncare", "suncare", "bg-butter-100", "tilt-l")] %}
+{% set BEG_TIPS = [("clipboard", "bg-white"), ("botol", "bg-white"), ("hati", "bg-white"), ("peringatan", "bg-white"), ("stetoskop", "bg-peach-100 sm:col-span-2")] %}
+{% set BEG_SRC = [
+  ("https://www.aad.org/public/diseases/acne/skin-care/tips", "Acne: tips for managing"),
+  ("https://www.aad.org/public/everyday-care/skin-care-basics/care/face-washing-101", "Face washing 101"),
+  ("https://www.aad.org/public/diseases/acne/skin-care/moisturizer", "Moisturizer and acne"),
+  ("https://www.aad.org/public/everyday-care/skin-care-basics/dry/oily-skin", "How to control oily skin"),
+  ("https://www.aad.org/media/stats-sunscreen", "Sunscreen FAQs"),
+  ("https://www.aad.org/public/everyday-care/skin-care-basics/care/apply-skin-care-certain-order", "Apply skin care in order"),
+  ("https://www.aad.org/public/everyday-care/skin-care-secrets/prevent-skin-problems/test-skin-care-products", "How to test skin care products"),
+  ("https://www.aad.org/public/diseases/acne/diy/wont-clear", "Acne won't clear?"),
+  ("https://www.aad.org/public/diseases/acne/skin-care/habits-stop", "10 habits that worsen acne"),
+  ("https://www.aad.org/public/diseases/acne/skin-care/popping", "Pimple popping"),
+  ("https://www.aad.org/public/diseases/acne/diy/when-derm", "When to see a dermatologist"),
+] %}
+<section id="pemula" class="sec bg-mint-50 scroll-mt-16">
+  <div class="wave wave-top" style="--wave:#f1fbf6" aria-hidden="true"></div>
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="reveal sec-head">
+      <p class="eyebrow">{{ ico('daun', 28, '') }}{{ t('skincare.beg_eyebrow') }}</p>
+      <h2 class="mt-2 font-display text-4xl font-bold md:text-5xl">{{ t('skincare.beg_h2') }}</h2>
+      <p class="mt-2 text-lg text-soft">{{ t('skincare.beg_lead') }}</p>
+    </div>
+
+    <ol class="mt-10 grid gap-6 md:grid-cols-3">
+      {% for n, cat, art, bg, tilt in BEG_STEPS %}
+      <li class="reveal card-ink lift {{ tilt }} {{ bg }} flex min-w-0 flex-col p-6" style="transition-delay: {{ loop.index0 * 90 }}ms">
+        <div class="flex items-center justify-between gap-3">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-ink bg-white font-display text-xl font-bold">{{ n }}</span>
+          <img src="/static/img/konsep/kat-{{ art }}.webp" alt="" width="80" height="80" class="sticker h-20 w-20 object-contain" onerror="this.remove()">
+        </div>
+        <h3 class="mt-4 font-display text-2xl font-semibold">{{ t('skincare.beg_s' ~ n ~ '_t') }}</h3>
+        <p class="mt-2 flex-1 text-soft">{{ t('skincare.beg_s' ~ n ~ '_b') }}</p>
+        <a href="/skincare?category={{ cat }}#katalog" class="sc-beg-link">{{ t('skincare.beg_see', cat=t('skincare.cat.' ~ cat)) }} <span aria-hidden="true">→</span></a>
+      </li>
+      {% endfor %}
+    </ol>
+
+    <h3 class="reveal mt-14 flex items-center gap-2 font-display text-2xl font-semibold md:text-3xl">{{ ico('kilau', 28, 'h-7 w-7') }}{{ t('skincare.beg_routine_h') }}</h3>
+    <div class="mt-5 grid gap-6 md:grid-cols-2">
+      {% for key, img, icon, bg, steps in [
+        ("am", "pagi", "matahari", "bg-butter-100", [("cleanser", "Cleanser"), ("moist", "Moisturizer"), ("sun", "Suncare")]),
+        ("pm", "malam", "bulan", "bg-sky-100", [("cleanser", "Cleanser"), ("treat", "Treatment"), ("moist", "Moisturizer")]),
+      ] %}
+      <article class="reveal card-ink {{ bg }} flex min-w-0 flex-wrap items-center gap-5 p-5 sm:flex-nowrap" style="transition-delay: {{ loop.index0 * 90 }}ms">
+        <img src="/static/img/konsep/{{ img }}.webp" alt="{{ t('skincare.beg_' ~ key ~ '_alt') }}" width="128" height="128" class="float h-28 w-28 shrink-0 object-contain sm:h-32 sm:w-32" onerror="this.remove()">
+        <div class="min-w-0 flex-1">
+          <h4 class="flex items-center gap-2 font-display text-xl font-semibold">{{ ico(icon, 26, 'h-[26px] w-[26px]') }}{{ t('skincare.beg_' ~ key) }}</h4>
+          <ol class="sc-beg-steps mt-3">
+            {% for s, cat in steps %}
+            <li><a href="/skincare?category={{ cat }}#katalog">{{ t('skincare.beg_step_' ~ s) }}</a></li>
+            {% endfor %}
+          </ol>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <h3 class="reveal mt-14 flex items-center gap-2 font-display text-2xl font-semibold md:text-3xl">{{ ico('perisai', 28, 'h-7 w-7') }}{{ t('skincare.beg_tips_h') }}</h3>
+    <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {% for icon, bg in BEG_TIPS %}
+      <li class="reveal card-soft {{ bg }} flex min-w-0 items-start gap-3 p-5" style="transition-delay: {{ loop.index0 * 60 }}ms">
+        {{ ico(icon, 40, 'h-10 w-10 shrink-0') }}
+        <div class="min-w-0">
+          <h4 class="font-display text-lg font-semibold">{{ t('skincare.beg_t' ~ loop.index ~ '_t') }}</h4>
+          <p class="mt-1 text-sm text-soft">{{ t('skincare.beg_t' ~ loop.index ~ '_b') }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <p class="sc-beg-src mt-8">{{ t('skincare.beg_src') }}
+      {% for url, label in BEG_SRC %}<a href="{{ url }}" target="_blank" rel="noopener">{{ label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+    </p>
+  </div>
+  <div class="wave" style="--wave:#fff8f1;bottom:0" aria-hidden="true"></div>
+</section>
+
+<!-- catalogue -->
+<section id="katalog" class="sec bg-dots scroll-mt-16 !pt-0">
+  <form id="sc-bar" role="search" aria-label="{{ t('skincare.bar_label') }}" novalidate>
+    <!-- toolbar: search + categories (sticky under the header) -->
+    <div class="sc-top">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2.5 px-5 py-3">
+        <label for="sc-q" class="sr-only">{{ t('skincare.search_label') }}</label>
+        <div class="sc-search">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5 shrink-0"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <input id="sc-q" name="q" type="search" autocomplete="off" enterkeyhint="search" maxlength="100" placeholder="{{ t('skincare.search_ph') }}">
+        </div>
+        <button type="button" id="sc-open" class="sc-btn lg:!hidden" aria-expanded="false" aria-controls="sc-sheet">
+          {{ ico('filter', 22, 'h-[22px] w-[22px]') }}{{ t('skincare.filter') }}<span id="sc-active" class="sc-dot" hidden></span>
+        </button>
+        <div class="sc-seg" role="group" aria-label="{{ t('skincare.cats_label') }}">
+          <button type="button" data-cat="" aria-pressed="true">{{ t('skincare.cat_all') }}<span class="sc-n" data-n=""></span></button>
+          {% for key, icon in cats %}
+          <button type="button" data-cat="{{ key }}" aria-pressed="false"><img src="/static/img/konsep/kat-{{ icon }}.webp" alt="" width="22" height="22" onerror="this.remove()">{{ t('skincare.cat.' ~ key) }}<span class="sc-n" data-n="{{ key }}"></span></button>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto grid max-w-6xl gap-8 px-5 pt-8 lg:grid-cols-[256px_minmax(0,1fr)]">
+      <!-- filters: sidebar from 1024px, bottom sheet below -->
+      <aside id="sc-sheet" class="sc-sheet" aria-labelledby="sc-sheet-h">
+        <div class="sc-sheet-head">
+          <h2 id="sc-sheet-h" class="flex items-center gap-2 font-display text-xl font-semibold">{{ ico('filter', 24, 'h-6 w-6') }}{{ t('skincare.filters_h') }}</h2>
+          <button type="button" class="sc-x lg:hidden" data-close aria-label="{{ t('skincare.close') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="sc-sheet-body">
+          <fieldset class="sc-group">
+            <legend class="sc-legend">{{ ico('labu', 22, 'h-[22px] w-[22px]') }}{{ t('skincare.ing_h') }}</legend>
+            <label for="sc-ing-q" class="sr-only">{{ t('skincare.ing_search') }}</label>
+            <input id="sc-ing-q" type="search" class="sc-mini" autocomplete="off" placeholder="{{ t('skincare.ing_search') }}">
+            <div id="sc-ings" class="sc-ings">
+              <label class="sc-opt"><input type="radio" name="ingredient" value="" checked><span>{{ t('skincare.ing_all') }}</span></label>
+              {% for id, name in actives %}
+              <label class="sc-opt" data-name="{{ name|lower }}"><input type="radio" name="ingredient" value="{{ id }}"><span>{{ name }}</span><b class="sc-n" data-ing-n="{{ id }}"></b></label>
+              {% endfor %}
+              <p id="sc-ing-none" class="px-2 py-1 text-sm text-soft" hidden>{{ t('skincare.ing_none') }}</p>
+            </div>
+          </fieldset>
+          <fieldset class="sc-group">
+            <legend class="sc-legend">{{ ico('hati', 22, 'h-[22px] w-[22px]') }}{{ t('skincare.pref_h') }}</legend>
+            {% for k in ["no_fragrance", "no_alcohol", "official_only"] %}
+            <label class="sc-switch"><span class="min-w-0"><b>{{ t('skincare.' ~ k) }}</b><small>{{ t('skincare.' ~ k ~ '_hint') }}</small></span><input type="checkbox" name="{{ k }}" role="switch"><i aria-hidden="true"></i></label>
+            {% endfor %}
+          </fieldset>
+        </div>
+        <div class="sc-sheet-foot">
+          <button type="button" class="sc-link" data-reset>{{ t('skincare.reset') }}</button>
+          <button type="button" id="sc-apply" class="btn btn-primary flex-1" data-close>{{ t('skincare.apply') }}</button>
+        </div>
+      </aside>
+
+      <div class="min-w-0">
+        <!-- result line: count + sort, then the active filters -->
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <p id="sc-count" class="font-display text-lg font-semibold" aria-live="polite" aria-atomic="true">{{ t('skincare.loading') }}</p>
+          <label class="sc-sort">{{ t('skincare.sort') }}
+            <select id="sc-sort" name="sort"><option value="relevance">{{ t('skincare.sort_relevance') }}</option><option value="az">{{ t('skincare.sort_az') }}</option></select>
+          </label>
+        </div>
+        <div id="sc-chips-row" class="mt-3 flex flex-wrap items-center gap-2" hidden>
+          <ul id="sc-chips" class="contents" aria-label="{{ t('skincare.active_label') }}"></ul>
+          <button type="button" class="sc-link" data-reset>{{ t('skincare.reset_all') }}</button>
+        </div>
+
+        <div id="sc-grid" class="sc-grid mt-6" aria-busy="true"></div>
+
+        <div id="sc-empty" class="sc-state" hidden>
+          <img src="/static/img/konsep/kosong.webp" alt="" width="220" height="226" class="float mx-auto h-44 w-auto">
+          <h2 class="mt-4 font-display text-3xl font-bold">{{ t('skincare.empty_h') }}</h2>
+          <p class="mx-auto mt-2 max-w-sm text-soft">{{ t('skincare.empty_p') }}</p>
+          <button type="button" class="btn btn-primary mt-5" data-reset>{{ t('skincare.reset_all') }}</button>
+        </div>
+
+        <div id="sc-error" class="sc-state" role="alert" hidden>
+          <img src="/static/img/konsep/error.webp" alt="" width="160" height="240" class="mx-auto h-44 w-auto">
+          <h2 class="mt-4 font-display text-3xl font-bold">{{ t('skincare.error_h') }}</h2>
+          <p class="mx-auto mt-2 max-w-sm text-soft">{{ t('skincare.error_p') }}</p>
+          <button type="button" class="btn btn-primary mt-5" id="sc-retry">{{ t('skincare.retry') }}</button>
+        </div>
+
+        <div class="mt-10 text-center">
+          <button type="button" id="sc-load" class="btn btn-secondary btn-lg" hidden>{{ t('skincare.more') }}</button>
+        </div>
+
+        <p class="mx-auto mt-10 flex max-w-2xl items-start gap-3 rounded-2xl border-2 border-dashed border-ink/40 bg-white/80 px-4 py-3 text-sm text-soft">
+          {{ ico('peringatan', 24, 'h-6 w-6 shrink-0') }}<span>{{ t('skincare.price_note') }}</span>
+        </p>
+      </div>
+    </div>
+  </form>
+  <div id="sc-backdrop" class="sc-backdrop" hidden></div>
+</section>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/skincare.js"></script>{% endblock %}

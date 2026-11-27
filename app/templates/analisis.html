@@ -1,0 +1,322 @@
+{% extends "base.html" %}
+{% block title %}{{ t('analisis.title') }}{% endblock %}
+{% set YN = [("true", t('analisis.opt.yes')), ("false", t('analisis.opt.no')), ("", t('analisis.opt.unknown'))] %}
+{% set YES_NO = [("true", t('analisis.opt.yes')), ("false", t('analisis.opt.no'))] %}
+{% set questions = [
+  (t('analisis.g1'), [
+    ("skin_type", t('analisis.q.skin_type'), t('analisis.q.skin_type.help'),
+      [("oily", t('analisis.opt.oily')), ("dry", t('analisis.opt.dry')), ("normal", t('analisis.opt.normal')), ("combination", t('analisis.opt.combination')), ("unknown", t('analisis.opt.unknown'))]),
+    ("texture", t('analisis.q.texture'), "", [("smooth", t('analisis.opt.smooth')), ("rough", t('analisis.opt.rough')), ("bumpy", t('analisis.opt.bumpy')), ("", t('analisis.opt.unknown'))]),
+    ("hydration", t('analisis.q.hydration'), "", [("dehydrated", t('analisis.opt.dehydrated')), ("normal", t('analisis.opt.normal')), ("oily_shiny", t('analisis.opt.oily_shiny')), ("", t('analisis.opt.unknown'))]),
+    ("sensitive", t('analisis.q.sensitive'), "", YN),
+  ]),
+  (t('analisis.g2'), [
+    ("pain", t('analisis.q.pain'), "", YN),
+    ("itchy", t('analisis.q.itchy'), "", YN),
+    ("uniform_small_bumps", t('analisis.q.uniform_small_bumps'), t('analisis.q.uniform_small_bumps.help'), YN),
+    ("dark_marks", t('analisis.q.dark_marks'), "", YN),
+    ("scars", t('analisis.q.scars'), "", YN),
+    ("menstrual_flare", t('analisis.q.menstrual_flare'), t('analisis.q.menstrual_flare.help'), YN),
+    ("duration", t('analisis.q.duration'), "", [("lt_1m", t('analisis.opt.lt_1m')), ("1_6m", t('analisis.opt.1_6m')), ("gt_6m", t('analisis.opt.gt_6m')), ("", t('analisis.opt.unknown'))]),
+  ]),
+  (t('analisis.g3'), [
+    ("pregnant_or_breastfeeding", t('analisis.q.pregnant'), t('analisis.q.pregnant.help'), [("true", t('analisis.opt.yes')), ("false", t('analisis.opt.no_na'))]),
+    ("avoid_fragrance", t('analisis.q.avoid_fragrance'), "", YES_NO),
+    ("avoid_alcohol", t('analisis.q.avoid_alcohol'), "", YES_NO),
+  ]),
+] %}
+{% set K = "/static/img/konsep/" %}
+{% set I = "/static/img/ikon/" %}
+{% set HIDE = "this.style.display='none'" %}
+{% set GROUPS = [
+  ("bg-mint-100", K ~ "langkah-2.webp", t('analisis.g1.tag')),
+  ("bg-peach-100", K ~ "jenis-papule.webp", t('analisis.g2.tag')),
+  ("bg-sky-100", K ~ "kat-treatment.webp", t('analisis.g3.tag')),
+] %}
+{% from "_macros.html" import ico %}
+{% block content %}
+<div class="page-analisis relative overflow-x-clip">
+  <div class="blob -left-24 top-6 h-64 w-64 bg-mint-300/50" aria-hidden="true"></div>
+  <div class="blob -right-16 top-40 h-56 w-56 bg-peach-300/50" style="animation-delay:-3s" aria-hidden="true"></div>
+  <div class="blob left-1/3 top-[60rem] h-52 w-52 bg-sky-300/40" style="animation-delay:-6s" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-6xl px-5">
+    <!-- hero -->
+    <section class="sec sec-hero" aria-labelledby="h-page">
+      <div class="grid items-center gap-6 md:grid-cols-[1fr_auto]">
+        <div>
+          <p class="rise eyebrow">{{ ico('kilau', 28, '') }}{{ t('analisis.eyebrow') }}</p>
+          <h1 id="h-page" class="rise mt-3 font-display text-4xl font-bold leading-tight md:text-5xl" style="animation-delay:.06s">{{ t('analisis.h1.a') }}<span class="underline-butter relative z-0">{{ t('analisis.h1.b') }}</span>{{ t('analisis.h1.c') }}</h1>
+          <p class="rise mt-3 max-w-xl text-lg text-soft" style="animation-delay:.12s">{{ t('analisis.lead') }}</p>
+        </div>
+        <div class="pointer-events-none relative mx-auto h-40 w-40 sm:h-56 sm:w-56 md:h-64 md:w-64" aria-hidden="true">
+          <div class="absolute inset-x-6 bottom-1 h-6 rounded-[50%] bg-ink/10"></div>
+          <img src="{{ K }}maskot-cewe.webp" alt="" width="256" height="256" class="float relative h-full w-full object-contain drop-shadow-xl">
+        </div>
+      </div>
+    </section>
+
+    <section id="input-view" class="sec sec-input space-y-10" aria-label="{{ t('analisis.steps') }}">
+      <!-- sticky step progress: lights up as each step is done, click to jump -->
+      <nav id="steps" class="stepbar" aria-label="{{ t('analisis.steps') }}">
+        <ol>
+          {% for key, n, label, target in [("foto", 1, t('analisis.step.photo'), "h-foto"), ("kuesioner", 2, t('analisis.step.q'), "h-q"), ("hasil", 3, t('analisis.step.result'), "submit")] %}
+          {% if not loop.first %}<li class="step-sep" aria-hidden="true"></li>{% endif %}
+          <li><button type="button" class="step" data-step="{{ key }}" data-n="{{ n }}" data-target="{{ target }}"><span class="dot" aria-hidden="true">{{ n }}</span>{{ label }}</button></li>
+          {% endfor %}
+        </ol>
+      </nav>
+
+      <!-- Step 1: photo -->
+      <div role="region" aria-labelledby="h-foto" class="card-ink relative p-5 md:p-8">
+        <div class="step-head">
+          <span class="step-badge bg-mint-300">1</span>
+          <div class="min-w-0">
+            <p class="hand-note text-mint-700">{{ t('analisis.photo.note') }}</p>
+            <h2 id="h-foto" class="font-display text-2xl font-semibold leading-tight md:text-3xl">{{ t('analisis.photo.h') }}</h2>
+          </div>
+          <img src="{{ K }}langkah-1.webp" alt="" width="64" height="64" class="ml-auto h-14 w-14 object-contain md:h-16 md:w-16" onerror="{{ HIDE }}">
+        </div>
+        <div class="mt-6 grid gap-6 lg:grid-cols-[1.35fr_1fr]">
+          <div class="min-w-0">
+            <div role="tablist" aria-label="{{ t('analisis.tabs') }}" class="flex w-full gap-1 rounded-full border-2 border-ink bg-cream p-1 sm:inline-flex sm:w-auto">
+              <button type="button" role="tab" id="tab-camera" aria-controls="panel-camera" aria-selected="true" class="tab">{{ ico('kamera', 22) }}{{ t('analisis.tab.camera') }}</button>
+              <button type="button" role="tab" id="tab-upload" aria-controls="panel-upload" aria-selected="false" tabindex="-1" class="tab"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-5 5m5-5 5 5M5 20h14"/></svg>{{ t('analisis.tab.upload') }}</button>
+            </div>
+
+            <div id="panel-camera" role="tabpanel" aria-labelledby="tab-camera" class="mt-4">
+              <div id="cam-start" class="drop-zone bg-mint-50">
+                <p class="mx-auto max-w-prose text-soft">{{ t('analisis.cam.intro') }}</p>
+                <button type="button" id="cam-open" class="btn btn-primary mt-4">{{ ico('kamera', 22) }}{{ t('analisis.cam.open') }}</button>
+              </div>
+              <div id="cam-live" class="hidden">
+                <div class="cam-stage relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-[24px] border-2 border-ink bg-ink sm:aspect-[4/3] sm:max-w-xl">
+                  <video id="cam-video" class="mirror h-full w-full object-cover" playsinline muted></video>
+                  <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <defs><mask id="oval-mask"><rect width="100" height="100" fill="white"/><ellipse cx="50" cy="48" rx="25" ry="34" fill="black"/></mask></defs>
+                    <rect width="100" height="100" fill="rgba(45,42,50,.5)" mask="url(#oval-mask)"/>
+                    <ellipse id="cam-oval" cx="50" cy="48" rx="25" ry="34" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="3 2" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                  <div id="cam-countdown" class="pointer-events-none absolute inset-0 hidden grid place-items-center font-display text-8xl font-bold text-white"></div>
+                </div>
+                <p id="cam-hint" class="mt-3 text-center font-display text-lg font-semibold text-ink" aria-live="polite">{{ t('js.analisis.cam.loading') }}</p>
+                <ul id="cam-checks" class="mx-auto mt-2 flex max-w-xl flex-wrap justify-center gap-2 text-sm"></ul>
+                <div class="mt-4 flex flex-wrap justify-center gap-3">
+                  <button type="button" id="cam-shot" class="btn btn-primary">{{ t('analisis.cam.shot') }}</button>
+                  <button type="button" id="cam-stop" class="btn btn-secondary">{{ t('analisis.cam.stop') }}</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="panel-upload" role="tabpanel" aria-labelledby="tab-upload" class="mt-4 hidden">
+              <label for="file" class="drop-zone block cursor-pointer bg-sky-100 transition-colors hover:bg-sky-300/40 focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-sky-500">
+                <span class="mx-auto grid h-14 w-14 place-items-center rounded-full border-2 border-ink bg-white" aria-hidden="true"><svg class="ico-svg !h-7 !w-7" viewBox="0 0 24 24"><path d="M12 16V4m0 0-5 5m5-5 5 5M5 20h14"/></svg></span>
+                <span class="mt-3 block font-display text-xl font-semibold">{{ t('analisis.upload.h') }}</span>
+                <span class="mt-1 block text-sm text-soft">{{ t('analisis.upload.rules') }}</span>
+                <input id="file" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
+              </label>
+            </div>
+
+            <div id="preview-wrap" class="mt-5 hidden">
+              <p class="font-display font-semibold">{{ t('analisis.preview') }}</p>
+              <div class="scan-wrap mt-2"><img id="preview" alt="{{ t('analisis.preview.alt') }}" class="block max-h-80 max-w-full"></div>
+              <p id="preview-note" class="mt-2 text-sm" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <details class="tips rounded-[24px] bg-butter-100 p-4 md:p-5" open>
+            <summary class="cursor-pointer rounded font-display text-lg font-semibold">{{ ico('kaca-pembesar', 24) }}{{ t('analisis.tips') }}</summary>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <figure class="sticker tilt-l rounded-[20px] border-2 border-ink bg-white p-2">
+                <img src="/static/img/foto-baik.webp" alt="{{ t('analisis.tips.good.alt') }}" width="640" height="800" loading="lazy" decoding="async" class="aspect-[4/5] w-full rounded-[14px] object-cover">
+                <figcaption class="mt-2 px-1 text-sm"><span class="inline-block rounded-full bg-mint-300 px-2 font-bold">✓ {{ t('analisis.tips.good') }}</span><span class="mt-1 block text-soft">{{ t('analisis.tips.good.cap') }}</span></figcaption>
+              </figure>
+              <figure class="sticker tilt-r rounded-[20px] border-2 border-ink bg-white p-2">
+                <img src="/static/img/foto-buruk.webp" alt="{{ t('analisis.tips.bad.alt') }}" width="640" height="800" loading="lazy" decoding="async" class="aspect-[4/5] w-full rounded-[14px] object-cover">
+                <figcaption class="mt-2 px-1 text-sm"><span class="inline-block rounded-full bg-peach-300 px-2 font-bold">✗ {{ t('analisis.tips.bad') }}</span><span class="mt-1 block text-soft">{{ t('analisis.tips.bad.cap') }}</span></figcaption>
+              </figure>
+            </div>
+            <p class="hand-note mt-3 text-soft">{{ t('analisis.tips.ai') }}</p>
+          </details>
+        </div>
+      </div>
+
+      <!-- Step 2: questionnaire -->
+      <form id="q-form" novalidate aria-labelledby="h-q" class="card-ink relative p-5 md:p-8">
+        <div class="step-head">
+          <span class="step-badge bg-peach-300">2</span>
+          <div class="min-w-0">
+            <p class="hand-note text-peach-700">{{ t('analisis.q.note') }}</p>
+            <h2 id="h-q" class="font-display text-2xl font-semibold leading-tight md:text-3xl">{{ t('analisis.q.h') }}</h2>
+          </div>
+          <img src="{{ K }}langkah-2.webp" alt="" width="64" height="64" class="ml-auto h-14 w-14 object-contain md:h-16 md:w-16" onerror="{{ HIDE }}">
+        </div>
+        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <p class="text-soft">{{ t('analisis.q.intro') }}</p>
+          <div class="q-progress ml-auto flex min-w-[220px] flex-1 items-center gap-3 sm:flex-none">
+            <div class="bar flex-1" role="presentation"><span id="q-bar" class="q-bar-fill"></span></div>
+            <span id="q-count" class="shrink-0 font-display font-semibold tabular-nums" aria-live="polite">{{ t('js.analisis.answered', n=0, total=14) }}</span>
+          </div>
+        </div>
+        <p id="q-yay" class="yay mt-3 hidden items-center gap-3 rounded-full border-2 border-ink bg-mint-100 py-1 pl-1 pr-4 font-display font-semibold" role="status">
+          <img src="{{ K }}maskot-cowo.webp" alt="" width="44" height="44" class="h-11 w-11 rounded-full bg-white object-contain" onerror="{{ HIDE }}">{{ t('analisis.q.yay') }}
+        </p>
+        {% for group, items in questions %}
+        {% set bg, icon, tagline = GROUPS[loop.index0] %}
+        <div class="q-group mt-6 rounded-[28px] {{ bg }} p-4 md:p-6">
+          <div class="flex items-center gap-3">
+            <img src="{{ icon }}" alt="" width="48" height="48" class="h-12 w-12 object-contain" onerror="{{ HIDE }}">
+            <div>
+              <h3 class="font-display text-xl font-semibold">{{ group }}</h3>
+              <p class="hand-note leading-tight text-soft">{{ tagline }}</p>
+            </div>
+          </div>
+          <div class="mt-4 grid gap-4 md:grid-cols-2">
+            {% for name, label, help, options in items %}
+            <fieldset class="min-w-0 rounded-[20px] border-2 border-transparent bg-white p-4" data-q="{{ name }}" aria-describedby="err-{{ name }}{% if help %} help-{{ name }}{% endif %}">
+              <legend class="float-left w-full font-bold">{{ label }}</legend>
+              {% if help %}<p id="help-{{ name }}" class="clear-left pt-1 text-sm text-soft">{{ help }}</p>{% endif %}
+              <div class="clear-left flex flex-wrap gap-2 pt-3">
+                {% for value, text in options %}
+                <label class="choice"><input type="radio" name="{{ name }}" value="{{ value }}" class="sr-only peer" required><span>{{ text }}</span></label>
+                {% endfor %}
+              </div>
+              <p id="err-{{ name }}" class="err mt-2 hidden text-sm font-bold text-bubble-700">{{ t('analisis.q.required') }}</p>
+            </fieldset>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+
+        <label class="mt-8 flex items-start gap-3 rounded-[20px] border-2 border-dashed border-ink/40 bg-butter-100 p-4">
+          <input id="consent" type="checkbox" class="mt-1 h-5 w-5 shrink-0 accent-mint-500" required>
+          <span>{{ t('analisis.consent.a') }}<strong>{{ t('analisis.consent.b') }}</strong>{{ t('analisis.consent.c') }}</span>
+        </label>
+        <p id="form-error" class="mt-4 hidden rounded-[20px] border-2 border-bubble-700 bg-bubble-100 p-4 font-bold text-bubble-700" role="alert"></p>
+        <div class="mt-6 flex flex-wrap items-center gap-4">
+          <button type="submit" id="submit" class="btn btn-primary btn-lg">{{ ico('kaca-pembesar', 26) }}{{ t('analisis.submit') }}</button>
+          <p id="status" class="font-bold text-soft" aria-live="polite"></p>
+        </div>
+        <div class="loading-card mt-6 items-center gap-4 rounded-[28px] border-2 border-ink bg-mint-100 p-4 md:p-6" aria-hidden="true">
+          <img src="{{ K }}loading.webp" alt="" width="128" height="128" class="bob h-24 w-24 shrink-0 object-contain md:h-32 md:w-32" onerror="this.onerror=null;this.src='{{ K }}maskot-cewe.webp'">
+          <div>
+            <p class="font-display text-xl font-semibold">{{ t('analisis.loading.h') }}</p>
+            <p class="mt-1 text-soft">{{ t('analisis.loading.p') }}</p>
+            <span class="dots mt-3 flex gap-1.5"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Result -->
+    <div id="result-view" class="hidden" tabindex="-1" aria-labelledby="h-result">
+      <section class="sec sec-result-top" aria-labelledby="h-result">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <img src="{{ K }}duo.webp" alt="" width="80" height="80" class="h-16 w-16 object-contain md:h-20 md:w-20" onerror="this.onerror=null;this.src='{{ K }}maskot-cowo.webp'">
+            <div>
+              <p class="eyebrow">{{ ico('kilau', 28, '') }}{{ t('analisis.r.eyebrow') }}</p>
+              <h2 id="h-result" class="font-display text-3xl font-bold md:text-4xl">{{ t('analisis.r.h') }}</h2>
+              <p class="text-soft">{{ t('analisis.r.sub') }}</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" id="btn-edit" class="btn btn-secondary">{{ ico('clipboard', 22) }}{{ t('analisis.r.edit') }}</button>
+            <button type="button" id="btn-download" class="btn btn-secondary"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>{{ t('analisis.r.download') }}</button>
+            <button type="button" id="btn-reset" class="btn btn-primary">{{ ico('kamera', 22) }}{{ t('analisis.r.reset') }}</button>
+            <a href="/konsultasi?pakai=hasil" class="btn btn-secondary">{{ ico('chat', 22) }}{{ t('analisis.r.consult') }}</a>
+          </div>
+        </div>
+        <div id="r-fake" class="hidden mt-6 rounded-[20px] border-2 border-ink bg-butter-300 p-4" role="status">
+          <strong>{{ t('analisis.r.fake.b') }}</strong> {{ t('analisis.r.fake') }}
+        </div>
+        <div id="r-refer" class="refer hidden mt-6" role="alert">
+          <img src="{{ K }}maskot-cewe.webp" alt="" width="96" height="96" class="h-20 w-20 shrink-0 object-contain md:h-24 md:w-24" onerror="{{ HIDE }}">
+          <div>
+            <p class="font-display text-xl font-semibold">{{ ico('stetoskop', 28) }}{{ t('analisis.r.refer.h') }}</p>
+            <p class="mt-1">{{ t('analisis.r.refer.p') }}</p>
+          </div>
+        </div>
+        <div id="r-warnings" class="hidden mt-6 rounded-[20px] border-2 border-dashed border-butter-700 bg-butter-100 p-4 text-sm"></div>
+
+        <!-- 1. summary -->
+        <div class="res-head mt-12"><span class="sec-icon bg-butter-300"><img src="{{ K }}langkah-3.webp" alt="" width="40" height="40" onerror="{{ HIDE }}"></span>
+          <div><p class="eyebrow">{{ t('analisis.sum.eyebrow') }}</p><h3 id="h-sum" class="sec-title">{{ t('analisis.sum.h') }}</h3><p class="sec-sub">{{ t('analisis.sum.sub') }}</p></div></div>
+        <div id="r-cards" class="grid gap-5 md:grid-cols-3" role="region" aria-labelledby="h-sum"></div>
+      </section>
+
+      <!-- 2. photo, types, zones -->
+      <section class="sec band band-sky bg-bubbles" aria-labelledby="h-img">
+        <div class="wave wave-top" style="--wave:#e6f4ff" aria-hidden="true"></div>
+        <span class="sparkle" style="left:4%;top:12%" aria-hidden="true"></span>
+        <span class="sparkle" style="right:6%;top:30%;animation-delay:-1.3s" aria-hidden="true"></span>
+        <div class="res-head"><span class="sec-icon bg-sky-300"><img src="{{ K }}langkah-4.webp" alt="" width="40" height="40" onerror="{{ HIDE }}"></span>
+          <div><p class="eyebrow">{{ t('analisis.map.eyebrow') }}</p><h3 id="h-img" class="sec-title">{{ t('analisis.map.h') }}</h3><p class="sec-sub">{{ t('analisis.map.sub') }}</p></div></div>
+        <div id="r-legend" class="flex flex-wrap gap-2"></div>
+        <div class="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+          <div class="min-w-0">
+            <div id="r-stage" class="relative mx-auto w-full overflow-hidden rounded-[24px] border-2 border-ink bg-cream shadow-[5px_5px_0_0_#2d2a32]"><img id="r-photo" alt="{{ t('analisis.map.photo.alt') }}" class="block h-auto w-full"></div>
+            <details class="mt-3 text-sm"><summary class="cursor-pointer rounded font-bold text-soft hover:text-ink">{{ t('analisis.map.annotated') }}</summary>
+              <img id="r-annotated" alt="{{ t('analisis.map.annotated.alt') }}" class="mt-2 w-full rounded-[20px] border-2 border-ink"></details>
+          </div>
+          <div id="r-detail" class="detail-card lg:sticky lg:top-24" aria-live="polite">{{ t('analisis.map.pick') }}</div>
+        </div>
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          <div class="panel" role="region" aria-labelledby="h-type">
+            <h4 id="h-type" class="panel-title"><span class="sec-icon sec-icon-sm bg-peach-300"><img src="{{ K }}jenis-papule.webp" alt="" width="28" height="28" onerror="{{ HIDE }}"></span>{{ t('analisis.map.by_type') }}</h4>
+            <div id="r-by-type"></div>
+          </div>
+          <div class="panel" role="region" aria-labelledby="h-zone">
+            <h4 id="h-zone" class="panel-title"><span class="sec-icon sec-icon-sm bg-mint-300"><img src="{{ K }}langkah-1.webp" alt="" width="28" height="28" onerror="{{ HIDE }}"></span>{{ t('analisis.map.by_zone') }}</h4>
+            <div id="r-by-zone"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. expert system -->
+      <section class="sec band band-mint bg-dots" aria-labelledby="h-expert">
+        <div class="wave wave-top" style="--wave:#f1fbf6" aria-hidden="true"></div>
+        <span class="sparkle" style="right:5%;top:6%" aria-hidden="true"></span>
+        <div class="res-head"><span class="sec-icon bg-peach-300"><img src="{{ I }}otak.webp" alt="" width="40" height="40" onerror="this.onerror=null;this.src='{{ K }}langkah-2.webp'"></span>
+          <div><p class="eyebrow">{{ t('analisis.ex.eyebrow') }}</p><h3 id="h-expert" class="sec-title">{{ t('analisis.ex.h') }}</h3><p class="sec-sub">{{ t('analisis.ex.sub') }}</p></div></div>
+        <p class="formula">{{ t('analisis.ex.formula') }}
+          CF<sub>{{ t('analisis.ex.combined') }}</sub> = CF<sub>1</sub> + CF<sub>2</sub> &times; (1 &minus; CF<sub>1</sub>).</p>
+        <h4 class="sub-title">{{ t('analisis.ex.conclusions') }}</h4>
+        <div id="r-conclusions" class="mt-3 grid gap-4 md:grid-cols-2"></div>
+        <h4 class="sub-title">{{ t('analisis.ex.facts') }}</h4>
+        <div class="table-wrap"><table class="tbl"><thead><tr><th scope="col">{{ t('analisis.ex.th.code') }}</th><th scope="col">{{ t('analisis.ex.th.fact') }}</th><th scope="col">CF</th></tr></thead><tbody id="r-facts"></tbody></table></div>
+        <h4 class="sub-title">{{ t('analisis.ex.rules') }}</h4>
+        <div class="table-wrap"><table class="tbl"><thead><tr><th scope="col">ID</th><th scope="col">{{ t('analisis.ex.th.rule') }}</th><th scope="col">{{ t('analisis.ex.th.pcf') }}</th><th scope="col">{{ t('analisis.ex.th.rcf') }}</th><th scope="col">{{ t('analisis.ex.th.res') }}</th><th scope="col">{{ t('analisis.ex.th.src') }}</th></tr></thead><tbody id="r-rules"></tbody></table></div>
+        <details class="trace-box mt-6"><summary class="cursor-pointer rounded font-display text-lg font-semibold">{{ ico('clipboard', 24) }}{{ t('analisis.ex.trace') }} <span id="r-trace-n" class="text-sm font-normal text-soft"></span></summary><ol id="r-trace" class="timeline mt-4"></ol></details>
+        <div class="wave wave-bottom" style="--wave:#f1fbf6" aria-hidden="true"></div>
+      </section>
+
+      <!-- 4. recommendation -->
+      <section class="sec band bg-doodle rec-band" aria-labelledby="h-rec">
+        <span class="sparkle" style="right:5%;top:4%" aria-hidden="true"></span>
+        <div class="res-head"><span class="sec-icon bg-mint-300"><img src="{{ K }}kat-treatment.webp" alt="" width="40" height="40" onerror="{{ HIDE }}"></span>
+          <div><p class="eyebrow">{{ t('analisis.rec.eyebrow') }}</p><h3 id="h-rec" class="sec-title">{{ t('analisis.rec.h') }}</h3><p class="sec-sub">{{ t('analisis.rec.sub') }}</p></div></div>
+        <h4 class="sub-title !mt-0 flex items-center gap-2"><span class="mark bg-mint-300" aria-hidden="true">✓</span>{{ t('analisis.rec.use') }}</h4>
+        <ul id="r-ing" class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></ul>
+        <h4 class="sub-title flex items-center gap-2"><span class="mark bg-bubble-300" aria-hidden="true">✗</span>{{ t('analisis.rec.avoid') }}</h4>
+        <ul id="r-avoid" class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></ul>
+        <h4 class="sub-title flex items-center gap-2">{{ ico('matahari', 28) }}{{ t('analisis.rec.routine') }}{{ ico('bulan', 28) }}</h4><div id="r-routine" class="mt-3 grid gap-5 md:grid-cols-2"></div>
+        <h4 class="sub-title flex items-center gap-2">{{ ico('botol', 28) }}{{ t('analisis.rec.products') }}</h4>
+        <div id="r-prod-filter" class="mt-3 flex flex-wrap gap-2" role="group" aria-label="{{ t('analisis.rec.filter') }}"></div>
+        <div id="r-products" class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <ul id="r-notes" class="mt-8 list-disc space-y-1 rounded-[20px] border-2 border-ink/15 bg-white p-4 pl-9 text-sm text-soft"></ul>
+
+        <div class="mt-10 flex items-start gap-4 rounded-[28px] border-2 border-ink bg-butter-100 p-5 text-sm">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-ink bg-butter-300" aria-hidden="true"><img src="{{ I }}peringatan.webp" alt="" width="28" height="28" class="h-7 w-7 object-contain" onerror="this.replaceWith('!')"></span>
+          <div class="min-w-0">
+            <p id="r-disclaimer" class="font-bold"></p>
+            <p class="mt-2 break-words text-xs text-soft">{{ t('analisis.model') }} <span id="r-model"></span></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script id="labels" type="application/json">{{ {"types": acne_types, "zones": zones}|tojson }}</script>
+<script type="module" src="/static/js/analisis.js"></script>{% endblock %}

@@ -1,0 +1,118 @@
+/* Bahan Aktif + Tentang pages. Every name is prefixed pg-: app.css loads on every page and already owns
+   .chip/.bar/.step/.tab/.ing/.panel. Animations stop under reduced motion via the global rule in pastel.css. */
+
+#main [hidden] { display: none !important; } /* Tailwind display utilities (flex, grid) would otherwise beat the hidden attribute */
+/* hero picture: sticker frame, image falls back to a mascot when the generated art is missing */
+.pg-hero-pic { position: relative; border: 2px solid #2d2a32; border-radius: 36px; box-shadow: 6px 6px 0 0 #2d2a32; overflow: hidden; }
+.pg-hero-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* concern / toggle chips */
+.pg-chip { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .35rem 1rem .35rem .4rem; border: 2px solid #2d2a32;
+           border-radius: 999px; background: #fff; font-weight: 800; font-size: .95rem; box-shadow: 2px 2px 0 0 #2d2a32; cursor: pointer;
+           transition: transform .15s var(--ease), box-shadow .15s var(--ease), background-color .2s; }
+.pg-chip:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 0 #2d2a32; }
+.pg-chip[aria-pressed="true"] { background: var(--t, #c9f27b); transform: rotate(-2deg) translate(-1px, -1px); box-shadow: 4px 4px 0 0 #2d2a32; }
+.pg-chip-ico { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--t, #fff7d6); font-size: 1.05rem; overflow: hidden; }
+.pg-chip-ico img { width: 30px; height: 30px; object-fit: contain; }
+.pg-chip[aria-pressed="true"] .pg-chip-ico { background: #fff; }
+
+/* search field */
+.pg-search { width: 100%; min-height: 48px; padding: .6rem 1rem .6rem 2.8rem; border: 2px solid #2d2a32; border-radius: 999px; background: #fff;
+             font-weight: 700; box-shadow: 3px 3px 0 0 #2d2a32; }
+.pg-search:focus-visible { outline: 3px solid #5bb4f5; outline-offset: 3px; }
+
+/* ingredient cards: the li carries the state, the article is the card (never put .reveal on these) */
+.pg-ing { position: relative; }
+.pg-ing > article { position: relative; height: 100%; transition: transform .3s var(--ease), box-shadow .3s var(--ease), background-color .3s, opacity .3s, filter .3s; }
+.pg-ing > article:hover { transform: translateY(-4px); }
+.pg-ing.is-dim > article { opacity: .38; filter: grayscale(.75); }
+.pg-ing.is-dim > article:hover { opacity: .8; filter: none; }
+.pg-ing.is-match > article { background: #f1fbf6; box-shadow: 7px 7px 0 0 #3dbf95; transform: translateY(-3px) rotate(-.6deg); }
+.pg-ing.is-avoid > article { background: #ffe8f0; box-shadow: 7px 7px 0 0 #a3264f; transform: rotate(.6deg); }
+.pg-badge { position: absolute; top: -14px; right: 16px; z-index: 1; padding: .15rem .75rem; border: 2px solid #2d2a32; border-radius: 999px;
+            background: #c9f27b; font-weight: 800; font-size: .8rem; transform: rotate(4deg); box-shadow: 2px 2px 0 0 #2d2a32; }
+.is-avoid .pg-badge { background: #ffb3cb; }
+.pg-badge:not([hidden]) { animation: pg-pop .45s cubic-bezier(.34, 1.56, .64, 1); }
+.pg-ico { display: grid; place-items: center; width: 56px; height: 56px; flex: none; border: 2px solid #2d2a32; border-radius: 18px; font-size: 1.7rem; overflow: hidden; }
+.pg-ico img { width: 100%; height: 100%; object-fit: cover; }
+.pg-tag { display: inline-block; padding: .15rem .6rem; border: 1.5px solid #2d2a32; border-radius: 999px; background: #fff; font-size: .78rem; font-weight: 700; line-height: 1.35; }
+.pg-cite { overflow-wrap: anywhere; }
+
+/* expandable details (native <details>) */
+.pg-more > summary { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 44px; cursor: pointer; list-style: none;
+                     font-weight: 800; font-size: .9rem; border-top: 2px dashed rgb(45 42 50 / .18); }
+.pg-more > summary::-webkit-details-marker { display: none; }
+.pg-more > summary::after { content: "+"; display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid #2d2a32; border-radius: 50%;
+                            background: #fff7d6; font-family: Fredoka, sans-serif; font-size: 1.1rem; line-height: 1; transition: transform .25s var(--ease); }
+.pg-more[open] > summary::after { transform: rotate(45deg); }
+.pg-more[open] > div { animation: pg-rise .35s var(--ease); }
+
+/* "don't layer" pairs */
+.pg-pair { display: flex; align-items: center; justify-content: center; gap: .6rem; }
+.pg-pair-x { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border: 2px solid #2d2a32; border-radius: 50%; font: 700 1.3rem Fredoka, sans-serif; }
+
+/* pipeline stepper (tabs) */
+.pg-steps { position: relative; }
+@media (min-width: 768px) {
+  .pg-steps::before, .pg-steps::after { content: ""; position: absolute; left: 6.25%; top: 32px; height: 4px; border-radius: 4px; }
+  .pg-steps::before { right: 6.25%; background: rgb(45 42 50 / .15); }
+  .pg-steps::after { width: calc(87.5% * var(--p, 0)); background: #3dbf95; transition: width .5s var(--ease); }
+}
+.pg-step { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: .4rem; padding: .25rem; border-radius: 18px; cursor: pointer; }
+.pg-step-dot { display: grid; place-items: center; width: 60px; height: 60px; border: 2px solid #2d2a32; border-radius: 50%; background: #fff; font-size: 1.6rem;
+               box-shadow: 3px 3px 0 0 #2d2a32; transition: transform .25s var(--ease), background-color .25s; }
+.pg-step:hover .pg-step-dot { transform: translateY(-3px) rotate(-4deg); }
+.pg-step.is-done .pg-step-dot { background: #e3f7ee; }
+.pg-step[aria-selected="true"] .pg-step-dot { background: #ffe38a; transform: scale(1.12) rotate(-4deg); }
+.pg-step-label { font-size: .8rem; font-weight: 800; text-align: center; line-height: 1.15; }
+.pg-step:focus-visible { outline: 3px solid #5bb4f5; outline-offset: 2px; }
+.pg-panel:not([hidden]) { animation: pg-rise .4s var(--ease); }
+
+/* stat stickers */
+.pg-stat { transition: transform .25s var(--ease); }
+.pg-stat:hover { transform: rotate(0) scale(1.03); }
+
+/* CSS-only bars for detector runs: width = value on a 0..1 scale, grows when the section is revealed */
+.pg-bar { position: relative; height: 26px; border: 2px solid #2d2a32; border-radius: 999px; background: #fff; overflow: hidden; }
+.pg-bar > i { position: absolute; inset: 0 auto 0 0; width: 0; border-right: 2px solid #2d2a32; background: var(--c); transition: width 1s var(--ease); transition-delay: var(--d, 0s); }
+.is-in .pg-bar > i { width: var(--w); }
+.pg-bar > b { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); font-size: .8rem; font-weight: 800; }
+
+@keyframes pg-pop { from { transform: rotate(4deg) scale(.4); opacity: 0 } to { transform: rotate(4deg) scale(1); opacity: 1 } }
+@keyframes pg-rise { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+
+/* ---------- shared page furniture (Skincare, Bahan Aktif, Tentang) ---------- */
+/* type: Fredoka headings, Nunito body, Gochi Hand (.eyebrow / .pg-note) for little hand-written asides */
+.pg-h2 { margin-top: .5rem; font-family: Fredoka, system-ui, sans-serif; font-weight: 700; font-size: clamp(2.1rem, 4.4vw, 3rem); line-height: 1.05; letter-spacing: -.01em; }
+.pg-lead { margin-top: .75rem; max-width: 42rem; font-size: 1.125rem; color: #625d68; }
+/* hero badges */
+.pg-pill { display: inline-flex; align-items: center; gap: .35rem; min-height: 34px; padding: .2rem .8rem .2rem .55rem; border: 2px solid #2d2a32; border-radius: 999px; }
+.pg-pill img { width: 20px; height: 20px; object-fit: contain; }
+/* hand-written sticker notes around a hero picture */
+.pg-note { position: absolute; z-index: 2; display: none; padding: .3rem .9rem; border: 2px solid #2d2a32; border-radius: 16px; box-shadow: 3px 3px 0 0 #2d2a32;
+           font: 400 1.2rem/1.2 "Gochi Hand", cursive; white-space: nowrap; }
+@media (min-width: 640px) { .pg-note { display: block; } }
+/* value props under a hero: icon + two lines, three in a row from 640px */
+.pg-vps { display: grid; gap: .75rem; max-width: 34rem; }
+@media (min-width: 640px) { .pg-vps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pg-vps li { display: flex; align-items: center; gap: .6rem; padding: .6rem .75rem; border: 2px solid #2d2a32; border-radius: 18px; background: #fff; box-shadow: 3px 3px 0 0 #2d2a32; }
+.pg-vps b { display: block; font-family: Fredoka, system-ui, sans-serif; font-weight: 600; line-height: 1.15; }
+.pg-vps span { display: block; font-size: .8rem; color: #625d68; line-height: 1.25; }
+.pg-vp-ico { width: 36px; height: 36px; flex: none; object-fit: contain; }
+/* icon tiles: the generated icon sits on top; when it fails (onerror removes it) the .pg-fb text shows instead */
+.pg-fb { font-family: Fredoka, system-ui, sans-serif; font-weight: 700; }
+img + .pg-fb { display: none; }
+.pg-tile { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border: 2px solid #2d2a32; border-radius: 16px; font-size: 1.3rem; }
+.pg-tile img { width: 34px; height: 34px; object-fit: contain; }
+.pg-panel-ico { display: grid; place-items: center; width: 96px; height: 96px; flex: none; border: 2px solid #2d2a32; border-radius: 28px; background: #fff7d6;
+                box-shadow: 3px 3px 0 0 #2d2a32; font-size: 2.5rem; }
+.pg-panel-ico img { width: 64px; height: 64px; object-fit: contain; }
+.pg-step-dot img { width: 34px; height: 34px; object-fit: contain; }
+/* small number tiles */
+.pg-kpi { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: .8rem .75rem; border: 2px solid #2d2a32; border-radius: 18px; background: #fff; text-align: center; }
+.pg-kpi dt { font-size: .75rem; font-weight: 700; color: #625d68; line-height: 1.2; }
+.pg-kpi dd { margin-top: .15rem; font-family: Fredoka, system-ui, sans-serif; font-weight: 700; font-size: 1.9rem; line-height: 1.1; }
+/* closing call-to-action band */
+.pg-cta { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; padding: 2rem 1.5rem; border: 2px solid #2d2a32; border-radius: 36px;
+          box-shadow: 6px 6px 0 0 #2d2a32; text-align: center; }
+@media (min-width: 768px) { .pg-cta { flex-direction: row; align-items: center; gap: 2.5rem; padding: 2.5rem 3rem; text-align: left; } }

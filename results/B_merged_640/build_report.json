@@ -1,0 +1,72 @@
+{
+  "moved_between_splits": {
+    "asmr:test->train": 40,
+    "asmr:val->train": 128,
+    "asmr:train->val": 53,
+    "asmr:test->val": 9,
+    "asmr:train->test": 113,
+    "asmr:val->test": 39,
+    "osman:train->test": 144,
+    "osman:train->val": 42,
+    "osman:val->test": 9
+  },
+  "dropped": {
+    "acne04:boxes_removed": 2,
+    "osman:boxes_removed": 1,
+    "osman:test_augmented_copy": 96,
+    "osman:val_augmented_copy": 28,
+    "osman:image_without_boxes": 12,
+    "asmr:boxes_removed": 2,
+    "asmr:image_without_boxes": 141,
+    "asmr:val_augmented_copy": 1,
+    "asmr:test_augmented_copy": 1
+  },
+  "det_acne04": {
+    "acne04:test": 292,
+    "acne04:train": 1049,
+    "acne04:val": 116,
+    "boxes:test": 3756,
+    "boxes:train": 13563,
+    "boxes:val": 1662
+  },
+  "det_merged": {
+    "acne04:test": 292,
+    "acne04:train": 1049,
+    "acne04:val": 116,
+    "boxes:test": 5188,
+    "boxes:train": 21651,
+    "boxes:val": 2302,
+    "osman:test": 105,
+    "osman:train": 625,
+    "osman:val": 61
+  },
+  "types": {
+    "asmr:test:blackhead": 94,
+    "asmr:test:nodule": 81,
+    "asmr:test:papule": 280,
+    "asmr:test:pustule": 191,
+    "asmr:test:whitehead": 282,
+    "asmr:train:blackhead": 374,
+    "asmr:train:nodule": 120,
+    "asmr:train:papule": 1093,
+    "asmr:train:pustule": 727,
+    "asmr:train:whitehead": 863,
+    "asmr:val:blackhead": 33,
+    "asmr:val:nodule": 28,
+    "asmr:val:papule": 201,
+    "asmr:val:pustule": 107,
+    "asmr:val:whitehead": 111
+  },
+  "products": {
+    "raw": 3940,
+    "with_ingredients": 3642,
+    "face_skincare": 2979,
+    "after_dedup": 2801,
+    "by_category": {
+      "Treatment": 1097,
+      "Moisturizer": 677,
+      "Cleanser": 631,
+      "Suncare": 396
+    }
+  }
+}

@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+{% block title %}{{ t('tentang.title') }} · {{ t('brand') }}{% endblock %}
+{% block description %}{{ t('tentang.description') }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/pages.css">{% endblock %}
+{#- Every number on this page is copied from README.md and results/*/metrics.json (+ results/B_merged_640/postprocess.json,
+    results/scenarios/scenarios.md). Update them together when a model is retrained. Texts live in app/locales/*/tentang.json. -#}
+{#- number formatting follows the page language: 0,339 / 2.801 in Indonesian, 0.339 / 2,801 in English -#}
+{% macro dec(v, p=3) %}{{ ('%.' ~ p ~ 'f')|format(v)|replace('.', ',' if current_lang() == 'id' else '.') }}{% endmacro %}
+{% macro grouped(n) %}{{ '{:,}'.format(n)|replace(',', '.' if current_lang() == 'id' else ',') }}{% endmacro %}
+{% from "_macros.html" import ico %}
+{#- (icon, where, number of points) per pipeline step; texts are tentang.s<n>.* -#}
+{% set STEPS = [("kamera", "browser"), ("dunia", "browser"), ("kaca-pembesar", "server"), ("labu", "server"),
+                ("clipboard", "server"), ("otak", "server"), ("daun", "server"), ("botol", "server")] %}
+{#- detector runs, test sets (metrics.json): A = ACNE04 only 640, B = merged 640 (used), C = merged 1024 -#}
+{% set RUNS = [("A", t('tentang.run_a'), "#a8d8ff"), ("B", t('tentang.run_b'), "#3dbf95"), ("C", t('tentang.run_c'), "#ffc4ad")] %}
+{% set BARS = [
+  (t('tentang.bar1'), [0.330, 0.339, 0.328]),
+  (t('tentang.bar2'), [0.370, 0.623, 0.642]),
+  (t('tentang.bar3'), [0.415, 0.424, 0.408]),
+  (t('tentang.bar4'), [0.435, 0.611, 0.596]),
+] %}
+{% set SPEED = [8.9, 8.9, 21.7] %}
+{#- (name, key, tile colour, icon) -#}
+{% set DATASETS = [
+  ("ACNE04", "d1", "bg-bubble-100", "topi-wisuda"), ("osman", "d2", "bg-peach-100", "kamera"), ("asmr", "d3", "bg-butter-100", "clipboard"),
+  ("Sociolla & BeautyHaul", "d4", "bg-mint-100", "botol"), ("Skinsort", "d5", "bg-sky-100", "kaca-pembesar"), (t('tentang.d6_name'), "d6", "bg-lime-100", "dunia"),
+] %}
+
+{% block content %}
+<!-- hero -->
+<section class="sec bg-doodle overflow-hidden !pt-10 md:!pt-14">
+  <div class="blob -left-24 top-10 h-72 w-72 bg-sky-300/60"></div>
+  <div class="blob right-0 top-24 h-64 w-64 bg-bubble-300/60" style="animation-delay:-3s"></div>
+  <span class="sparkle" style="left:7%;top:74%"></span><span class="sparkle" style="left:44%;top:12%;animation-delay:-1s"></span><span class="sparkle" style="left:91%;top:76%;animation-delay:-2s"></span>
+  <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[1.1fr_1fr]">
+    <div>
+      <h1 class="rise font-display text-[42px] font-bold leading-[1.04] md:text-[60px]" style="animation-delay:.08s">{{ t('tentang.h1_a') }} <span class="underline-butter relative z-0">{{ t('tentang.h1_b') }}</span></h1>
+      <p class="rise mt-5 max-w-lg text-lg text-soft" style="animation-delay:.16s">{{ t('tentang.lead') }}</p>
+      <div class="rise mt-7 flex flex-wrap gap-3" style="animation-delay:.24s">
+        <a href="#cara-kerja" class="btn btn-primary btn-lg">{{ t('tentang.cta_how') }} <span aria-hidden="true">↓</span></a>
+        <a href="#angka" class="btn btn-secondary btn-lg">{{ t('tentang.cta_numbers') }}</a>
+      </div>
+      <ul class="rise pg-vps mt-9" style="animation-delay:.32s">
+        {% for icon, k in [("gembok", "vp1"), ("perisai", "vp2"), ("clipboard", "vp3")] %}
+        <li>{{ ico(icon, 36, 'pg-vp-ico') }}<p><b>{{ t('tentang.' ~ k ~ '_t') }}</b><span>{{ t('tentang.' ~ k ~ '_b') }}</span></p></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="relative mx-auto w-full max-w-md" data-tilt>
+      <div class="pg-hero-pic tilt-l aspect-square bg-butter-100">
+        <img src="/static/img/konsep/hero-tentang.webp" alt="{{ t('tentang.hero_alt') }}" width="900" height="900" class="float"
+             onerror="this.onerror=null;this.src='/static/img/konsep/duo.webp'">
+      </div>
+      <p class="pg-note -right-2 bottom-8 rotate-[6deg] bg-white">{{ t('tentang.hero_note') }}</p>
+      <p class="pg-note -left-3 top-8 rotate-[-5deg] bg-mint-100">{{ t('tentang.hero_note2') }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- pipeline stepper -->
+<section id="cara-kerja" class="sec bg-dots scroll-mt-16">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="sec-head reveal">
+      <p class="eyebrow">{{ ico('kilau', 28, '') }}{{ t('tentang.how_eyebrow') }}</p>
+      <h2 class="pg-h2">{{ t('tentang.how_h') }}</h2>
+      <p class="pg-lead">{{ t('tentang.how_p') }}</p>
+    </div>
+    <div class="reveal">
+      <div id="steps" class="pg-steps mt-10 grid grid-cols-4 gap-x-2 gap-y-5 md:grid-cols-8" role="tablist" aria-label="{{ t('tentang.steps_label') }}">
+        {% for icon, where in STEPS %}
+        <button type="button" role="tab" id="tab-{{ loop.index }}" class="pg-step" aria-controls="panel-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ 0 if loop.first else -1 }}">
+          <span class="pg-step-dot" aria-hidden="true">{{ ico(icon, 34, '') }}<span class="pg-fb">{{ loop.index }}</span></span>
+          <span class="pg-step-label"><span class="sr-only">{{ t('tentang.step_n', n=loop.index) }}: </span>{{ t('tentang.s' ~ loop.index ~ '.name') }}</span>
+        </button>
+        {% endfor %}
+      </div>
+      {% for icon, where in STEPS %}{% set s = 'tentang.s' ~ loop.index %}
+      <div role="tabpanel" id="panel-{{ loop.index }}" aria-labelledby="tab-{{ loop.index }}" tabindex="0" class="pg-panel card-ink mt-8 bg-white p-6 md:p-8" {% if not loop.first %}hidden{% endif %}>
+        <div class="flex flex-col gap-6 md:flex-row md:items-start">
+          <div class="pg-panel-ico" aria-hidden="true">{{ ico(icon, 64, '') }}<span class="pg-fb">{{ loop.index }}</span></div>
+          <div class="min-w-0 flex-1">
+            <p class="flex flex-wrap items-center gap-2 text-sm font-extrabold text-soft">{{ t('tentang.step_of', n=loop.index, total=STEPS|length) }}
+              <span class="rounded-full border-2 border-ink px-2 {{ 'bg-sky-100' if where == 'browser' else 'bg-peach-100' }}">{{ t('tentang.where_' ~ where) }}</span></p>
+            <h3 class="mt-2 font-display text-3xl font-bold">{{ t(s ~ '.name') }}</h3>
+            <p class="mt-1 text-lg text-soft">{{ t(s ~ '.lead') }}</p>
+            <ul class="mt-4 grid gap-2">
+              {% for k in ['p1', 'p2', 'p3'] %}<li class="flex gap-2"><span aria-hidden="true" class="text-mint-500">✦</span><span>{{ t(s ~ '.' ~ k) }}</span></li>{% endfor %}
+            </ul>
+            {% if loop.index == 7 %}<a href="/bahan-aktif" class="btn btn-secondary mt-5">{{ ico('labu', 22) }}{{ t('tentang.open_bahan') }} <span aria-hidden="true">→</span></a>{% endif %}
+          </div>
+        </div>
+        <div class="mt-6 flex justify-between gap-3">
+          <button type="button" class="btn btn-secondary" data-go="-1" {% if loop.first %}disabled{% endif %}><span aria-hidden="true">←</span> {{ t('tentang.prev') }}</button>
+          <button type="button" class="btn btn-primary" data-go="1" {% if loop.last %}disabled{% endif %}>{{ t('tentang.next') }} <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- key metrics -->
+<section id="angka" class="sec scroll-mt-16 bg-mint-100">
+  <div class="wave wave-top" style="--wave:#e3f7ee"></div>
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="sec-head reveal">
+      <p class="eyebrow">{{ ico('clipboard', 28, '') }}{{ t('tentang.num_eyebrow') }}</p>
+      <h2 class="pg-h2">{{ t('tentang.num_h') }}</h2>
+      <p class="pg-lead">{{ t('tentang.num_p') }}</p>
+    </div>
+    <div class="reveal mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {% for icon, v, places, suffix, k, bg, tilt in [
+        ("kaca-pembesar", 0.339, 3, "", "m1", "bg-white", "tilt-l"),
+        ("stetoskop", 79.1, 1, "%", "m2", "bg-white", "tilt-r"),
+        ("labu", 0.648, 3, "", "m3", "bg-white", "tilt-l"),
+        ("perisai", 10, 0, "/10", "m4", "bg-butter-100", "tilt-r"),
+      ] %}
+      <article class="pg-stat card-ink {{ tilt }} {{ bg }} flex h-full flex-col p-5">
+        {{ ico(icon, 44, 'h-11 w-11') }}
+        <p class="mt-3 font-display text-5xl font-bold"><span data-dec="{{ v }}" data-places="{{ places }}">{{ dec(v, places) }}</span>{{ suffix }}</p>
+        <h3 class="mt-1 font-bold">{{ t('tentang.' ~ k ~ '_h') }}</h3>
+        <p class="mt-1 text-sm text-soft">{{ t('tentang.' ~ k ~ '_p') }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <dl class="reveal mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      {% for n, k in [(24, "k_facts"), (38, "k_rules"), (13, "k_concl"), (22, "k_ings"), (2801, "k_products")] %}
+      <div class="pg-kpi{% if loop.last %} col-span-2 sm:col-span-1{% endif %}"><dt>{{ t('tentang.' ~ k) }}</dt><dd data-dec="{{ n }}" data-places="0">{{ grouped(n) }}</dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+  <div class="wave wave-bottom" style="--wave:#e3f7ee"></div>
+</section>
+
+<!-- detector runs A/B/C -->
+<section class="sec">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="sec-head reveal">
+      <p class="eyebrow">{{ ico('labu', 28, '') }}{{ t('tentang.det_eyebrow') }}</p>
+      <h2 class="pg-h2">{{ t('tentang.det_h') }}</h2>
+      <p class="pg-lead">{{ t('tentang.det_p') }}</p>
+    </div>
+    <div class="reveal mt-10 grid gap-6 lg:grid-cols-[1fr_300px]">
+      <div class="card-ink bg-white p-5 md:p-7">
+        <ul class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-bold" aria-label="{{ t('tentang.runs_label') }}">
+          {% for k, label, color in RUNS %}<li class="flex items-center gap-2"><span class="inline-block h-4 w-4 rounded border-2 border-ink" style="background:{{ color }}"></span>{{ k }}: {{ label }}</li>{% endfor %}
+        </ul>
+        {% for label, vals in BARS %}{% set outer = loop %}
+        <figure class="mt-6">
+          <figcaption class="font-bold">{{ label }}</figcaption>
+          <div class="mt-2 grid gap-1.5">
+            {% for k, _l, color in RUNS %}{% set v = vals[loop.index0] %}
+            <div class="grid grid-cols-[1.5rem_1fr] items-center gap-2">
+              <span class="font-display font-bold">{{ k }}</span>
+              <div class="pg-bar" role="img" aria-label="Run {{ k }}: {{ dec(v) }}"><i style="--w:{{ (v * 100)|round(1) }}%;--c:{{ color }};--d:{{ (outer.index0 * 0.12 + loop.index0 * 0.08)|round(2) }}s"></i><b>{{ dec(v) }}</b></div>
+            </div>
+            {% endfor %}
+          </div>
+        </figure>
+        {% endfor %}
+      </div>
+      <div class="grid content-start gap-6">
+        <div class="card-ink bg-white p-5">
+          <h3 class="font-display text-lg font-semibold">{{ t('tentang.speed_h') }}</h3>
+          <div class="mt-3 grid gap-1.5">
+            {% for k, _l, color in RUNS %}{% set v = SPEED[loop.index0] %}
+            <div class="grid grid-cols-[1.5rem_1fr] items-center gap-2">
+              <span class="font-display font-bold">{{ k }}</span>
+              <div class="pg-bar" role="img" aria-label="Run {{ k }}: {{ dec(v, 1) }} ms"><i style="--w:{{ (v / 25 * 100)|round(1) }}%;--c:{{ color }}"></i><b>{{ dec(v, 1) }}</b></div>
+            </div>
+            {% endfor %}
+          </div>
+          <p class="mt-2 text-xs text-soft">{{ t('tentang.speed_note') }}</p>
+        </div>
+        <div class="card-ink tilt-r bg-mint-100 p-5">
+          <h3 class="flex items-center gap-2 font-display text-lg font-semibold">{{ ico('hadiah', 28) }}{{ t('tentang.why_h') }}</h3>
+          <p class="mt-2 text-sm">{{ t('tentang.why_p') }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- datasets -->
+<section id="data" class="sec scroll-mt-16 bg-sky-100">
+  <div class="wave wave-top" style="--wave:#e6f4ff"></div>
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="sec-head reveal">
+      <p class="eyebrow">{{ ico('dunia', 28, '') }}{{ t('tentang.data_eyebrow') }}</p>
+      <h2 class="pg-h2">{{ t('tentang.data_h') }}</h2>
+      <p class="pg-lead">{{ t('tentang.data_p') }}</p>
+    </div>
+    <div class="reveal mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {% for name, k, bg, icon in DATASETS %}
+      <article class="card-ink sticker flex h-full flex-col bg-white p-5">
+        <div class="flex items-center gap-3">
+          <span class="pg-tile {{ bg }}" aria-hidden="true">{{ ico(icon, 32, '') }}<span class="pg-fb">{{ name[0] }}</span></span>
+          <div class="min-w-0"><h3 class="font-display text-lg font-semibold leading-tight">{{ name }}</h3><p class="text-xs font-bold text-soft">{{ t('tentang.' ~ k ~ '_src') }}</p></div>
+        </div>
+        <p class="mt-3 text-[15px]">{{ t('tentang.' ~ k ~ '_use') }}</p>
+        <p class="mt-auto pt-4"><span class="pg-tag {{ bg }}">{{ t('tentang.license') }}: {{ t('tentang.' ~ k ~ '_lic') }}</span></p>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="reveal mt-8 flex items-start gap-3 rounded-2xl border-2 border-ink bg-white p-4 text-sm">{{ ico('gembok', 28, 'h-7 w-7 shrink-0') }}<span>{{ t('tentang.data_note')|safe }}</span></p>
+  </div>
+  <div class="wave wave-bottom" style="--wave:#e6f4ff"></div>
+</section>
+
+<!-- limitations + generative AI + privacy -->
+<section id="privasi" class="sec scroll-mt-16">
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-2">
+    <div class="reveal">
+      <p class="eyebrow">{{ ico('peringatan', 28, '') }}{{ t('tentang.lim_eyebrow') }}</p>
+      <h2 class="pg-h2">{{ t('tentang.lim_h') }}</h2>
+      <ul class="mt-6 grid gap-3">
+        {% for icon, k, bg in [("peringatan", "l1", "bg-white"), ("dunia", "l2", "bg-white"), ("clipboard", "l3", "bg-white"), ("botol", "l4", "bg-white"), ("stetoskop", "l5", "bg-bubble-100")] %}
+        <li class="card-ink flex items-start gap-3 {{ bg }} p-4">{{ ico(icon, 32, 'h-8 w-8 shrink-0') }}<p>{{ t('tentang.' ~ k)|safe }}</p></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="grid content-start gap-10">
+      <div class="reveal">
+        <p class="eyebrow">{{ ico('kilau', 28, '') }}{{ t('tentang.ai_eyebrow') }}</p>
+        <h2 class="pg-h2">{{ t('tentang.ai_h') }}</h2>
+        <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          {% for icon, k, tilt in [("kilau", "ai1", "tilt-l"), ("kamera", "ai2", "tilt-r"), ("otak", "ai3", "tilt-r"), ("chat", "ai4", "tilt-l")] %}
+          <li class="card-ink {{ tilt }} h-full bg-white p-4"><p class="flex items-center gap-2 font-display text-lg font-semibold leading-tight">{{ ico(icon, 28, 'h-7 w-7 shrink-0') }}{{ t('tentang.' ~ k ~ '_h') }}</p><p class="mt-2 text-sm">{{ t('tentang.' ~ k ~ '_p') }}</p></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="reveal card-ink bg-sky-100 p-5">
+        <h2 class="flex items-center gap-2 font-display text-2xl font-bold">{{ ico('gembok', 32, 'h-8 w-8') }}{{ t('tentang.priv_h') }}</h2>
+        <ul class="mt-3 grid gap-2 text-[15px]">
+          {% for k in ['priv1', 'priv2', 'priv3', 'priv4'] %}<li class="flex gap-2"><span aria-hidden="true" class="text-sky-700">✦</span><span>{{ t('tentang.' ~ k)|safe }}</span></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- closing reminder + CTA -->
+<section class="sec !pt-0">
+  <div class="mx-auto max-w-5xl px-5">
+    <div class="pg-cta reveal bg-butter-100">
+      <img src="/static/img/konsep/maskot-cowo.webp" alt="" width="402" height="900" loading="lazy" class="float h-40 w-auto shrink-0">
+      <div class="min-w-0">
+        <p class="eyebrow">{{ ico('stetoskop', 28, '') }}{{ t('tentang.end_eyebrow') }}</p>
+        <h2 class="mt-1 font-display text-3xl font-bold">{{ t('tentang.end_h') }}</h2>
+        <p class="mt-2 text-soft">{{ t('tentang.end_p') }}</p>
+        <details class="pg-more mt-4 text-left">
+          <summary>{{ t('tentang.refs') }}</summary>
+          <ul class="pg-cite grid gap-1 pb-2 text-sm text-soft">
+            <li>JANAPATI 2017, Sistem Pakar Diagnosis Penyakit Jerawat di Wajah dengan Metode CF: https://doi.org/10.23887/janapati.v6i2.11496</li>
+            <li>Intech 2019, Penggunaan CF dalam Sistem Pakar Diagnosa Penyakit Jerawat: https://doi.org/10.46772/intech.v1i02.72</li>
+            <li>BUSITI 2022, Sistem Pakar Pendiagnosa Jenis Jerawat Berbasis Web (CF): https://doi.org/10.33096/busiti.v3i1.956</li>
+            <li>Rabit 2026, CF pada Sistem Pakar Diagnosis Masalah Kulit Wajah: https://doi.org/10.36341/rabit.v11i2.8163</li>
+            <li>{{ t('tentang.ref5') }}</li>
+          </ul>
+        </details>
+        <a href="/analisis" class="btn btn-primary btn-lg mt-5">{{ ico('kaca-pembesar', 24) }}{{ t('tentang.end_cta') }} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/tentang.js"></script>{% endblock %}

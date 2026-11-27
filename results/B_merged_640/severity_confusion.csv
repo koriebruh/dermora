@@ -1,0 +1,5 @@
+true\pred,mild,moderate,severe,very_severe
+mild,95,8,0,0
+moderate,22,96,9,0
+severe,0,6,26,4
+very_severe,0,2,6,18
