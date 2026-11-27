@@ -3,26 +3,34 @@ name = "acne-ml"
 version = "0.1.0"
 description = "UAS Kecerdasan Buatan: deteksi jerawat + sistem pakar rekomendasi skincare"
 requires-python = ">=3.12,<3.13"
+# web app runtime only (vision runs on onnxruntime); training/export deps are in the "train" group
 dependencies = [
     "numpy",
     "pillow",
-    "pyarrow",
     "pandas",
+    "onnxruntime",
+    "fastapi>=0.165.0",
+    "uvicorn[standard]>=0.54.0",
+    "python-multipart>=0.0.34",
+    "jinja2>=3.1.6",
+    "httpx>=0.28.1",
+    "psycopg[binary]>=3.3.9",
+    "mcp>=2.3.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.2.0"]
+train = [
     "torch",
     "torchvision",
     "timm",
     "ultralytics",
     "kagglehub",
+    "pyarrow",
     "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
-    "fastapi>=0.165.0",
-    "uvicorn[standard]>=0.54.0",
-    "python-multipart>=0.0.34",
-    "jinja2>=3.1.6",
-    "pytest>=9.2.0",
-    "httpx>=0.28.1",
-    "psycopg[binary]>=3.3.9",
-    "mcp>=2.3.0",
+    "onnx",
+    "onnxslim",
 ]
 
 [tool.pytest.ini_options]

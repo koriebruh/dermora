@@ -157,7 +157,7 @@ Urutan pemeriksaan yang dilakukan (`scripts/audit_data.py`, hasil lengkap di `da
 ## Membangun ulang data
 
 ```bash
-uv sync                                  # Python 3.12, torch (CUDA), ultralytics, timm
+uv sync --all-groups                     # Python 3.12, torch (CUDA), ultralytics, timm (grup "train")
 uv run python scripts/download_data.py   # ~1,5 GB ke data/raw/ (HF + Kaggle, tanpa login)
 uv run python scripts/prepare_data.py    # ACNE04 parquet -> data/acne04_yolo (YOLO)
 uv run python scripts/audit_data.py      # statistik + duplikat -> data/audit/   (~6 menit, GPU)
@@ -586,6 +586,23 @@ lalu badge tepercaya, lalu yang termurah. Di kartu produk ditampilkan maksimal 6
 - **Gambar:** ilustrasi di-encode ulang (sekitar 22% lebih kecil). Foto produk BeautyHaul memakai thumbnail 400 px dan otomatis kembali ke 800 px bila versi kecilnya tidak ada.
 - **Database:** sudah ada index di `products` (`product_id`, `category`, `lower(brand)`, GIN `ingredients`) dan di `product_links.product_id`. Semua endpoint API menjawab di bawah 20 ms secara lokal.
 - **Foto produk mati:** toko kadang menghapus thumbnail lama. Jalankan `uv run python scripts/check_product_images.py` untuk mengecek, dan tambahkan `--apply` untuk mengosongkan URL yang sudah mati, supaya katalog tetap menampilkan produk berfoto lebih dulu. Restart server setelahnya karena katalog di-cache per proses.
+
+### Model runtime (ONNX)
+
+Aplikasi web menjalankan model dengan **onnxruntime + numpy + Pillow** saja (tanpa torch/ultralytics/timm), supaya muat di Vercel Python function (batas 500 MB).
+
+```bash
+uv sync                                  # runtime web + pytest (tanpa torch)
+uv sync --all-groups                     # + grup "train": torch, ultralytics, timm, onnx (training, ekspor, uji paritas)
+uv run --all-groups python scripts/export_onnx.py         # runs di app/vision/config.json -> app/models/{detector,classifier}.onnx + models.json
+uv run --all-groups python scripts/check_onnx_parity.py   # torch vs ONNX pada 29 foto
+```
+
+- `app/models/*.onnx` di-*gitignore*: bobot dilatih pada ACNE04 (khusus akademik), jangan dipublikasikan. `models.json` (ukuran input, kelas, mean/std, ambang) ikut repo.
+- Detektor diekspor dengan tinggi/lebar dinamis: `YOLO.predict()` pada `.pt` me-*letterbox* ke persegi panjang kelipatan 32 terkecil (bukan 640x640; input tetap 640x640 mengubah jumlah kotak pada 10 dari 29 foto uji paritas); `app/vision/onnx_infer.py` meniru letterbox dan resize cv2 INTER_LINEAR secara bit-exact, lalu NMS (IoU 0.6, conf 0.08, max 300).
+- Paritas (29 foto: 3 contoh web + 26 test ACNE04, 5 dengan landmark): jumlah kotak, IoU kotak, conf, probabilitas jenis, total lesi dan label keparahan identik (selisih maks 0.0000).
+- CPU: `analyze_image` median ~330 ms/foto. Ukuran: `app/models` 53 MB, dependensi `requirements.txt` terpasang 264 MB.
+- `requirements.txt` = dependensi runtime saja, dibuat dengan `uv export --no-default-groups --no-hashes --no-emit-project --no-annotate --no-header -o requirements.txt`.
 
 ## Langkah berikutnya
 

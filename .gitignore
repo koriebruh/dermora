@@ -26,3 +26,6 @@ results/e2e/*.png
 
 # course assignment brief (not ours to publish)
 Penugasan_*.pdf
+
+# exported ONNX weights (trained on ACNE04, academic use only): never publish
+app/models/*.onnx

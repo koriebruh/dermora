@@ -16,16 +16,14 @@ Steps
    without landmarks we use the total, as in ACNE04.
 7. Annotated JPEG (data URL) with numbered boxes colored by type.
 
-Which trained runs are used is set in app/vision/config.json; models load lazily once.
+Models: ONNX files in app/models/ exported by scripts/export_onnx.py from the runs named in
+app/vision/config.json; run on onnxruntime (CPU), load lazily once.
 """
 
 import base64
 import io
-import json
-import os
 import threading
 from functools import lru_cache
-from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -34,8 +32,6 @@ from app import i18n
 from app.schemas import Lesion, VisionResult
 from app.vision.geometry import FaceFrame, crop, hayashi, non_skin_fraction, suppress_contained
 
-ROOT = Path(__file__).resolve().parents[2]
-CONFIG = Path(__file__).with_name("config.json")
 CLASSES = ["blackhead", "whitehead", "papule", "pustule", "nodule"]  # must match scripts/train_types.py
 TYPE_COLORS = {"blackhead": "#475569", "whitehead": "#0ea5e9", "papule": "#f97316",  # = app/static/js/result.js
                "pustule": "#eab308", "nodule": "#dc2626"}
@@ -51,33 +47,17 @@ _lock = threading.Lock()
 
 @lru_cache(maxsize=1)
 def _models():
-    import timm
-    import torch
-    from torchvision import transforms as T
-    from ultralytics import YOLO
+    """ONNX models + post-process settings exported by scripts/export_onnx.py into app/models/."""
+    from app.vision.onnx_infer import Models
 
-    cfg = json.loads(CONFIG.read_text())
-    det_m = json.loads((ROOT / cfg["detector_run"] / "metrics.json").read_text())
-    cls_m = json.loads((ROOT / cfg["classifier_run"] / "metrics.json").read_text())
-    device = os.environ.get("ACNE_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")
-    det = YOLO(ROOT / det_m["weights"])
-    clf = timm.create_model(cls_m["model"], pretrained=False, num_classes=len(CLASSES))
-    clf.load_state_dict(torch.load(ROOT / cls_m["weights"], map_location=device, weights_only=True))
-    clf.eval().to(device)
-    tf = T.Compose([T.Resize((cls_m["imgsz"], cls_m["imgsz"])), T.ToTensor(),
-                    T.Normalize((0.485, 0.456, 0.406), (0.229, 0.224, 0.225))])
+    net = Models()
+    d, c = net.meta["detector"], net.meta["classifier"]
+    assert c["classes"] == CLASSES, "app/models was exported with different classes"
     return {
-        "det": det, "clf": clf, "tf": tf, "device": device, "torch": torch,
-        "imgsz": det_m["imgsz"],
-        # counting post-process tuned on val (scripts/tune_postprocess.py); fall back to the
-        # count threshold from training if the run was never tuned
-        **(lambda pp: {"conf": float(pp["count_conf"]), "contain": pp["contain_thr"]})(
-            json.loads((ROOT / cfg["detector_run"] / "postprocess.json").read_text())
-            if (ROOT / cfg["detector_run"] / "postprocess.json").exists()
-            else {"count_conf": det_m["severity_test_acne04"]["count_conf_threshold(val)"], "contain_thr": None}),
-        "info": {"detector": f'{cfg["detector_run"]} ({det_m["model"]}, imgsz {det_m["imgsz"]})',
-                 "classifier": f'{cfg["classifier_run"]} ({cls_m["model"]})',
-                 "device": device},
+        "net": net, "conf": d["conf"], "contain": d["contain"],
+        "info": {"detector": f'{d["run"]} ({d["model"]}, imgsz {d["imgsz"]})',
+                 "classifier": f'{c["run"]} ({c["model"]})',
+                 "device": "cpu (onnxruntime)"},
     }
 
 
@@ -204,11 +184,8 @@ def analyze_image(image_bytes: bytes, landmarks: list[list[float]] | None = None
         det_img = img.crop((int(x1 * W), int(y1 * H), int(x2 * W), int(y2 * H)))
         ox, oy, sx, sy = x1, y1, x2 - x1, y2 - y1
 
-    with _lock:  # one GPU: serialize model calls
-        res = m["det"].predict(det_img, imgsz=m["imgsz"], conf=m["conf"], iou=0.6, max_det=300,
-                               verbose=False, device=m["device"])[0]
-        boxes = res.boxes.xyxyn.cpu().numpy()
-        confs = res.boxes.conf.cpu().numpy()
+    with _lock:  # serialize model calls (onnxruntime already uses all cores)
+        boxes, confs = m["net"].detect(det_img)
         keep = suppress_contained(boxes, confs, m["contain"])   # drop boxes nested in another box
         boxes, confs = boxes[keep], confs[keep]
         boxes = np.stack([boxes[:, 0] * sx + ox, boxes[:, 1] * sy + oy,
@@ -220,10 +197,7 @@ def analyze_image(image_bytes: bytes, landmarks: list[list[float]] | None = None
         if len(boxes):
             crops = [crop(img, (None, (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[2] - b[0], b[3] - b[1]))
                      for b in boxes]
-            torch = m["torch"]
-            with torch.no_grad():
-                x = torch.stack([m["tf"](c) for c in crops]).to(m["device"])
-                probs = m["clf"](x).float().softmax(1).cpu().numpy()
+            probs = m["net"].classify(crops)
 
     lesions, sides = [], {"left": 0, "right": 0}
     for i, (b, c, p) in enumerate(zip(boxes, confs, probs), start=1):

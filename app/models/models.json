@@ -1,0 +1,36 @@
+{
+  "detector": {
+    "file": "detector.onnx",
+    "run": "results/B_merged_640",
+    "model": "yolo11s.pt",
+    "imgsz": 640,
+    "stride": 32,
+    "conf": 0.08,
+    "iou": 0.6,
+    "max_det": 300,
+    "contain": 0.7
+  },
+  "classifier": {
+    "file": "classifier.onnx",
+    "run": "results/T_effb0_224",
+    "model": "efficientnet_b0.ra_in1k",
+    "imgsz": 224,
+    "classes": [
+      "blackhead",
+      "whitehead",
+      "papule",
+      "pustule",
+      "nodule"
+    ],
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  }
+}
