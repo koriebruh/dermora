@@ -25,10 +25,6 @@
 
 **🔗 Tautan:** [Aplikasi online](https://dermora-rho.vercel.app) · [Kode](https://github.com/koriebruh/dermora) · 📄 [Laporan UAS (PDF)](docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.pdf) ([DOCX](docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.docx)) · ✅ [`TASKS.md`](TASKS.md)
 
-> ⚠️ Hasil Dermora adalah panduan awal, **bukan diagnosis medis** dan bukan pengganti pemeriksaan dokter kulit.
-
-> ℹ️ Aplikasi ini sebelumnya bernama **Analisis Jerawat** (Acne Analyzer). Sekarang bernama **Dermora**, dengan konsep
-> klinik skincare spesialis online, dan asisten konsultasi AI-nya bernama **Dr. Lumi** (sebelumnya "Dokter Kulit AI").
 
 ---
 
