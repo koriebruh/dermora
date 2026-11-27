@@ -10,7 +10,7 @@
   dan <b>Dr. Lumi</b>, asisten konsultasi AI. Proyek UAS Kecerdasan Buatan, Universitas Pamulang.
 </p>
 
-<p align="center"><a href="https://dermora-rho.vercel.app"><img alt="Demo online" src="https://img.shields.io/badge/demo-dermora--rho.vercel.app-3dbf95?style=for-the-badge&logo=vercel&logoColor=white"></a> <a href="docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.pdf"><img alt="Laporan PDF" src="https://img.shields.io/badge/laporan-PDF-ff9a7a?style=for-the-badge&logo=adobeacrobatreader&logoColor=white"></a></p>
+<p align="center"><a href="https://dermora-rho.vercel.app"><img alt="Demo online" src="https://img.shields.io/badge/demo-dermora--rho.vercel.app-3dbf95?style=for-the-badge&logo=vercel&logoColor=white"></a> <a href="docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.pdf"><img alt="Laporan PDF" src="https://img.shields.io/badge/laporan-PDF-ff9a7a?style=for-the-badge&logo=adobeacrobatreader&logoColor=white"></a> <a href="https://github.com/koriebruh/dermora/releases/download/v1.0/Dermora_UAS_Video.mp4"><img alt="Video presentasi" src="https://img.shields.io/badge/video-7%3A35-a8d8ff?style=for-the-badge&logo=youtube&logoColor=white"></a></p>
 
 <p align="center"><img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white"> <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white"> <img alt="YOLO11" src="https://img.shields.io/badge/YOLO11-Ultralytics-111F68"> <img alt="ONNX Runtime" src="https://img.shields.io/badge/ONNX_Runtime-005CED?logo=onnx&logoColor=white"> <img alt="MediaPipe" src="https://img.shields.io/badge/MediaPipe-0097A7?logo=google&logoColor=white"> <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql&logoColor=white"> <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white"> <img alt="Vercel" src="https://img.shields.io/badge/deploy-Vercel-000000?logo=vercel&logoColor=white"></p>
 
@@ -23,7 +23,7 @@
 | <img src="docs/laporan/gambar/ss_hasil_peta_jerawat.png" alt="Peta jerawat" width="200"> | <img src="docs/laporan/gambar/ss_hasil_ringkasan.png" alt="Ringkasan hasil" width="200"> | <img src="docs/laporan/gambar/ss_dialog_produk.png" alt="Detail produk" width="200"> | <img src="docs/laporan/gambar/ss_konsultasi_lumi.png" alt="Konsultasi Dr. Lumi" width="200"> |
 | YOLO11s menandai tiap jerawat, EfficientNet-B0 mengenali 5 jenisnya | 24 fakta · 38 aturan · 13 kesimpulan, lengkap dengan langkah inferensinya | 2.734 produk Indonesia; logo BPOM/Halal hanya dari data resmi | Asisten AI yang memakai data aplikasi, bukan dokter sungguhan |
 
-**🔗 Tautan:** [Aplikasi online](https://dermora-rho.vercel.app) · [Kode](https://github.com/koriebruh/dermora) · 📄 [Laporan UAS (PDF)](docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.pdf) ([DOCX](docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.docx)) · ✅ [`TASKS.md`](TASKS.md)
+**🔗 Tautan:** [Aplikasi online](https://dermora-rho.vercel.app) · [Kode](https://github.com/koriebruh/dermora) · 📄 [Laporan UAS (PDF)](docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.pdf) ([DOCX](docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.docx)) · 🎬 [Video presentasi (MP4, 7:35)](https://github.com/koriebruh/dermora/releases/download/v1.0/Dermora_UAS_Video.mp4) · ✅ [`TASKS.md`](TASKS.md)
 
 
 ---
@@ -634,6 +634,19 @@ Jalankan `make` untuk melihat semua perintah. Yang paling sering dipakai:
 | `make css` | Build ulang Tailwind setelah menambah class baru |
 | `make deploy` | Deploy ke Vercel (lewat CLI, karena model ONNX tidak ada di git) |
 | `make video-record` / `make video-render` | Rekam ulang klip demo / render video Remotion |
+
+## 🎬 Video presentasi
+
+Video presentasi UAS (7 menit 35 detik, 1920×1080, suara narasi Bahasa Indonesia) ada di
+[GitHub Release v1.0](https://github.com/koriebruh/dermora/releases/tag/v1.0): **[Dermora_UAS_Video.mp4](https://github.com/koriebruh/dermora/releases/download/v1.0/Dermora_UAS_Video.mp4)** (106 MB, kualitas asli). Filenya tidak disimpan
+di dalam repo karena GitHub membatasi file di repo maksimal 100 MB.
+
+- Naskah narasi lengkap dengan timestamp: [`video/NARASI.md`](video/NARASI.md)
+- Daftar adegan dan potongan klip: [`video/SHOTLIST.md`](video/SHOTLIST.md)
+- Sumber edit (Remotion): `video/remotion/`; render ulang dengan `make video-render`
+  (rekam ulang klip demo: `make video-record`)
+- Suara: edge-tts `id-ID-GadisNeural`; musik dan efek suara dibuat sendiri (`scripts/video/make_audio.py`), jadi
+  bebas hak cipta
 
 ## 📄 Laporan UAS
 

@@ -119,8 +119,9 @@ Nama file: `UAS_AI_NIM_NamaLengkap.pdf`. Pakai caption gambar/tabel + sitasi.
 
 ## 8. Video presentasi
 
-- [ ] Durasi **7–12 menit**, upload YouTube **Public/Unlisted** (bisa dibuka tanpa minta izin)
-- [ ] Isi saran: masalah & tujuan → metode & alasannya → knowledge base → walkthrough kode modul AI → demo aplikasi + beberapa skenario uji → hasil & keterbatasan
+- [x] Durasi **7–12 menit** → video 7:35 selesai ([Release v1.0](https://github.com/koriebruh/dermora/releases/download/v1.0/Dermora_UAS_Video.mp4))
+- [ ] Upload YouTube **Public/Unlisted** (bisa dibuka tanpa minta izin) — *diurus Syahwa*
+- [x] Isi saran: masalah & tujuan → metode & alasannya → knowledge base → walkthrough kode modul AI → demo aplikasi + beberapa skenario uji → hasil & keterbatasan (naskah: `video/NARASI.md`)
 
 ---
 
@@ -158,7 +159,7 @@ Belum:
 - [x] Deploy publik → https://dermora-rho.vercel.app (E2E 45/45 langsung ke production)
 - [ ] Tes dengan webcam asli (batas posisi wajah + cek rambut baru dites dengan kamera palsu)
 - [x] Laporan PDF (bagian 7): draf lengkap 106 halaman, BAB I–V + lampiran (`docs/laporan/`, cara build di README). Tinggal isi data diri, kota/tanggal, logo kampus, tautan video & aplikasi, lalu build ulang
-- [ ] Video YouTube (bagian 8) → klip demo sudah direkam (`video/raw/`, `video/SHOTLIST.md`); diedit di Remotion: versi UAS ~7,5 menit (untuk dikumpulkan) + versi singkat ~2,5 menit (portofolio). Tinggal upload ke YouTube, lalu isi `tautan_video` di `docs/laporan/src/00_meta.local.yaml` dan `make report`
+- [x] Video presentasi (bagian 8) → 7:35 dengan narasi, di [Release v1.0](https://github.com/koriebruh/dermora/releases/download/v1.0/Dermora_UAS_Video.mp4); tinggal upload ke YouTube — *diurus Syahwa*
 - [ ] Pengumpulan (bagian 10)
 
 ---
@@ -210,4 +211,21 @@ Saat deploy (pengaturan di Vercel, bukan kode):
 ## 14. Perkakas
 
 - [x] `Makefile` di root: install, db, dev, test, scenarios, e2e/e2e-prod, css, report, check-images, bpom, deploy, video-record/video-render (`make` untuk daftar lengkap)
+
+---
+
+## 15. Serah terima — sisa yang diurus Syahwa
+
+Semua bagian teknis sudah selesai: aplikasi online, kode di GitHub, laporan PDF, dan video. Sisanya administrasi:
+
+1. **Upload video ke YouTube** (Public atau Unlisted): unduh dari [Release v1.0](https://github.com/koriebruh/dermora/releases/download/v1.0/Dermora_UAS_Video.mp4). Judul dan deskripsi bisa
+   memakai paragraf pembuka README; isi naskah ada di `video/NARASI.md`.
+2. **Masukkan link YouTube ke laporan**: isi `tautan_video` di `docs/laporan/src/00_meta.local.yaml`, jalankan
+   `make report`, lalu salin `docs/laporan/out/UAS_AI_241011402529_SyahwaRahmaAndini.pdf` ke `docs/laporan/` (atau
+   minta bantuan untuk langkah ini).
+3. **ZIP (bila diminta dosen)**: unduh dari GitHub → *Code* → *Download ZIP*. ZIP itu tidak berisi `.env`, data
+   wajah, maupun bobot model (sengaja, karena rahasia dan lisensi ACNE04).
+4. **Cek semua link di mode incognito**: aplikasi https://dermora-rho.vercel.app, repo
+   https://github.com/koriebruh/dermora, video YouTube, PDF laporan.
+5. **Kumpulkan** lewat Google Form / LMS Mentari sesuai link dosen.
 
