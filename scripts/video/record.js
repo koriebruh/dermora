@@ -226,7 +226,7 @@ const clips = {
       rec.mark('Oval panduan + cek otomatis (wajah mendekat, cek berubah ✓)');
       await drv.scrollToEl('#cam-live', { offset: 170, ms: 900 }); await drv.move(1800, 640);
       await step('kamera: auto-capture → preview', () => page.locator('#cam-live').waitFor({ state: 'hidden', timeout: 45000 }).then(() => true));
-      rec.mark('Foto diambil otomatis → pratinjau (BUG: gambar kosong selama deteksi ulang)');
+      rec.mark('Foto diambil otomatis → pratinjau langsung tampil, "Mendeteksi wajah…"');
       await step('kamera: preview "Wajah terdeteksi"', () => page.locator('#preview-note', { hasText: /^Wajah terdeteksi/ }).waitFor({ timeout: 45000 }).then(() => true));
       rec.mark('Pratinjau: Wajah terdeteksi');
       await drv.scrollToEl('#preview-wrap', { offset: 200 }); await sleep(3200);

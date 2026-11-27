@@ -67,17 +67,18 @@ Lanjutan sesi 02. Hasil: 8 jerawat, keparahan ringan, kesimpulan K06 Noda pasca-
 | 00:56.5 | Aturan yang aktif | — |
 | 00:59.4–01:05.6 | Langkah inferensi (iterasi, CF digabung) | "Setiap langkah inferensi bisa ditelusuri, jadi hasilnya transparan." |
 
-## 04_kamera.mp4 (1920×1080, 60 fps, 36.5 s, 3.3 MB)
-The fake webcam shows the AI face `wajah-ai-1.jpg` gliding into the oval. Script markers 2–3 sit at 31.8 s; the times below were read from frames.
+## 04_kamera.mp4 (1920×1080, 60 fps, 45.4 s, 3.6M)
+Re-recorded after the preview fix (commit 084be11). The fake webcam shows the AI face `wajah-ai-1.jpg` gliding into the oval. The wait before the auto-capture is long because the headless browser uses software WebGL; on a phone it is a few seconds.
 
 | Waktu | Yang terjadi | Narasi |
 |---|---|---|
 | 00:00.0 | Tab "Scan kamera" | "Bisa juga lewat kamera." |
 | 00:02.0 | Klik "Nyalakan kamera" | — |
-| ~00:04–00:13 | Oval panduan; wajah mendekat; cek berubah ✓ (satu wajah, jarak, tengah oval, menghadap depan, cahaya, tajam, dahi terlihat) | "Kamera memandu posisi wajah dan memeriksa cahaya serta ketajaman." |
-| ~00:17 | Hitung mundur di oval | "Kalau semua lolos, foto diambil otomatis." |
-| ~00:19–00:31 | ⚠ Pratinjau kosong (ikon gambar rusak + "Mendeteksi wajah...") → **potong/percepat** | — |
-| 00:31.8–00:36.5 | Pratinjau foto + "Wajah terdeteksi" | — |
+| 00:04.4–~00:24 | Oval panduan; wajah mendekat; cek berubah ✓ (satu wajah, jarak, tengah oval, menghadap depan, cahaya, tajam, dahi terlihat) — **percepat 2–3×** | "Kamera memandu posisi wajah dan memeriksa cahaya, ketajaman, dan rambut di dahi." |
+| ~00:25 | Hitung mundur di oval ("Tahan posisi…") | "Kalau semua lolos, foto diambil otomatis." |
+| ~00:26–00:39 | Menunggu pengambilan otomatis — **potong** | — |
+| ~00:39 | Foto langsung tampil + "Mendeteksi wajah…" | — |
+| 00:40.6–00:45.4 | "Wajah terdeteksi. Foto siap dianalisis." | "Titik wajah dihitung di browser, fotonya tidak disimpan." |
 
 ## 05_skincare.mp4 (1920×1080, 60 fps, 45.2 s, 8.7 MB)
 | Waktu | Yang terjadi | Narasi |
