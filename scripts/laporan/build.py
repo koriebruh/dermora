@@ -633,12 +633,24 @@ def main():
 
     src = args.src.resolve()
     meta = yaml.safe_load((src / "00_meta.yaml").read_text(encoding="utf-8")) or {}
+    # Personal data (name, NIM, ...) lives in 00_meta.local.yaml, which is gitignored: the repo is public.
+    local = src / "00_meta.local.yaml"
+    if local.exists():
+        meta.update(yaml.safe_load(local.read_text(encoding="utf-8")) or {})
+    # "[PLACEHOLDER]" in the chapters -> value from meta, so the Markdown in git stays anonymous
+    fill = {"[NAMA LENGKAP]": "name", "[NIM]": "nim", "[KELAS]": "kelas", "[PROGRAM STUDI]": "prodi",
+            "[DOSEN PENGAMPU]": "dosen", "[TAHUN AKADEMIK]": "tahun_akademik", "[KOTA]": "kota",
+            "[TANGGAL]": "tanggal", "[TAUTAN VIDEO YOUTUBE]": "tautan_video", "[TAUTAN APLIKASI]": "tautan_aplikasi"}
     files = sorted(f for f in src.glob("[0-9][0-9]_*.md"))
     if not files:
         print(f"WARNING: no NN_*.md chapter files in {src}", file=sys.stderr)
     blocks = []
     for f in files:
-        blocks += parse_md(f.read_text(encoding="utf-8"))
+        text = f.read_text(encoding="utf-8")
+        for ph, key in fill.items():
+            if meta.get(key) and not str(meta[key]).startswith("["):
+                text = text.replace(ph, str(meta[key]))
+        blocks += parse_md(text)
     refs = number_captions(blocks)
 
     OUT.mkdir(parents=True, exist_ok=True)

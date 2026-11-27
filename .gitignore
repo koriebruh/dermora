@@ -32,3 +32,6 @@ app/models/*.onnx
 
 # generated report (scripts/laporan/build.py)
 docs/laporan/out/
+
+# personal data for the report (public repo)
+docs/laporan/src/00_meta.local.yaml
