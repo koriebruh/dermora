@@ -106,7 +106,7 @@ Tabel per skenario berisi:
 
 Nama file: `UAS_AI_NIM_NamaLengkap.pdf`. Pakai caption gambar/tabel + sitasi.
 
-- [ ] **Sampul**: judul, nama lengkap, NIM, kelas, prodi, mata kuliah, dosen, tahun akademik → judul sudah, data diri tinggal diisi di `docs/laporan/src/00_meta.yaml`
+- [x] **Sampul**: judul, nama lengkap, NIM, kelas, prodi, mata kuliah, dosen, tahun akademik (data diri di `docs/laporan/src/00_meta.local.yaml`, tidak di-commit) + logo UNPAM
 - [x] **BAB I Pendahuluan**: latar belakang, rumusan masalah, tujuan, manfaat, batasan
 - [x] **BAB II Landasan Teori**: metode AI yang dipakai, alasan pemilihan, referensi sumber pengetahuan/data
 - [x] **BAB III Analisis & Perancangan**: kebutuhan sistem, arsitektur/flowchart, rancangan proses AI, struktur knowledge base, desain UI
