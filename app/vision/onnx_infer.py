@@ -31,15 +31,22 @@ def _axis(n_out: int, n_in: int, clamp_f: bool):
 
 def resize_linear(a: np.ndarray, w: int, h: int) -> np.ndarray:
     """Bit-exact cv2.resize(a, (w, h), interpolation=cv2.INTER_LINEAR) for HxWx3 uint8 (what LetterBox uses)."""
+    # Memory stays bounded by the OUTPUT size: only the needed rows/columns are gathered from the uint8 input
+    # before widening, so a large upload (up to Image.MAX_IMAGE_PIXELS) is never copied as int64 whole.
     H, W = a.shape[:2]
-    a = a.astype(np.int64)
-    if (W, H) == (2 * w, 2 * h):  # cv2 switches exact 2x downscale to INTER_AREA
-        return ((a[0::2, 0::2] + a[0::2, 1::2] + a[1::2, 0::2] + a[1::2, 1::2] + 2) >> 2).astype(np.uint8)
+    if (W, H) == (2 * w, 2 * h):  # cv2 switches exact 2x downscale to INTER_AREA (here W <= 2 * imgsz)
+        q = [a[i::2, j::2].astype(np.int32) for i in (0, 1) for j in (0, 1)]
+        return ((q[0] + q[1] + q[2] + q[3] + 2) >> 2).astype(np.uint8)
     y0, y1, b0, b1 = _axis(h, H, False)
     x0, x1, a0, a1 = _axis(w, W, True)
-    rows = a[:, x0] * a0[None, :, None] + a[:, x1] * a1[None, :, None]
+    a0, a1 = a0[None, :, None], a1[None, :, None]
+
+    def rows(ys):  # horizontal pass on just the rows the vertical pass reads
+        r = a[ys]
+        return r[:, x0].astype(np.int64) * a0 + r[:, x1].astype(np.int64) * a1
+
     b0, b1 = b0[:, None, None], b1[:, None, None]
-    out = (((b0 * (rows[y0] >> 4)) >> 16) + ((b1 * (rows[y1] >> 4)) >> 16) + 2) >> 2
+    out = (((b0 * (rows(y0) >> 4)) >> 16) + ((b1 * (rows(y1) >> 4)) >> 16) + 2) >> 2
     return out.clip(0, 255).astype(np.uint8)
 
 
