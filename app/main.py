@@ -31,6 +31,7 @@ from pydantic import ValidationError
 from starlette.formparsers import MultiPartParser
 
 from app import i18n, service
+from app.net import client_ip
 from app.consult import mcp_server
 from app.consult.router import router as consult_router
 from app.recommend import catalog, recommender
@@ -119,10 +120,6 @@ def _https(request: Request) -> bool:
     return request.url.scheme == "https" or request.headers.get("x-forwarded-proto", "").split(",")[0].strip() == "https"
 
 
-def _client_ip(request: Request) -> str:
-    """First X-Forwarded-For hop (Vercel sets it to the real client), else the socket peer."""
-    fwd = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
-    return fwd or (request.client.host if request.client else "?")
 
 
 def rate_limited(request: Request) -> bool:
@@ -131,7 +128,7 @@ def rate_limited(request: Request) -> bool:
     if len(_hits) > 10_000:  # ponytail: O(n) sweep of idle IPs when the table grows; in-memory, per instance
         for k in [k for k, v in _hits.items() if not v or now - v[-1] > RATE_WINDOW]:
             del _hits[k]
-    q = _hits[_client_ip(request)]
+    q = _hits[client_ip(request)]
     while q and now - q[0] > RATE_WINDOW:
         q.popleft()
     if len(q) >= RATE_LIMIT:
@@ -300,8 +297,15 @@ def health():
 PRODUCTS_CACHE = "public, s-maxage=300, stale-while-revalidate=600"  # catalogue changes rarely; CDN caches per URL
 
 
+def _cache_products(request: Request, response: Response) -> None:
+    """The language can come from a cookie, which a CDN keying on the URL would not see: share a cached copy only
+    when ?lang= is in the URL (the catalogue JS always sends it); a cookie-only request is not shared."""
+    response.headers["Vary"] = "Cookie"
+    response.headers["Cache-Control"] = PRODUCTS_CACHE if request.query_params.get("lang") in i18n.LANGS else "private, no-cache"
+
+
 @app.get("/api/products")
-def api_products(response: Response, q: str = Query("", max_length=100), category: str = "", ingredient: str = "",
+def api_products(request: Request, response: Response, q: str = Query("", max_length=100), category: str = "", ingredient: str = "",
                  no_fragrance: bool = False, no_alcohol: bool = False, official_only: bool = False,
                  page: int = Query(1, ge=1, le=10_000), per_page: int = Query(24, ge=1, le=48),
                  sort: Literal["relevance", "az"] = "relevance"):
@@ -311,18 +315,18 @@ def api_products(response: Response, q: str = Query("", max_length=100), categor
         raise error(422, "Bahan aktif tidak dikenal.")
     if category and category not in recommender.CATEGORIES:
         raise error(422, "Kategori tidak dikenal.")
-    response.headers["Cache-Control"] = PRODUCTS_CACHE
+    _cache_products(request, response)
     return catalog.search(q.strip(), category, ingredient, no_fragrance, no_alcohol, official_only, page, per_page,
                           sort, i18n.current())
 
 
 @app.get("/api/products/{product_id}")
-def api_product(product_id: str, response: Response):
+def api_product(product_id: str, request: Request, response: Response):
     """One product for the detail dialog: INCI list, matched actives + cautions from the rules, BPOM/halal marks."""
     d = catalog.detail(product_id, i18n.current())
     if d is None:
         raise error(404, "Tidak ditemukan.")
-    response.headers["Cache-Control"] = PRODUCTS_CACHE
+    _cache_products(request, response)
     return d
 
 

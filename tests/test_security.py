@@ -64,9 +64,9 @@ def test_lang_cookie_flags():
 
 
 def test_products_cache_control():
-    assert "s-maxage=300" in client.get("/api/products").headers["cache-control"]
+    assert "s-maxage=300" in client.get("/api/products?lang=id").headers["cache-control"]
     pid = client.get("/api/products?per_page=1").json()["items"][0]["product_id"]
-    assert "s-maxage=300" in client.get(f"/api/products/{pid}").headers["cache-control"]
+    assert "s-maxage=300" in client.get(f"/api/products/{pid}?lang=id").headers["cache-control"]
 
 
 def _post(body: bytes, ctype="image/png", headers=None):
@@ -86,8 +86,28 @@ def test_bad_content_length_is_400():
     assert r.status_code == 400
 
 
-def test_rate_limit_keyed_on_forwarded_for():
+def test_rate_limit_keyed_on_forwarded_for(monkeypatch):
+    monkeypatch.setenv("TRUST_PROXY", "1")  # behind a trusted proxy (on Vercel: env VERCEL)
     for _ in range(main.RATE_LIMIT):
         _post(b"x", "text/plain", {"x-forwarded-for": "1.1.1.1, 10.0.0.1"})
     assert _post(b"x", "text/plain", {"x-forwarded-for": "1.1.1.1"}).status_code == 429
     assert _post(b"x", "text/plain", {"x-forwarded-for": "2.2.2.2"}).status_code == 415
+
+
+def test_forwarded_for_ignored_without_trusted_proxy(monkeypatch):
+    """Without a trusted proxy a client could send a new fake X-Forwarded-For per request and never be limited."""
+    monkeypatch.delenv("TRUST_PROXY", raising=False)
+    monkeypatch.delenv("VERCEL", raising=False)
+    main._hits.clear()
+    for i in range(main.RATE_LIMIT):
+        _post(b"x", "text/plain", {"x-forwarded-for": f"9.9.9.{i}"})
+    assert _post(b"x", "text/plain", {"x-forwarded-for": "8.8.8.8"}).status_code == 429
+    main._hits.clear()
+
+
+def test_products_cache_shared_only_with_lang_in_url():
+    """A cookie-chosen language must not land in a CDN copy keyed on the URL alone."""
+    r = client.get("/api/products", cookies={"lang": "en"})
+    assert r.headers["cache-control"].startswith("private") and "Cookie" in r.headers["vary"]
+    assert "s-maxage=300" in client.get("/api/products?lang=en").headers["cache-control"]
+

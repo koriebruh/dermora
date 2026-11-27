@@ -32,6 +32,7 @@ from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from app import i18n
+from app.net import client_ip
 from app.consult import llm, tools
 from app.schemas import CONCLUSIONS, AcneType, SeverityLabel, Zone, conclusion_name
 
@@ -195,11 +196,6 @@ def clean_links(text: str, hosts: set[str], lang: str = "id") -> str:
     return _LINK.sub(sub, text)
 
 
-def client_ip(request: Request) -> str:
-    # ponytail: trusts X-Forwarded-For, which Vercel's edge overwrites with the real client IP. Behind another proxy
-    # (or exposed directly) a client can spoof it; then key on request.client.host only.
-    xff = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
-    return xff or (request.client.host if request.client else "?")
 
 
 def _limit(request: Request, lang: str) -> None:

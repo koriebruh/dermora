@@ -272,6 +272,7 @@ def test_secret_required_when_deployed(monkeypatch):
 
 
 def test_rate_limit_per_forwarded_ip(monkeypatch):
+    monkeypatch.setenv("TRUST_PROXY", "1")  # behind a trusted proxy (on Vercel: env VERCEL)
     monkeypatch.setattr(llm, "chat", lambda *a, **k: {"content": "ok"})
     post = lambda ip: client.post("/api/consult", json=Q, headers={"x-forwarded-for": f"{ip}, 10.0.0.1"}).status_code
     assert [post("1.1.1.1") for _ in range(router.RATE)] == [200] * router.RATE
