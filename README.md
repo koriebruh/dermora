@@ -10,21 +10,9 @@
   dan <b>Dr. Lumi</b>, asisten konsultasi AI. Proyek UAS Kecerdasan Buatan, Universitas Pamulang.
 </p>
 
-<p align="center">
-  <a href="https://dermora-rho.vercel.app"><img alt="Demo online" src="https://img.shields.io/badge/demo-dermora--rho.vercel.app-3dbf95?style=for-the-badge&logo=vercel&logoColor=white"></a>
-  <a href="docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.pdf"><img alt="Laporan PDF" src="https://img.shields.io/badge/laporan-PDF-ff9a7a?style=for-the-badge&logo=adobeacrobatreader&logoColor=white"></a>
-</p>
+<p align="center"><a href="https://dermora-rho.vercel.app"><img alt="Demo online" src="https://img.shields.io/badge/demo-dermora--rho.vercel.app-3dbf95?style=for-the-badge&logo=vercel&logoColor=white"></a> <a href="docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.pdf"><img alt="Laporan PDF" src="https://img.shields.io/badge/laporan-PDF-ff9a7a?style=for-the-badge&logo=adobeacrobatreader&logoColor=white"></a></p>
 
-<p align="center">
-  <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
-  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white">
-  <img alt="YOLO11" src="https://img.shields.io/badge/YOLO11-Ultralytics-111F68">
-  <img alt="ONNX Runtime" src="https://img.shields.io/badge/ONNX_Runtime-005CED?logo=onnx&logoColor=white">
-  <img alt="MediaPipe" src="https://img.shields.io/badge/MediaPipe-0097A7?logo=google&logoColor=white">
-  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql&logoColor=white">
-  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white">
-  <img alt="Vercel" src="https://img.shields.io/badge/deploy-Vercel-000000?logo=vercel&logoColor=white">
-</p>
+<p align="center"><img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white"> <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white"> <img alt="YOLO11" src="https://img.shields.io/badge/YOLO11-Ultralytics-111F68"> <img alt="ONNX Runtime" src="https://img.shields.io/badge/ONNX_Runtime-005CED?logo=onnx&logoColor=white"> <img alt="MediaPipe" src="https://img.shields.io/badge/MediaPipe-0097A7?logo=google&logoColor=white"> <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql&logoColor=white"> <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white"> <img alt="Vercel" src="https://img.shields.io/badge/deploy-Vercel-000000?logo=vercel&logoColor=white"></p>
 
 <p align="center">
   <img src="docs/laporan/gambar/ss_beranda.png" alt="Beranda Dermora" width="860">
