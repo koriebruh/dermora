@@ -1,6 +1,6 @@
 # Dermora — UAS Kecerdasan Buatan
 
-**Aplikasi online:** https://dermora-rho.vercel.app · **Kode:** https://github.com/koriebruh/dermora
+**Aplikasi online:** https://dermora-rho.vercel.app · **Kode:** https://github.com/koriebruh/dermora · **Laporan UAS (PDF):** [UAS_AI_241011402529_SyahwaRahmaAndini.pdf](docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.pdf) ([DOCX](docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.docx))
 
 
 Aplikasi web yang menganalisis jerawat dari foto atau kamera, lalu memberi diagnosis,
@@ -607,6 +607,21 @@ uv run --all-groups python scripts/check_onnx_parity.py   # torch vs ONNX pada 2
 - CPU: `analyze_image` median ~330 ms/foto. Ukuran: `app/models` 53 MB, dependensi `requirements.txt` terpasang 264 MB.
 - `requirements.txt` = dependensi runtime saja, dibuat dengan `uv export --no-default-groups --no-hashes --no-emit-project --no-annotate --no-header -o requirements.txt`.
 
+## Perintah cepat (Makefile)
+
+Jalankan `make` untuk melihat semua perintah. Yang paling sering dipakai:
+
+| Perintah | Fungsi |
+|---|---|
+| `make install` | Pasang dependensi aplikasi (runtime ONNX, tanpa torch) |
+| `make db` lalu `make dev` | Jalankan Postgres lokal dan aplikasi di http://localhost:8766 |
+| `make test` / `make scenarios` | 153 tes otomatis / 10 skenario uji laporan |
+| `make e2e` / `make e2e-prod` | Tes browser 45 cek ke lokal / ke production |
+| `make report` | Build laporan UAS (DOCX + PDF) |
+| `make css` | Build ulang Tailwind setelah menambah class baru |
+| `make deploy` | Deploy ke Vercel (lewat CLI, karena model ONNX tidak ada di git) |
+| `make video-record` / `make video-render` | Rekam ulang klip demo / render video Remotion |
+
 ## Laporan UAS
 
 Sumber laporan ada di `docs/laporan/src/` (Markdown per bab), gambar di `docs/laporan/gambar/` (diagram Graphviz
@@ -618,7 +633,7 @@ diri di `docs/laporan/src/00_meta.yaml` serta `[KOTA]`, `[TANGGAL]`, dan tautan 
 uv run --no-sync --with python-docx python scripts/laporan/build.py
 ```
 
-Hasilnya `docs/laporan/out/UAS_AI_<NIM>_<Nama>.docx` dan `.pdf` (folder `out/` tidak di-commit). Format: A4, margin
+Hasilnya `docs/laporan/out/UAS_AI_<NIM>_<Nama>.docx` dan `.pdf` (folder `out/` tidak di-commit). Versi final yang dikumpulkan disalin ke `docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.pdf` (dan `.docx`). Format: A4, margin
 4-3-3-3 cm, Times New Roman 12 (di Linux memakai Liberation Serif yang lebarnya sama), spasi 1,5, daftar isi/gambar/
 tabel otomatis. Saat DOCX dibuka di Word, pilih *Yes* untuk memperbarui field supaya daftar isi terisi.
 

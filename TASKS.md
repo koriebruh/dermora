@@ -136,7 +136,7 @@ Nama file: `UAS_AI_NIM_NamaLengkap.pdf`. Pakai caption gambar/tabel + sitasi.
 ## 10. Checklist pengumpulan akhir
 
 - [x] Link repo GitHub → https://github.com/koriebruh/dermora
-- [ ] PDF laporan
+- [x] PDF laporan → `docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.pdf` (106 halaman; build ulang dengan `make report` setelah ada link video)
 - [ ] Link video YouTube
 - [ ] Semua link dicek bisa diakses (mode incognito) dan tetap aktif sampai penilaian selesai
 - [ ] Submit lewat Google Form / LMS Mentari sesuai link dosen
@@ -158,7 +158,7 @@ Belum:
 - [x] Deploy publik → https://dermora-rho.vercel.app (E2E 45/45 langsung ke production)
 - [ ] Tes dengan webcam asli (batas posisi wajah + cek rambut baru dites dengan kamera palsu)
 - [x] Laporan PDF (bagian 7): draf lengkap 106 halaman, BAB I–V + lampiran (`docs/laporan/`, cara build di README). Tinggal isi data diri, kota/tanggal, logo kampus, tautan video & aplikasi, lalu build ulang
-- [ ] Video YouTube (bagian 8)
+- [ ] Video YouTube (bagian 8) → klip demo sudah direkam (`video/raw/`, `video/SHOTLIST.md`); diedit di Remotion: versi UAS ~7,5 menit (untuk dikumpulkan) + versi singkat ~2,5 menit (portofolio). Tinggal upload ke YouTube, lalu isi `tautan_video` di `docs/laporan/src/00_meta.local.yaml` dan `make report`
 - [ ] Pengumpulan (bagian 10)
 
 ---
@@ -204,4 +204,10 @@ Saat deploy (pengaturan di Vercel, bukan kode):
 - [x] `MCP_ALLOWED_HOSTS` dibiarkan kosong: `/mcp` hanya untuk lokal (di production menjawab 421)
 - [x] Jangan set `ACNE_FAKE` (mode demo developer)
 - [x] Buka `/analisis` di browser setelah deploy: kamera dan model MediaPipe harus tetap jalan dengan CSP
+
+---
+
+## 14. Perkakas
+
+- [x] `Makefile` di root: install, db, dev, test, scenarios, e2e/e2e-prod, css, report, check-images, bpom, deploy, video-record/video-render (`make` untuk daftar lengkap)
 
