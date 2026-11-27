@@ -106,14 +106,14 @@ Tabel per skenario berisi:
 
 Nama file: `UAS_AI_NIM_NamaLengkap.pdf`. Pakai caption gambar/tabel + sitasi.
 
-- [ ] **Sampul**: judul, nama lengkap, NIM, kelas, prodi, mata kuliah, dosen, tahun akademik
-- [ ] **BAB I Pendahuluan**: latar belakang, rumusan masalah, tujuan, manfaat, batasan
-- [ ] **BAB II Landasan Teori**: metode AI yang dipakai, alasan pemilihan, referensi sumber pengetahuan/data
-- [ ] **BAB III Analisis & Perancangan**: kebutuhan sistem, arsitektur/flowchart, rancangan proses AI, struktur knowledge base, desain UI
-- [ ] **BAB IV Implementasi & Pengujian**: lingkungan dev, modul penting + penjelasan, screenshot, tabel ≥5 skenario, hasil, analisis kesalahan/keterbatasan
-- [ ] **BAB V Penutup**: kesimpulan (sesuai hasil uji) + saran
-- [ ] **Daftar pustaka** + lampiran (aturan lengkap, data, contoh perhitungan CF, cara instalasi)
-- [ ] **Pernyataan penggunaan AI generatif**: alat apa, untuk apa, bagian mana yang dibantu
+- [ ] **Sampul**: judul, nama lengkap, NIM, kelas, prodi, mata kuliah, dosen, tahun akademik → judul sudah, data diri tinggal diisi di `docs/laporan/src/00_meta.yaml`
+- [x] **BAB I Pendahuluan**: latar belakang, rumusan masalah, tujuan, manfaat, batasan
+- [x] **BAB II Landasan Teori**: metode AI yang dipakai, alasan pemilihan, referensi sumber pengetahuan/data
+- [x] **BAB III Analisis & Perancangan**: kebutuhan sistem, arsitektur/flowchart, rancangan proses AI, struktur knowledge base, desain UI
+- [x] **BAB IV Implementasi & Pengujian**: lingkungan dev, modul penting + penjelasan, screenshot, tabel ≥5 skenario, hasil, analisis kesalahan/keterbatasan
+- [x] **BAB V Penutup**: kesimpulan (sesuai hasil uji) + saran
+- [x] **Daftar pustaka** + lampiran (aturan lengkap, data, contoh perhitungan CF, cara instalasi)
+- [x] **Pernyataan penggunaan AI generatif**: alat apa, untuk apa, bagian mana yang dibantu
 
 ---
 
@@ -127,7 +127,7 @@ Nama file: `UAS_AI_NIM_NamaLengkap.pdf`. Pakai caption gambar/tabel + sitasi.
 ## 9. Integritas akademik
 
 - [x] Cantumkan semua sumber: dataset, library, aturan/bobot CF, dokumentasi, karya orang lain
-- [ ] Nyatakan penggunaan AI generatif di laporan
+- [x] Nyatakan penggunaan AI generatif di laporan
 - [x] Pastikan aplikasi **bisa dijalankan** (lokal: pytest 133, E2E 45/45; online menyusul setelah deploy) (yang tidak jalan dinilai sesuai kebijakan akademik)
 - [x] Data pribadi / foto orang: foto diproses di memori dan tidak disimpan; wajah contoh buatan AI; foto dataset tidak ditampilkan
 
@@ -157,7 +157,7 @@ Sudah jadi (web **Dermora**, AI konsultasi **Dr. Lumi**):
 Belum:
 - [ ] Deploy publik (lihat bagian 12)
 - [ ] Tes dengan webcam asli (batas posisi wajah + cek rambut baru dites dengan kamera palsu)
-- [ ] Laporan PDF (bagian 7) — bahan sudah ada di README: data, hasil, keterbatasan, skenario, sumber, pernyataan AI generatif
+- [x] Laporan PDF (bagian 7): draf lengkap 106 halaman, BAB I–V + lampiran (`docs/laporan/`, cara build di README). Tinggal isi data diri, kota/tanggal, logo kampus, tautan video & aplikasi, lalu build ulang
 - [ ] Video YouTube (bagian 8)
 - [ ] Pengumpulan (bagian 10)
 

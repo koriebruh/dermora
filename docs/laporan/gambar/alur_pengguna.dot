@@ -1,0 +1,35 @@
+// Alur pengguna (user flow) Dermora. Render: dot -Tpng -Gdpi=200 alur_pengguna.dot -o alur_pengguna.png
+digraph alur_pengguna {
+  graph [rankdir=TB, fontname="DejaVu Sans", bgcolor="white", nodesep=0.35, ranksep=0.55, pad=0.25, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=13, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#33415C", penwidth=1.3, margin="0.15,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=11.5, color="#33415C", arrowsize=0.8];
+
+  user [label="Pengguna", shape=ellipse, fillcolor="#EAF4FF"];
+  home [label="Beranda (/)\ndemo interaktif, jenis jerawat,\nsimulator keparahan & CF", fillcolor="#EAF4FF"];
+
+  subgraph cluster_cek {
+    label="Cek wajah (/analisis)"; style="rounded,filled"; fillcolor="#FFF8E7"; color="#D9B45A"; fontname="DejaVu Sans"; fontsize=14;
+    foto  [label="1. Ambil foto\nkamera (auto-capture)\natau upload"];
+    kues  [label="2. Isi kuesioner\ntipe kulit, gejala,\nkebiasaan"];
+    setuju [label="3. Centang persetujuan\n→ Analisis"];
+    hasil [label="4. Hasil analisis\npeta jerawat, keparahan,\nkesimpulan + CF, inferensi,\nbahan & produk", fillcolor="#E9F8EF"];
+    {rank=same; foto; kues; setuju;}
+    foto -> kues -> setuju;
+    setuju -> hasil;
+    hasil -> kues [label="ubah jawaban", style=dashed, constraint=false];
+  }
+
+  katalog [label="Katalog skincare (/skincare)\nfilter, detail produk\n(BPOM, halal, link toko)", fillcolor="#F1ECFF"];
+  kamus   [label="Kamus bahan aktif\n(/bahan-aktif)", fillcolor="#F1ECFF"];
+  lumi    [label="Konsultasi Dr. Lumi\n(/konsultasi)\nbisa membahas hasil analisis", fillcolor="#FFF0E6"];
+  tentang [label="Tentang (/tentang)\ncara kerja, angka evaluasi,\nprivasi", fillcolor="#F4F4F4"];
+
+  user -> home [label=" membuka"];
+  home -> foto [label=" Cek wajah"];
+  hasil -> katalog; hasil -> kamus; hasil -> lumi [label=" tanya Dr. Lumi"];
+  home -> tentang [style=dashed, label=" menu"];
+  nav [label="Menu navigasi (ada di semua halaman):\nBeranda · Cek wajah · Katalog skincare ·\nBahan aktif · Konsultasi · Tentang", shape=note, fillcolor="#FFFFFF"];
+  home -> nav [style=dashed, arrowhead=none];
+  {rank=same; home; nav;}
+  {rank=same; katalog; kamus; lumi;}
+}

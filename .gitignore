@@ -29,3 +29,6 @@ Penugasan_*.pdf
 
 # exported ONNX weights (trained on ACNE04, academic use only): never publish
 app/models/*.onnx
+
+# generated report (scripts/laporan/build.py)
+docs/laporan/out/

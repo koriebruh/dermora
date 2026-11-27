@@ -1,0 +1,38 @@
+// Alur satu kali analisis. Render: dot -Tpng -Gdpi=200 alur_analisis.dot -o alur_analisis.png
+digraph alur_analisis {
+  graph [rankdir=TB, fontname="DejaVu Sans", bgcolor="white", nodesep=0.45, ranksep=0.55, pad=0.25, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=13, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#33415C", penwidth=1.3, width=2.4, height=0.85, margin="0.12,0.06"];
+  edge  [fontname="DejaVu Sans", fontsize=11.5, color="#33415C", arrowsize=0.8];
+
+  start [group=L, label="Mulai", shape=ellipse, fillcolor="#EAF4FF", width=1.2, height=0.5];
+  a1 [group=L, label="1. Input foto + kuesioner\n(kamera / upload)", width=3.2, height=0.85, fixedsize=true, shape=parallelogram, style=filled, margin="0.02,0.02", fillcolor="#EAF4FF"];
+  v  [group=L, label="2. Validasi\n(format, ukuran, resolusi,\nkuesioner, persetujuan)", shape=diamond, style=filled, fillcolor="#FFF8E7", width=3.2, height=1.6];
+  err [label="Tampilkan pesan\nkesalahan", fillcolor="#FDE2E2"];
+  a3 [group=L, label="3. Deteksi wajah & zona\n(MediaPipe: dahi, pipi,\nhidung, dagu)", fillcolor="#E9F8EF"];
+  a4 [group=L, label="4. Deteksi lesi\n(YOLO11s)", fillcolor="#E9F8EF"];
+
+  a5 [group=L, label="5. Filter non-kulit\n(rambut, latar, mata, bibir)", fillcolor="#E9F8EF"];
+  a6 [group=L, label="6. Klasifikasi jenis\n(EfficientNet-B0, 5 kelas)", fillcolor="#E9F8EF"];
+  a7 [label="7. Hitung keparahan\n(skala Hayashi)", fillcolor="#E9F8EF"];
+  a8 [label="8. Bentuk fakta + CF\n(visual + kuesioner)", fillcolor="#FDEBF1"];
+
+  a9  [label="9. Forward chaining\n+ Certainty Factor", fillcolor="#FDEBF1"];
+  a10 [label="10. Kesimpulan\n(K01–K13 + CF,\nrujuk dokter?)", fillcolor="#FDEBF1"];
+  a11 [label="11. Rekomendasi bahan\naktif & produk", fillcolor="#F1ECFF"];
+  a12 [label="12. Tampilan hasil", width=3.0, height=0.85, fixedsize=true, shape=parallelogram, style=filled, margin="0.02,0.02", fillcolor="#EAF4FF"];
+  end [label="Selesai", shape=ellipse, fillcolor="#EAF4FF", width=1.2, height=0.5];
+
+  // kolom kiri: 1-6, kolom kanan: 7-12
+  start -> a1 -> v;
+  v -> a3 [label=" valid"];
+  v -> err [label=" tidak valid"];
+  err -> a1 [label=" perbaiki\n input", style=dashed];
+  {rank=same; v; err;}
+  a3 -> a4 -> a5 -> a6;
+  ca [group=L, label="A", shape=circle, width=0.5, height=0.5, fixedsize=true, fillcolor="#FFF8E7"];
+  cb [label="A", shape=circle, width=0.5, height=0.5, fixedsize=true, fillcolor="#FFF8E7"];
+  a6 -> ca; cb -> a7;
+  a7 -> a8 -> a9 -> a10 -> a11 -> a12 -> end;
+  {rank=same; start; cb;}
+  {rank=same; a1; a7;} {rank=same; a3; a8;} {rank=same; a4; a9;} {rank=same; a5; a10;} {rank=same; a6; a11;} {rank=same; ca; a12;}
+}

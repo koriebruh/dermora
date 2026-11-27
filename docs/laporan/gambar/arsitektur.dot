@@ -1,0 +1,69 @@
+// Arsitektur sistem Dermora. Render: dot -Tpng -Gdpi=200 arsitektur.dot -o arsitektur.png
+digraph arsitektur {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=15, bgcolor="white", nodesep=0.3, ranksep=0.45, pad=0.25, newrank=true, compound=true];
+  node  [fontname="DejaVu Sans", fontsize=13, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#33415C", penwidth=1.3, margin="0.14,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=11.5, color="#33415C", arrowsize=0.8];
+
+  subgraph cluster_browser {
+    label="Klien (Browser)"; style="rounded,filled"; fillcolor="#EAF4FF"; color="#7FA7D9";
+    ui    [label="Antarmuka web\n(HTML + Tailwind, i18n ID/EN)", group=m];
+    input [label="Kamera / upload foto\n+ kuesioner + persetujuan"];
+    mp    [label="MediaPipe (di browser)\nlandmark wajah 478 titik\n+ segmentasi kulit/rambut"];
+    {rank=same; ui; input; mp;}
+    ui -> input -> mp;
+  }
+
+  subgraph cluster_server {
+    label="Server FastAPI (Python)"; style="rounded,filled"; fillcolor="#FFF8E7"; color="#D9B45A";
+    routes [label="Routes & middleware\n/api/analyze · /api/products · /api/consult\nheader keamanan (CSP) · rate limit · gzip\nbatas upload 4 MB (foto diperkecil di browser)", group=m];
+
+    subgraph cluster_vision {
+      label="Modul Vision (ONNX Runtime)"; style="rounded,filled"; fillcolor="#E9F8EF"; color="#6CBF8A";
+      det  [label="1. Detektor YOLO11s\n(1 kelas: jerawat)"];
+      skin [label="2. Filter non-kulit\n(landmark + mask)", group=m];
+      cls  [label="3. Classifier EfficientNet-B0\n(5 jenis jerawat)"];
+      zone [label="4. Zona wajah\n(dahi · pipi · hidung · dagu)"];
+      sev  [label="5. Keparahan Hayashi\n(jumlah lesi → grade)"];
+      {rank=same; det; skin; cls;}
+      {rank=same; zone; sev;}
+      det -> skin -> cls;
+      cls -> sev [style=invis];
+      det -> zone [style=invis];
+      zone -> sev;
+      cls -> zone [constraint=false];
+    }
+
+    subgraph cluster_expert {
+      label="Sistem Pakar"; style="rounded,filled"; fillcolor="#FDEBF1"; color="#D97FA0";
+      kb [label="Basis pengetahuan\nknowledge_base.json", shape=note];
+      fc [label="Forward Chaining + Certainty Factor\n24 fakta · 5 fakta antara\n38 aturan · 13 kesimpulan", group=m];
+      {rank=same; kb; fc;}
+      kb -> fc [style=dashed];
+    }
+
+    subgraph cluster_rec {
+      label="Rekomendasi"; style="rounded,filled"; fillcolor="#F1ECFF"; color="#9C86D9";
+      rec [label="Aturan bahan aktif (bersitasi)\n→ skor produk per kategori\n+ rutinitas pagi/malam", group=m];
+    }
+  }
+
+  subgraph cluster_side {
+    label="Konsultasi AI"; style="rounded,filled"; fillcolor="#FFF0E6"; color="#E0965C";
+    lumi  [label="Dr. Lumi\nLLM (API kompatibel\nOpenAI), jawaban\nbertanda tangan HMAC"];
+    tools [label="5 tool hanya-baca:\nget_ingredient · search_products\nget_conclusion\nrecommend_for_conclusions\nbeginner_routine"];
+    mcp   [label="Endpoint MCP /mcp\n(5 tool,\nhanya localhost)"];
+    lumi -> tools; tools -> mcp [style=dashed, dir=back, label=" tool yang sama"];
+  }
+
+  db [label="PostgreSQL\nproducts · product_links\nbrand_stores · product_registrations\n(BPOM + halal)", shape=cylinder, group=m];
+
+  mp -> routes [label=" foto + landmark\l + mask + kuesioner\l"];
+  routes -> ui [label=" respons JSON\l (hasil + rekomendasi)\l"];
+  routes -> skin [lhead=cluster_vision];
+  sev -> fc [label=" fakta visual + fakta kuesioner"];
+  fc -> rec [label=" kesimpulan + CF"];
+  rec -> db [label=" produk + link + BPOM/halal", dir=both];
+  routes -> lumi [label=" /api/consult"];
+  tools -> db [style=dashed];
+  {rank=same; routes; lumi;}
+}

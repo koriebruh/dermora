@@ -1,0 +1,15 @@
+# Isi placeholder, lalu jalankan:
+#   uv run --no-sync --with python-docx python scripts/laporan/build.py
+title: "Penerapan Computer Vision dan Sistem Pakar Forward Chaining–Certainty Factor untuk Analisis Jerawat Wajah dan Rekomendasi Bahan Aktif Skincare"
+subtitle: "Studi Kasus Aplikasi Web Dermora"
+name: "[NAMA LENGKAP]"
+nim: "[NIM]"
+kelas: "[KELAS]"
+prodi: "[PROGRAM STUDI]"
+fakultas: "Fakultas Ilmu Komputer"
+universitas: "Universitas Pamulang"
+mata_kuliah: "Kecerdasan Buatan"
+dosen: "[DOSEN PENGAMPU]"
+tahun_akademik: "[TAHUN AKADEMIK]"
+# logo: path/to/logo_unpam.png   # logo universitas belum tersedia di repo; isi bila sudah ada
+# filename: UAS_AI_NIM_NamaLengkap   # opsional; default dari nim + name

@@ -1,0 +1,40 @@
+// Forward chaining + Certainty Factor (app/expert/engine.py, forward_chain).
+// Render: dot -Tpng -Gdpi=200 alur_inferensi.dot -o alur_inferensi.png
+digraph alur_inferensi {
+  graph [rankdir=TB, fontname="DejaVu Sans", bgcolor="white", nodesep=0.5, ranksep=0.45, pad=0.25, forcelabels=true];
+  node  [fontname="DejaVu Sans", fontsize=13, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#33415C", penwidth=1.3, margin="0.15,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=11.5, color="#33415C", arrowsize=0.8];
+
+  // titik bantu jalur kembali (kolom kiri)
+  r1 [shape=point, width=0.01, group=R];
+  r2 [shape=point, width=0.01, group=R];
+  start [group=M, label="Mulai", shape=ellipse, fillcolor="#EAF4FF"];
+  facts [group=M, label="Fakta awal + CF ke memori kerja\nvisual: CF dari model × faktor kualitas foto\nkuesioner: jawaban \"ya\" = 1,0 (kulit kombinasi = 0,6)", fillcolor="#EAF4FF"];
+  dead  [group=M, label="Tandai aturan gugur:\npremis sudah final tetapi CF < 0,2", fillcolor="#F4F4F4"];
+  match [group=M, label="Cocokkan aturan (agenda):\nsemua premis final dan CF premis ≥ 0,2\naturan belum pernah aktif", fillcolor="#FFF8E7"];
+  any   [group=M, label="Ada aturan\ndi agenda?", shape=diamond, style=filled, fillcolor="#FFF8E7", width=2.4, height=1.2];
+  prem  [group=M, label="Untuk tiap aturan di agenda:\nCF premis = min(CF fakta premis)\n(premis digabung dengan DAN)", fillcolor="#FDEBF1"];
+  rule  [group=M, label="CF hasil = CF premis × CF aturan", fillcolor="#FDEBF1"];
+  same  [group=M, label="Kesimpulan\nsudah ada?", shape=diamond, style=filled, fillcolor="#FDEBF1", width=2.4, height=1.2];
+  newf  [label="Fakta baru:\nCF = CF hasil", fillcolor="#FDEBF1"];
+  comb  [label="Gabungkan:\nCF = CF1 + CF2 × (1 − CF1)", fillcolor="#FDEBF1"];
+  wm    [group=M, label="Simpan ke memori kerja\n+ catat langkah (trace)", fillcolor="#E9F8EF"];
+  stop  [label="Berhenti: tidak ada aturan baru yang aktif\nKesimpulan K01–K13 diurutkan menurut CF\nrujuk dokter jika CF K13 ≥ 0,5", fillcolor="#F1ECFF"];
+  end   [label="Selesai", shape=ellipse, fillcolor="#EAF4FF"];
+
+  start -> facts -> dead -> match -> any;
+  any -> prem [label=" ya"];
+  any -> stop [label=" tidak"];
+  prem -> rule -> same;
+  same -> newf [label=" belum"];
+  same -> comb [label=" sudah"];
+  newf -> wm; comb -> wm;
+  // jalur kembali (loop) lewat sisi kanan
+  {rank=same; wm; r1;}
+  {rank=same; dead; r2;}
+  r1 -> wm [arrowtail=none, dir=back, style=dashed];
+  r2 -> r1 [arrowhead=none, style=dashed, dir=back, label="  aturan berikutnya di agenda;\l  bila agenda habis → iterasi\l  berikutnya (fakta baru dapat\l  memicu aturan lain)\l"];
+  r2 -> dead [style=dashed];
+  stop -> end;
+  {rank=same; any; stop;}
+}

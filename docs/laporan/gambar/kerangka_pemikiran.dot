@@ -1,0 +1,14 @@
+// Kerangka pemikiran laporan (BAB II). Render: dot -Tpng -Gdpi=200 kerangka_pemikiran.dot -o kerangka_pemikiran.png
+digraph kerangka {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=14, bgcolor="white", nodesep=0.25, ranksep=0.35, pad=0.2];
+  node  [fontname="DejaVu Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#33415C", penwidth=1.2, margin="0.14,0.07", width=6.2];
+  edge  [color="#33415C", arrowsize=0.8];
+
+  masalah [fillcolor="#FDECEC", label="MASALAH\nJerawat sangat umum; penilaian jenis dan keparahan memerlukan pemeriksaan ahli;\ninformasi perawatan di media sosial sering tidak berbasis bukti"];
+  pendekatan [fillcolor="#EAF4FF", label="PENDEKATAN\nFoto wajah + kuesioner 14 pertanyaan → computer vision → fakta → sistem pakar → rekomendasi"];
+  cv [fillcolor="#E9F8EF", label="METODE 1 (Computer Vision)\nYOLO11s deteksi lesi (ACNE04 + osman) · EfficientNet-B0 lima jenis lesi\nMediaPipe zona wajah dan filter kulit · grade keparahan Hayashi"];
+  sp [fillcolor="#E9F8EF", label="METODE 2 (Sistem Pakar)\nForward chaining + certainty factor: 24 fakta, 38 aturan, 13 kesimpulan\nbobot CF dari pedoman AAD, DermNet, Hayashi; CF fakta visual dari keyakinan model"];
+  rek [fillcolor="#FFF8E7", label="KELUARAN\nKesimpulan + CF, aturan aktif dan langkah inferensi, saran bahan aktif bersumber,\nproduk katalog Indonesia, anjuran ke dokter kulit bila perlu"];
+  uji [fillcolor="#F3EEFF", label="PENGUKURAN\nmAP50, precision, recall, F1, QWK (deteksi dan keparahan) · macro-F1, ROC-AUC (jenis)\nskenario uji: hasil aktual dibandingkan hasil yang diharapkan"];
+  masalah -> pendekatan -> cv -> sp -> rek -> uji;
+}

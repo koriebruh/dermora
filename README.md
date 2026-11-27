@@ -443,7 +443,7 @@ mencakup:
 - layout mobile 390 px tanpa scroll horizontal
 - tidak ada error di console
 
-Hasil terakhir: **44/44 lolos** (`results/e2e/`).
+Hasil terakhir: **45/45 lolos** (`results/e2e/`), ditambah 153 tes `pytest`.
 
 Hasil yang ditampilkan:
 - Foto dengan kotak berwarna per jenis jerawat (bisa difilter per jenis, ketuk kotak untuk detail), jumlah per jenis dan per zona, tingkat keparahan.
@@ -453,7 +453,7 @@ Hasil yang ditampilkan:
 
 Catatan desain:
 - **Privasi**: foto diproses di memori dan tidak disimpan. Browser menggambar ulang foto ke canvas sehingga EXIF/GPS terbuang.
-- **Banyak pengguna**: analisis dijalankan satu per satu karena GPU cuma satu, sehingga pengguna mengantre dan tidak memicu OOM. Ada batas 10 analisis/menit per IP, upload maks 10 MB.
+- **Banyak pengguna**: analisis dijalankan satu per satu (ONNX Runtime di CPU, sekitar 330 ms per foto), sehingga pengguna mengantre dan memori tetap aman. Ada batas 10 analisis/menit per IP, foto diperkecil di browser ke maksimal 1600 px dan server menolak kiriman di atas 4 MB.
 - **Keparahan**: skala Hayashi menghitung per setengah wajah. Foto ACNE04 kebanyakan foto samping, jadi untuk foto depan yang dipakai jumlah di sisi wajah yang paling banyak jerawatnya.
 - **Mode demo** hanya aktif dengan `ACNE_FAKE=1`. Kalau model gagal dimuat, server memberi error, tidak diam-diam menampilkan hasil palsu.
 - **Katalog produk**: benzoyl peroxide, azelaic acid murni, dan adapalene di Indonesia terdaftar sebagai
@@ -516,7 +516,7 @@ berjalan).
   Saat ini model DeepSeek (`deepseek-v4.1-flash:free`) lewat gateway yang kompatibel OpenAI, dengan 2 key.
 - **Keamanan:**
   - Key hanya ada di server (`.env` tidak di-commit), tidak pernah dikirim ke browser, dan tidak pernah ditulis ke log atau pesan error.
-  - Batas 12 pertanyaan/menit per IP, maksimal 16 pesan, 1.500 karakter per pesan, maksimal 4 putaran tool.
+  - Batas 12 pertanyaan/menit per IP, maksimal 15 pesan, 1.500 karakter per pesan dari pengguna, maksimal 4 putaran tool.
   - Tool hanya membaca data; balasan ditampilkan sebagai teks yang di-escape.
   - Diuji di `tests/test_consult.py` (model di-mock, tanpa jaringan).
 
@@ -603,6 +603,21 @@ uv run --all-groups python scripts/check_onnx_parity.py   # torch vs ONNX pada 2
 - Paritas (29 foto: 3 contoh web + 26 test ACNE04, 5 dengan landmark): jumlah kotak, IoU kotak, conf, probabilitas jenis, total lesi dan label keparahan identik (selisih maks 0.0000).
 - CPU: `analyze_image` median ~330 ms/foto. Ukuran: `app/models` 53 MB, dependensi `requirements.txt` terpasang 264 MB.
 - `requirements.txt` = dependensi runtime saja, dibuat dengan `uv export --no-default-groups --no-hashes --no-emit-project --no-annotate --no-header -o requirements.txt`.
+
+## Laporan UAS
+
+Sumber laporan ada di `docs/laporan/src/` (Markdown per bab), gambar di `docs/laporan/gambar/` (diagram Graphviz
+`.dot` + PNG, grafik dari `results/`, screenshot aplikasi), dan aturan penulisannya di `docs/laporan/PANDUAN.md`
+(struktur dari berkas penugasan, gaya dari materi Penulisan dan Publikasi Penelitian, sitasi APA 7). Isi dulu data
+diri di `docs/laporan/src/00_meta.yaml` serta `[KOTA]`, `[TANGGAL]`, dan tautan video/aplikasi, lalu build:
+
+```bash
+uv run --no-sync --with python-docx python scripts/laporan/build.py
+```
+
+Hasilnya `docs/laporan/out/UAS_AI_<NIM>_<Nama>.docx` dan `.pdf` (folder `out/` tidak di-commit). Format: A4, margin
+4-3-3-3 cm, Times New Roman 12 (di Linux memakai Liberation Serif yang lebarnya sama), spasi 1,5, daftar isi/gambar/
+tabel otomatis. Saat DOCX dibuka di Word, pilih *Yes* untuk memperbarui field supaya daftar isi terisi.
 
 ## Langkah berikutnya
 
