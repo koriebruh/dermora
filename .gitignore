@@ -37,3 +37,4 @@ docs/laporan/out/
 docs/laporan/src/00_meta.local.yaml
 .vercel
 .env*
+!.env.example

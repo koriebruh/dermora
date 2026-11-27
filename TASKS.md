@@ -135,7 +135,7 @@ Nama file: `UAS_AI_NIM_NamaLengkap.pdf`. Pakai caption gambar/tabel + sitasi.
 
 ## 10. Checklist pengumpulan akhir
 
-- [ ] Link repo GitHub / ZIP
+- [x] Link repo GitHub → https://github.com/koriebruh/dermora
 - [ ] PDF laporan
 - [ ] Link video YouTube
 - [ ] Semua link dicek bisa diakses (mode incognito) dan tetap aktif sampai penilaian selesai
@@ -155,7 +155,7 @@ Sudah jadi (web **Dermora**, AI konsultasi **Dr. Lumi**):
 - Tes: pytest 133, skenario 10/10, E2E browser 45/45
 
 Belum:
-- [ ] Deploy publik (lihat bagian 12)
+- [x] Deploy publik → https://dermora-rho.vercel.app (E2E 45/45 langsung ke production)
 - [ ] Tes dengan webcam asli (batas posisi wajah + cek rambut baru dites dengan kamera palsu)
 - [x] Laporan PDF (bagian 7): draf lengkap 106 halaman, BAB I–V + lampiran (`docs/laporan/`, cara build di README). Tinggal isi data diri, kota/tanggal, logo kampus, tautan video & aplikasi, lalu build ulang
 - [ ] Video YouTube (bagian 8)
@@ -167,15 +167,15 @@ Belum:
 
 Prasyarat: `api.vercel.com` harus bisa diakses (dari jaringan sekarang timeout; pakai VPN sistem atau jaringan lain).
 
-- [ ] Cek `curl -I https://api.vercel.com` bukan timeout, lalu `vercel whoami`
-- [ ] Buat Postgres Neon lewat Vercel Marketplace, ambil `DATABASE_URL`
-- [ ] Salin data: `products`, `product_links`, `brand_stores`, `product_registrations` dari Postgres lokal (`pg_dump --data-only` → `psql`)
-- [ ] Environment variable di Vercel: `DATABASE_URL`, `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEYS`, `CONSULT_SECRET` (jangan pakai nilai lokal yang sama untuk secret baru), opsional `MCP_ALLOWED_HOSTS`
+- [x] Cek `curl -I https://api.vercel.com` bukan timeout, lalu `vercel whoami`
+- [x] Buat Postgres Neon lewat Vercel Marketplace, ambil `DATABASE_URL`
+- [x] Salin data: `products`, `product_links`, `brand_stores`, `product_registrations` dari Postgres lokal (`pg_dump --data-only` → `psql`)
+- [x] Environment variable di Vercel: `DATABASE_URL`, `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEYS`, `CONSULT_SECRET` (jangan pakai nilai lokal yang sama untuk secret baru), opsional `MCP_ALLOWED_HOSTS`
 - [x] `.vercelignore` (allowlist: hanya `app/`, dependensi, `vercel.json`; `.env` dan `data/` tidak ikut) + `vercel.json` (`maxDuration` 60, model ONNX/MediaPipe ikut lewat `includeFiles`). Deploy wajib lewat CLI, bukan dari Git, karena model di-gitignore
 - [ ] Atur memori fungsi 2048 MB di dashboard Vercel (tidak bisa lewat `vercel.json` saat Fluid compute aktif)
-- [ ] `vercel deploy` (preview) → cek semua halaman, analisis foto, chat, katalog, detail produk
-- [ ] `vercel deploy --prod`
-- [ ] Ganti domain/teks bila perlu, cek HTTPS (kamera butuh HTTPS)
+- [x] `vercel deploy` (preview) → cek semua halaman, analisis foto, chat, katalog, detail produk
+- [x] `vercel deploy --prod`
+- [x] Ganti domain/teks bila perlu, cek HTTPS (kamera butuh HTTPS)
 - [ ] Rate limit sekarang di memori per instance: di serverless kurang efektif (lihat bagian 13)
 
 ---
@@ -201,7 +201,7 @@ Diperbaiki sebelum deploy (selesai, dites: pytest 151, E2E 45/45 dengan CSP akti
 Saat deploy (pengaturan di Vercel, bukan kode):
 - [ ] Vercel Firewall: rate limit untuk `/api/consult`, `/api/analyze`, `/mcp` (rate limit di kode hanya per instance)
 - [ ] Batas pengeluaran harian di penyedia LLM
-- [ ] `MCP_ALLOWED_HOSTS` diisi domain produksi, atau biarkan kosong supaya `/mcp` hanya untuk lokal
-- [ ] Jangan set `ACNE_FAKE` (mode demo developer)
-- [ ] Buka `/analisis` di browser setelah deploy: kamera dan model MediaPipe harus tetap jalan dengan CSP
+- [x] `MCP_ALLOWED_HOSTS` dibiarkan kosong: `/mcp` hanya untuk lokal (di production menjawab 421)
+- [x] Jangan set `ACNE_FAKE` (mode demo developer)
+- [x] Buka `/analisis` di browser setelah deploy: kamera dan model MediaPipe harus tetap jalan dengan CSP
 

@@ -1,5 +1,8 @@
 # Dermora — UAS Kecerdasan Buatan
 
+**Aplikasi online:** https://dermora-rho.vercel.app · **Kode:** https://github.com/koriebruh/dermora
+
+
 Aplikasi web yang menganalisis jerawat dari foto atau kamera, lalu memberi diagnosis,
 rekomendasi bahan aktif (ingredient), dan produk skincare yang cocok.
 
