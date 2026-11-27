@@ -2,7 +2,7 @@
 // Charts are plain SVG/CSS. render() runs while #result-view is still display:none, so every
 // animation is a CSS @keyframes that restarts on show; final values sit in the base style
 // (reduced motion and screenshots therefore always show the real numbers).
-import { reveal, countUp, tilt, t, LANG, shopLogo } from './pastel.js';
+import { reveal, countUp, tilt, t, LANG, shopLogo, thumbChain } from './pastel.js';
 
 const LABELS = JSON.parse(document.getElementById('labels').textContent);
 export const TYPE_COLORS = {  // keep in sync with app/service.py
@@ -458,7 +458,12 @@ function productCard(p, cat) {
   badge.append(pic(CAT_PIC(cat), 'h-6 w-6 object-contain', 24, `${I}botol.webp`), cat);
   const img = safeUrl(p.image_url);
   const media = el('div', 'prod-media');
-  if (img) media.append(el('img', 'h-full w-full object-contain', null, { src: img, alt: `${p.brand} ${p.name}`, loading: 'lazy', referrerpolicy: 'no-referrer', width: 240, height: 144 }));
+  if (img) {
+    const [first, ...rest] = thumbChain(img);
+    const photo = el('img', 'h-full w-full object-contain', null, { src: first, alt: `${p.brand} ${p.name}`, loading: 'lazy', referrerpolicy: 'no-referrer', width: 240, height: 144 });
+    photo.addEventListener('error', () => { if (rest.length) photo.src = rest.shift(); });
+    media.append(photo);
+  }
   else media.append(pic(CAT_PIC(cat), 'h-20 w-20 object-contain', 80, `${I}botol.webp`));
   media.append(badge);
   c.append(media, el('p', 'mt-3 text-xs font-extrabold uppercase tracking-wide text-soft', p.brand), el('p', 'font-display text-lg font-semibold leading-snug', p.name));

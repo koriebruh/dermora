@@ -70,3 +70,18 @@ export function shopLogo(marketplace) {
   img.onerror = () => img.remove();
   return img;
 }
+
+// header shadow once the page has scrolled
+const header = document.getElementById('site-header');
+if (header) {
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+}
+
+// Product photo URLs to try, smallest first: BeautyHaul serves a 400px thumbnail for most products
+// (about a third the bytes of the 800px one); when it is missing the caller falls back to the original.
+export function thumbChain(url) {
+  if (!url) return [];
+  const small = url.includes('beautyhaul.com/') && url.includes('/thumbs/800x800/') ? url.replace('/thumbs/800x800/', '/thumbs/400x400/') : null;
+  return small ? [small, url] : [url];
+}

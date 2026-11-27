@@ -22,7 +22,7 @@
   {
     "name": "camera: auto-capture when face fits the oval",
     "ok": true,
-    "info": "15.6 s"
+    "info": "9.5 s"
   },
   {
     "name": "camera: face detected on captured photo",
@@ -107,7 +107,7 @@
   {
     "name": "download: JSON file with result",
     "ok": true,
-    "info": "hasil-analisis-jerawat-2026-11-27T04-23-50.json"
+    "info": "hasil-analisis-jerawat-2026-11-27T04-42-18.json"
   },
   {
     "name": "edit: back to form, photo kept",

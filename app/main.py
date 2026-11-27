@@ -24,6 +24,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.gzip import GZipMiddleware
 from fastapi.templating import Jinja2Templates
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import ValidationError
@@ -53,7 +54,22 @@ Image.MAX_IMAGE_PIXELS = 40_000_000                   # decompression-bomb guard
 app = FastAPI(title="Analisis Jerawat", docs_url=None, redoc_url=None, lifespan=mcp_server.lifespan)
 app.include_router(consult_router)
 app.router.routes.extend(mcp_server.routes)        # MCP (streamable HTTP) at /mcp
-app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
+app.add_middleware(GZipMiddleware, minimum_size=1024)  # HTML pages and JSON compress ~5x
+
+
+class CachedStatic(StaticFiles):
+    """Images and models change rarely: cache a day. CSS/JS are not fingerprinted, so the browser revalidates
+    them each time (cheap 304 via ETag) and edits show up immediately."""
+
+    def file_response(self, *args, **kwargs):
+        response = super().file_response(*args, **kwargs)
+        path = str(args[0])  # absolute file path
+        long = "/static/img/" in path or "/static/models/" in path
+        response.headers["Cache-Control"] = "public, max-age=86400" if long else "no-cache"
+        return response
+
+
+app.mount("/static", CachedStatic(directory=BASE / "static"), name="static")
 templates = Jinja2Templates(directory=BASE / "templates")
 templates.env.globals.update(t=i18n.t, current_lang=i18n.current, js_strings=i18n.js_strings, LANGS=i18n.LANGS)
 

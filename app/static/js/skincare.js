@@ -1,7 +1,7 @@
 // Skincare catalogue: filters <-> URL query string, /api/products fetch, card rendering, load more.
 // One set of filter controls: a sticky sidebar from 1024px, a bottom sheet below (opened by the "Filter" button).
 // Texts come from js.skincare.* in app/locales; numbers and dates follow the page language.
-import { t, LANG, shopLogo } from '/static/js/pastel.js';
+import { t, LANG, shopLogo, thumbChain } from '/static/js/pastel.js';
 
 const IMG = '/static/img/konsep/';
 const PER_PAGE = 24;
@@ -113,12 +113,13 @@ function skeletons(n = 8) {
 }
 
 function productImage(p, cat) {
-  const chain = [p.image_url, `${IMG}produk-kosong.webp`, `${IMG}kat-${cat[1]}.webp`].filter(Boolean);
+  const chain = [...thumbChain(p.image_url), `${IMG}produk-kosong.webp`, `${IMG}kat-${cat[1]}.webp`];
   let i = 0;
   const img = h('img', { src: chain[0], alt: `${p.brand} ${p.name}`, loading: 'lazy', decoding: 'async', width: 240, height: 240,
     referrerpolicy: 'no-referrer', class: p.image_url ? null : 'is-fallback' });
   img.addEventListener('error', () => {
     if (++i >= chain.length) return;
+    if (!chain[i].startsWith(IMG)) { img.src = chain[i]; return; }  // the full-size photo, not a fallback yet
     img.classList.add('is-fallback');
     img.src = chain[i];
   });

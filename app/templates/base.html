@@ -11,25 +11,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Gochi+Hand&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    // Pastel design system ("gabungan" concept): cream ground, ink outlines, mint/peach/sky/butter/pink/lime.
-    tailwind.config = { theme: { extend: {
-      colors: {
-        cream: '#fff8f1', ink: '#2d2a32', soft: '#625d68', line: 'rgb(45 42 50 / 0.12)',
-        mint: { 50: '#f1fbf6', 100: '#e3f7ee', 300: '#a8e6cf', 500: '#3dbf95', 700: '#1c7d5e' },
-        peach: { 100: '#ffeee6', 300: '#ffc4ad', 500: '#ff9a7a', 700: '#b4532f' },
-        sky: { 100: '#e6f4ff', 300: '#a8d8ff', 500: '#5bb4f5', 700: '#1f6fa8' },
-        butter: { 100: '#fff7d6', 300: '#ffe38a', 700: '#8a6a00' },
-        bubble: { 100: '#ffe8f0', 300: '#ffb3cb', 700: '#a3264f' },
-        lime: { 100: '#f1fbd9', 300: '#c9f27b', 700: '#4d6b0f' },
-      },
-      fontFamily: { display: ['Fredoka', 'system-ui', 'sans-serif'], sans: ['Nunito', 'system-ui', 'sans-serif'], hand: ['"Gochi Hand"', 'cursive'] },
-    } } };
-  </script>
   <link rel="stylesheet" href="/static/css/pastel.css">
   <link rel="stylesheet" href="/static/css/app.css">
   {% block head %}{% endblock %}
+  {#- Tailwind utilities last, as the Play CDN injected them: they win over component CSS. Build: scripts/build_css.sh -#}
+  <link rel="stylesheet" href="/static/css/tw.css">
 </head>
 <body class="min-h-screen bg-cream font-sans text-ink antialiased">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:border-2 focus:border-ink focus:bg-white focus:px-4 focus:py-2">{{ t('skip') }}</a>
@@ -38,22 +24,23 @@
     ("/", t("nav.home"), "rumah", ""), ("/analisis", t("nav.analyze"), "kaca-pembesar", ""), ("/skincare", t("nav.skincare"), "botol", ""),
     ("/bahan-aktif", t("nav.ingredients"), "labu", ""), ("/konsultasi", t("nav.consult"), "chat", t("nav.new")), ("/tentang", t("nav.about"), "topi-wisuda", ""),
   ] %}
-  <header class="sticky top-0 z-40 border-b-2 border-ink bg-cream/95 backdrop-blur">
-    <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5" aria-label="{{ t('nav.aria') }}">
+  <header id="site-header" class="site-header sticky top-0 z-40">
+    <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-5" aria-label="{{ t('nav.aria') }}">
       <a href="/" class="flex shrink-0 items-center gap-2 font-display text-lg font-semibold sm:text-xl">
         <img src="/static/img/konsep/logo.webp" alt="" width="40" height="40" class="h-10 w-10 rounded-full border-2 border-ink bg-mint-300 object-cover">
         <span class="hidden min-[400px]:inline">{{ t('brand') }}</span>
       </a>
       <ul class="hidden items-center gap-0.5 text-[15px] font-bold xl:flex">
-        {% for href, label, icon, badge in menu %}
+        {#- the analysis page is the CTA button on desktop, so it is not repeated as a link -#}
+        {% for href, label, icon, badge in menu if href != "/analisis" %}
         {% set on = (path == href) or (href != "/" and path.startswith(href)) %}
-        <li><a href="{{ href }}" class="nav-link{% if on %} is-on{% endif %}"{% if on %} aria-current="page"{% endif %}>{{ label }}{% if badge %}<span class="ml-1 rounded-full border-2 border-ink bg-butter-300 px-1.5 text-[11px] leading-4">{{ badge }}</span>{% endif %}</a></li>
+        <li><a href="{{ href }}" class="nav-link{% if on %} is-on{% endif %}"{% if on %} aria-current="page"{% endif %}><img src="/static/img/ikon/{{ icon }}.webp" alt="" width="22" height="22" class="nav-ico" onerror="this.remove()">{{ label }}{% if badge %}<span class="ml-1 rounded-full border-2 border-ink bg-butter-300 px-1.5 text-[11px] leading-4">{{ badge }}</span>{% endif %}</a></li>
         {% endfor %}
       </ul>
-      <div class="flex items-center gap-2">
+      <div class="flex shrink-0 items-center gap-2">
         {% set other = 'en' if current_lang() == 'id' else 'id' %}
         <a href="{{ request.url.path }}?lang={{ other }}" class="lang-switch" hreflang="{{ other }}" aria-label="{{ t('nav.lang') }}: {{ 'English' if other == 'en' else 'Bahasa Indonesia' }}"><img src="/static/img/ikon/dunia.webp" alt="" width="20" height="20" class="h-5 w-5" onerror="this.remove()"><span class="{{ 'is-on' if current_lang() == 'id' }}">ID</span><span class="{{ 'is-on' if current_lang() == 'en' }}">EN</span></a>
-        {% block navcta %}<a href="/analisis" class="btn btn-primary hidden whitespace-nowrap !px-4 text-[15px] sm:inline-flex sm:!px-5">{{ t('nav.cta') }}</a>{% endblock %}
+        {% block navcta %}<a href="/analisis" class="btn btn-primary hidden whitespace-nowrap !px-4 text-[15px] sm:inline-flex sm:!px-5"{% if path.startswith('/analisis') %} aria-current="page"{% endif %}><img src="/static/img/ikon/kamera.webp" alt="" width="22" height="22" class="nav-ico" onerror="this.remove()">{{ t('nav.cta') }}</a>{% endblock %}
         <button type="button" id="nav-toggle" class="btn btn-secondary !h-11 !w-11 !p-0 xl:hidden" aria-expanded="false" aria-controls="nav-sheet" aria-label="{{ t('nav.menu_open') }}">
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         </button>
@@ -82,7 +69,7 @@
       <div>
         <a href="/" class="flex items-center gap-2 font-display text-2xl font-semibold"><img src="/static/img/konsep/logo.webp" alt="" width="44" height="44" class="h-11 w-11 rounded-full border-2 border-ink bg-mint-300">{{ t('brand') }}</a>
         <p class="mt-3 max-w-xs text-soft">{{ t('footer.tagline') }}</p>
-        <img src="/static/img/konsep/duo.webp" alt="" width="720" height="534" loading="lazy" class="mt-4 w-44">
+        <img src="/static/img/konsep/duo-sm.webp" alt="" width="360" height="267" loading="lazy" class="mt-4 w-44">
       </div>
       {% for title, links in [
         (t('footer.features'), [("/analisis", t('footer.f_analyze')), ("/skincare", t('footer.f_catalog')), ("/bahan-aktif", t('footer.f_ingredients')), ("/konsultasi", t('footer.f_consult'))]),
