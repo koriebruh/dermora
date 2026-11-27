@@ -51,7 +51,7 @@ RATE_LIMIT, RATE_WINDOW = 10, 60.0                    # per IP; prototype limit,
 MultiPartParser.spool_max_size = MAX_BODY_BYTES
 Image.MAX_IMAGE_PIXELS = 40_000_000                   # decompression-bomb guard (~40 MP)
 
-app = FastAPI(title="Analisis Jerawat", docs_url=None, redoc_url=None, lifespan=mcp_server.lifespan)
+app = FastAPI(title="Dermora", docs_url=None, redoc_url=None, lifespan=mcp_server.lifespan)
 app.include_router(consult_router)
 app.router.routes.extend(mcp_server.routes)        # MCP (streamable HTTP) at /mcp
 app.add_middleware(GZipMiddleware, minimum_size=1024)  # HTML pages and JSON compress ~5x
@@ -244,6 +244,15 @@ def api_products(q: str = Query("", max_length=100), category: str = "", ingredi
         raise error(422, "Kategori tidak dikenal.")
     return catalog.search(q.strip(), category, ingredient, no_fragrance, no_alcohol, official_only, page, per_page,
                           sort, i18n.current())
+
+
+@app.get("/api/products/{product_id}")
+def api_product(product_id: str):
+    """One product for the detail dialog: INCI list, matched actives + cautions from the rules, BPOM/halal marks."""
+    d = catalog.detail(product_id, i18n.current())
+    if d is None:
+        raise error(404, "Tidak ditemukan.")
+    return d
 
 
 def get_analyzer() -> Callable[..., AnalysisResponse]:

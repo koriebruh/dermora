@@ -1,6 +1,7 @@
 """Read access to the product catalog. Active only when env DATABASE_URL is set."""
 
 import os
+from datetime import date
 from functools import lru_cache
 from typing import get_args
 
@@ -88,3 +89,26 @@ def get_links(product_ids: list[str]) -> dict[str, list[ProductLink]]:
     for pid, *r in own + brand:
         out[pid].append(_link(*r))
     return {i: sort_links(ls) for i, ls in out.items()}
+
+
+def get_registrations() -> dict[str, dict]:
+    """product_id -> BPOM/halal match from scripts/match_bpom.py (confident matches of registrations BPOM listed as
+    valid when checked; `renewal` = past the expiry date but inside BPOM's renewal grace period). Empty when the
+    table does not exist yet."""
+    with connect() as conn:
+        if conn.execute("SELECT to_regclass('product_registrations')").fetchone()[0] is None:
+            return {}
+        rows = conn.execute("""
+            SELECT product_id, bpom_number, bpom_name, registrant, valid_until, bpom_url,
+                   halal_cert, halal_name, halal_issued, halal_url
+            FROM product_registrations
+            WHERE status = 'matched' AND bpom_number IS NOT NULL""").fetchall()
+    out = {}
+    for pid, num, name, reg, until, url, hcert, hname, hissued, hurl in rows:
+        out[pid] = {
+            "bpom": {"number": num, "name": name, "registrant": reg,
+                     "valid_until": until.isoformat() if until else None,
+                     "renewal": bool(until and until < date.today()), "url": url},
+            "halal": {"cert": hcert, "name": hname, "issued": hissued.isoformat() if hissued else None,
+                      "url": hurl} if hcert else None}
+    return out

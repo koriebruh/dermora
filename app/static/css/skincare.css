@@ -169,3 +169,79 @@
 .sc-beg-src { font-size: .78rem; line-height: 1.6; color: #625d68; overflow-wrap: anywhere; }
 .sc-beg-src a { text-decoration: underline; text-underline-offset: 2px; }
 .sc-beg-src a:hover { color: #2d2a32; }
+
+/* ---------- quality marks on cards (BPOM / halal: only real matches) ---------- */
+.sc-card { cursor: pointer; }
+.sc-open { display: inline; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
+           text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: text-decoration-color .15s; }
+.sc-card:hover .sc-open, .sc-open:hover { text-decoration-color: rgb(45 42 50 / .45); }
+.sc-open:focus-visible { outline: 3px solid #5bb4f5; outline-offset: 2px; border-radius: 6px; }
+.sc-quals { position: absolute; right: .5rem; top: .5rem; display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; }
+/* official marks: white round seals with the real logo */
+.sc-q { display: grid; place-items: center; width: 38px; height: 38px; padding: 3px; border: 2px solid #2d2a32; border-radius: 50%; background: #fff;
+        box-shadow: 2px 2px 0 0 #2d2a32; }
+.sc-q img { width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 479px) {
+  .sc-quals { right: .25rem; top: .25rem; gap: .2rem; }
+  .sc-q { width: 30px; height: 30px; padding: 2px; box-shadow: 1px 1px 0 0 #2d2a32; }
+}
+
+/* ---------- product detail dialog: centred card >= 640px, full-screen sheet below ---------- */
+.sc-dlg { width: min(760px, calc(100% - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); padding: 0; border: 2px solid #2d2a32; border-radius: 28px;
+          background: #fff8f1; color: #2d2a32; box-shadow: 5px 5px 0 0 #2d2a32; overflow: hidden; }
+.sc-dlg[open] { display: flex; animation: sc-dlg-in .3s cubic-bezier(.22, 1, .36, 1); }
+.sc-dlg::backdrop { background: rgb(45 42 50 / .5); }
+@keyframes sc-dlg-in { from { opacity: 0; transform: translateY(16px) scale(.98) } }
+.sc-dlg-in { display: flex; flex-direction: column; width: 100%; min-height: 0; }
+.sc-dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem .75rem .75rem 1.5rem; border-bottom: 2px dashed rgb(45 42 50 / .15); }
+.sc-dlg-kicker { font: 600 1rem Fredoka, system-ui, sans-serif; color: #625d68; }
+.sc-dlg-head .sc-x:focus-visible { outline: 3px solid #5bb4f5; outline-offset: 2px; }
+.sc-dlg-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem 1.5rem 1.75rem; }
+@media (max-width: 639px) {
+  .sc-dlg { width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .sc-dlg[open] { animation-name: sc-sheet-in; }
+  .sc-dlg-head { padding-left: 1rem; padding-top: calc(.75rem + env(safe-area-inset-top)); }
+  .sc-dlg-body { padding: 1rem 1rem calc(1.5rem + env(safe-area-inset-bottom)); }
+}
+@keyframes sc-sheet-in { from { transform: translateY(8%); opacity: 0 } }
+
+.sc-dtop { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.sc-dtile { margin: 0; aspect-ratio: 1; }
+.sc-dcat { display: inline-flex; align-items: center; gap: .3rem; padding: .1rem .6rem; border: 2px solid #2d2a32; border-radius: 999px; background: #fff; font-size: .78rem; font-weight: 800; }
+.sc-dbrand { margin-top: .6rem; font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #625d68; }
+.sc-dtitle { margin-top: .15rem; font: 700 1.6rem/1.15 Fredoka, system-ui, sans-serif; overflow-wrap: anywhere; }
+.sc-dofficial { display: inline-block; margin-top: .6rem; padding: .1rem .6rem; border: 2px solid #2d2a32; border-radius: 999px; background: #ffe38a; font-size: .8rem; font-weight: 800; }
+@media (max-width: 479px) {
+  .sc-dtop { grid-template-columns: 110px minmax(0, 1fr); gap: .9rem; }
+  .sc-dtitle { font-size: 1.25rem; }
+}
+
+.sc-dsec { margin-top: 1.5rem; }
+.sc-dh { margin-bottom: .6rem; font: 600 1.15rem Fredoka, system-ui, sans-serif; }
+.sc-dnote { font-size: .8rem; color: #625d68; line-height: 1.45; }
+.sc-mark { display: flex; gap: .75rem; margin-bottom: .6rem; padding: .8rem .9rem; border: 2px solid #2d2a32; border-radius: 18px; background: #fff; }
+.sc-mark.is-ok { background: #e3f7ee; box-shadow: 3px 3px 0 0 #2d2a32; }
+.sc-mark.is-none { border-style: dashed; }
+.sc-mark-ico { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border: 2px solid #2d2a32; border-radius: 50%; background: #fff; font-weight: 900; }
+.sc-mark-logo { display: grid; place-items: center; width: 52px; height: 52px; flex: none; padding: 5px; border: 2px solid #2d2a32; border-radius: 16px; background: #fff; }
+.sc-mark-logo img { width: 100%; height: 100%; object-fit: contain; }
+.sc-mark-t { font-weight: 800; line-height: 1.3; }
+.sc-mark-l { font-size: .86rem; line-height: 1.4; color: #4a4550; overflow-wrap: anywhere; }
+.sc-ext { display: inline-flex; align-items: center; min-height: 36px; margin-top: .2rem; font-weight: 800; font-size: .88rem; color: #1f6fa8;
+          text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.sc-ext:hover { color: #2d2a32; }
+.sc-ext:focus-visible, .sc-inci summary:focus-visible { outline: 3px solid #5bb4f5; outline-offset: 2px; border-radius: 6px; }
+
+.sc-dlist { display: grid; gap: .6rem; }
+.sc-dlist li { display: grid; gap: .2rem; justify-items: start; font-size: .88rem; line-height: 1.45; }
+.sc-dlist .sc-ing { font-size: .78rem; }
+.sc-dlist--warn li { padding: .6rem .8rem; border-left: 4px solid #ffb38a; border-radius: 0 12px 12px 0; background: #fff1e8; }
+.sc-dgood { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .6rem; }
+.sc-ing--ok { background: #e3f7ee; }
+.sc-inci { border: 2px solid #2d2a32; border-radius: 18px; background: #fff; }
+.sc-inci summary { min-height: 44px; display: flex; align-items: center; padding: .5rem .9rem; font-weight: 800; cursor: pointer; }
+.sc-inci[open] summary { border-bottom: 2px dashed rgb(45 42 50 / .15); }
+.sc-inci > p { padding: 0 .9rem; }
+.sc-inci > .sc-dnote { padding-top: .6rem; }
+.sc-inci-list { padding-bottom: .9rem !important; margin-top: .4rem; font-size: .86rem; line-height: 1.55; overflow-wrap: anywhere; }
+.sc-dlinks { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }

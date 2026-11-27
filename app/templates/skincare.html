@@ -28,8 +28,9 @@
     <div class="relative mx-auto h-[340px] w-full max-w-md md:h-[440px]" data-tilt>
       <div class="absolute inset-x-4 bottom-0 top-8 rounded-[40px] border-2 border-ink bg-mint-100 shadow-[5px_5px_0_0_#2d2a32]"></div>
       <svg class="spin-slow absolute -right-1 top-0 h-20 w-20 md:h-24 md:w-24" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2l9 20 22-6-6 22 20 9-20 9 6 22-22-6-9 20-9-20-22 6 6-22-20-9 20-9-6-22 22 6z" fill="#ffb3cb" stroke="#2d2a32" stroke-width="2.5"/></svg>
-      <img src="/static/img/konsep/hero-skincare.webp" alt="{{ t('skincare.hero_alt') }}" width="720" height="720"
-           class="float absolute bottom-4 left-1/2 h-[300px] w-auto max-w-[95%] -translate-x-1/2 object-contain md:h-[390px]"
+      {#- this art has its own background, so it fills the card frame instead of floating over it -#}
+      <img src="/static/img/konsep/hero-skincare.webp" alt="{{ t('skincare.hero_alt') }}" width="720" height="540"
+           class="absolute left-4 top-8 h-[calc(100%-2rem)] w-[calc(100%-2rem)] rounded-[40px] border-2 border-ink object-cover"
            onerror="this.onerror=null;this.src='/static/img/konsep/maskot-cewe.webp'">
       <p class="pg-note left-0 top-14 rotate-[-6deg] bg-white">{{ t('skincare.note1') }}</p>
       <p class="pg-note bottom-10 right-0 rotate-[5deg] bg-butter-300">✓ {{ t('skincare.note2') }}</p>
@@ -212,6 +213,18 @@
     </div>
   </form>
   <div id="sc-backdrop" class="sc-backdrop" hidden></div>
+  <!-- product detail: filled by skincare.js from /api/products/{id} -->
+  <dialog id="sc-dlg" class="sc-dlg" aria-labelledby="sc-dlg-title">
+    <div class="sc-dlg-in">
+      <div class="sc-dlg-head">
+        <p class="sc-dlg-kicker">{{ t('skincare.detail_kicker') }}</p>
+        <button type="button" class="sc-x" data-dlg-close aria-label="{{ t('skincare.detail_close') }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div id="sc-dlg-body" class="sc-dlg-body"><h2 id="sc-dlg-title" class="sr-only">{{ t('skincare.detail_kicker') }}</h2></div>
+    </div>
+  </dialog>
 </section>
 {% endblock %}
 {% block scripts %}<script type="module" src="/static/js/skincare.js"></script>{% endblock %}

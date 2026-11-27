@@ -138,20 +138,35 @@ function linkPill(l, p) {
   l.price_idr ? h('span', { class: 'sc-price', text: rp.format(l.price_idr) }) : h('span', { class: 'ml-auto', 'aria-hidden': 'true', text: '↗' }));
 }
 
+// BPOM / halal marks: only when scripts/match_bpom.py found a confident match (never guessed)
+function qualityBadges(q) {
+  if (!q || (!q.bpom && !q.halal)) return null;
+  // the official BPOM / Halal Indonesia marks (public-domain files in /static/img/mutu), shown only for a real match
+  const badge = (logo, full) => h('span', { class: 'sc-q', title: full },
+    h('img', { src: `/static/img/mutu/${logo}.webp`, alt: '', width: 30, height: 30 }), h('span', { class: 'sr-only', text: full }));
+  return h('span', { class: 'sc-quals' },
+    q.bpom ? badge('bpom', t('js.skincare.bpom_badge_title', { n: q.bpom.number })) : null,
+    q.halal ? badge('halal', t('js.skincare.halal_badge_title')) : null);
+}
+
 function card(p, i) {
   const cat = catOf(p.category);
   const official = p.links.some((l) => l.verified && (l.marketplace === 'tokopedia' || l.marketplace === 'blibli'));
   const chips = p.matched_ingredients.slice(0, 3);
   const extra = p.matched_ingredients.length - chips.length;
   const links = p.links.slice(0, 3);
-  return h('article', { class: 'card-ink sc-card sc-in', style: `--i:${i % PER_PAGE}` },
+  return h('article', { class: 'card-ink sc-card sc-in', style: `--i:${i % PER_PAGE}`, 'data-card': p.product_id },
     h('div', { class: 'sc-tile', style: `--tile:${cat[2]}` },
       productImage(p, cat),
       h('span', { class: 'sc-badge sc-badge--cat' }, h('img', { src: `${IMG}kat-${cat[1]}.webp`, alt: '', width: 16, height: 16 }), cat[0]),
-      official ? h('span', { class: 'sc-badge sc-badge--ok', text: `✓ ${t('js.skincare.official')}` }) : null),
+      official ? h('span', { class: 'sc-badge sc-badge--ok', text: `✓ ${t('js.skincare.official')}` }) : null,
+      qualityBadges(p.quality)),
     h('div', { class: 'min-w-0 px-4 pt-4' },
       h('p', { class: 'truncate text-xs font-extrabold uppercase tracking-wider text-soft', text: p.brand }),
-      h('h3', { class: 'sc-clamp mt-0.5 font-display text-lg font-semibold leading-snug', title: p.name, text: p.name }),
+      // the title is the keyboard way into the detail dialog; a click anywhere else on the card (not a shop link) works too
+      h('h3', { class: 'sc-clamp mt-0.5 font-display text-lg font-semibold leading-snug', title: p.name },
+        h('button', { type: 'button', class: 'sc-open', 'data-detail': p.product_id, 'aria-haspopup': 'dialog',
+          'aria-label': t('js.skincare.detail', { name: p.name }), text: p.name })),
       chips.length ? h('ul', { class: 'mt-2 flex flex-wrap gap-1', 'aria-label': t('js.skincare.ings') },
         chips.map((c) => h('li', { class: 'sc-ing', text: c })), extra > 0 ? h('li', { class: 'sc-ing !bg-white', text: `+${extra}` }) : null) : null),
     h('div', { class: 'sc-links' },
@@ -258,6 +273,96 @@ backdrop.addEventListener('click', () => setSheet(false));
 $$('[data-close]', sheet).forEach((b) => b.addEventListener('click', () => setSheet(false)));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheet.classList.contains('is-open')) setSheet(false); });
 mobile.addEventListener('change', () => setSheet(false));
+
+// ---------- product detail dialog (<dialog>: native focus trap, Esc closes; all data via textContent)
+const dlg = $('#sc-dlg'), dlgBody = $('#sc-dlg-body');
+let opener = null, dctrl = null;
+const fmtDate = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' });
+const ext = (href, label) => h('a', { href, target: '_blank', rel: 'noopener noreferrer', class: 'sc-ext' }, label,
+  h('span', { 'aria-hidden': 'true', text: ' ↗' }), h('span', { class: 'sr-only', text: ` ${t('js.skincare.new_tab')}` }));
+const sec = (title, ...kids) => h('section', { class: 'sc-dsec' }, h('h3', { class: 'sc-dh', text: title }), ...kids);
+
+function markRow(ok, title, lines, link, logo) {
+  // a verified mark shows the official logo; an unverified one only a neutral "?" (never the official logo)
+  const icon = ok ? h('span', { class: 'sc-mark-logo', 'aria-hidden': 'true' }, h('img', { src: `/static/img/mutu/${logo}.webp`, alt: '', width: 40, height: 40 }))
+    : h('span', { class: 'sc-mark-ico', 'aria-hidden': 'true', text: '?' });
+  return h('div', { class: `sc-mark ${ok ? 'is-ok' : 'is-none'}` }, icon,
+    h('div', { class: 'min-w-0' }, h('p', { class: 'sc-mark-t', text: title }),
+      lines.filter(Boolean).map((l) => h('p', { class: 'sc-mark-l', text: l })), link));
+}
+
+function detailView(d) {
+  const cat = catOf(d.category), q = d.quality, b = q.bpom, hl = q.halal;
+  const bpomLines = b ? [t('js.skincare.d_bpom_no', { n: b.number }), t('js.skincare.d_reg_name', { name: b.name }),
+    b.registrant && t('js.skincare.d_registrant', { name: b.registrant }),
+    b.valid_until && t(b.renewal ? 'js.skincare.d_renewal' : 'js.skincare.d_valid', { date: fmtDate(b.valid_until) })] : [t('js.skincare.d_bpom_none_p')];
+  const halalLines = hl ? [t('js.skincare.d_cert', { cert: hl.cert }), t('js.skincare.d_reg_name', { name: hl.name }),
+    hl.issued && t('js.skincare.d_issued', { date: fmtDate(hl.issued) })] : [t('js.skincare.d_halal_none_p')];
+  const cautionLabel = { pregnancy: 'js.skincare.d_preg', fragrance: 'js.skincare.d_frag', alcohol: 'js.skincare.d_alc' };
+  const good = [d.flags.fragrance_free && t('js.skincare.d_frag_free'), d.flags.alcohol_free && t('js.skincare.d_alc_free')].filter(Boolean);
+  return [
+    h('div', { class: 'sc-dtop' },
+      h('div', { class: 'sc-tile sc-dtile', style: `--tile:${cat[2]}` }, productImage(d, cat)),
+      h('div', { class: 'min-w-0' },
+        h('span', { class: 'sc-dcat' }, h('img', { src: `${IMG}kat-${cat[1]}.webp`, alt: '', width: 18, height: 18 }), cat[0]),
+        h('p', { class: 'sc-dbrand', text: d.brand }),
+        h('h2', { id: 'sc-dlg-title', class: 'sc-dtitle', text: d.name }),
+        q.official_store ? h('p', { class: 'sc-dofficial', text: `✓ ${t('js.skincare.d_official')}` }) : null)),
+    sec(t('js.skincare.d_quality'),
+      markRow(!!b, t(b ? 'js.skincare.d_bpom_ok' : 'js.skincare.d_bpom_none'), bpomLines,
+        ext(d.check_links.bpom, t(b ? 'js.skincare.d_bpom_view' : 'js.skincare.d_bpom_check')), 'bpom'),
+      markRow(!!hl, t(hl ? 'js.skincare.d_halal_ok' : 'js.skincare.d_halal_none'), halalLines,
+        ext(d.check_links.halal, t(hl ? 'js.skincare.d_halal_view' : 'js.skincare.d_halal_check')), 'halal'),
+      h('p', { class: 'sc-dnote', text: t(b || hl ? 'js.skincare.d_auto_note' : 'js.skincare.d_none_note') })),
+    sec(t('js.skincare.d_actives'),
+      d.actives.length ? h('ul', { class: 'sc-dlist' }, d.actives.map((a) => h('li', {}, h('span', { class: 'sc-ing', text: a.name }), h('span', { text: a.reason }))))
+        : h('p', { class: 'sc-dnote', text: t('js.skincare.d_actives_none') })),
+    sec(t('js.skincare.d_cautions'),
+      good.length ? h('ul', { class: 'sc-dgood', 'aria-label': t('js.skincare.d_good') }, good.map((g) => h('li', { class: 'sc-ing sc-ing--ok', text: `✓ ${g}` }))) : null,
+      d.cautions.length ? h('ul', { class: 'sc-dlist sc-dlist--warn' }, d.cautions.map((c) => h('li', {},
+        h('b', { text: `${t(cautionLabel[c.kind] || 'js.skincare.d_frag')} · ${c.name}` }), h('span', { text: c.text }))))
+        : h('p', { class: 'sc-dnote', text: t('js.skincare.d_no_cautions') })),
+    sec(t('js.skincare.d_inci_h'),
+      h('details', { class: 'sc-inci' }, h('summary', { text: t('js.skincare.d_inci') }),
+        h('p', { class: 'sc-dnote', text: t('js.skincare.d_inci_note') }),
+        h('p', { class: 'sc-inci-list', text: d.ingredients.join(', ') }))),
+    sec(t('js.skincare.d_shops'),
+      d.links.length ? h('div', { class: 'sc-dlinks' }, d.links.map((l) => linkPill(l, d))) : h('p', { class: 'sc-dnote', text: t('js.skincare.no_links') })),
+  ];
+}
+
+async function openDetail(id, from) {
+  opener = from;
+  dctrl?.abort();
+  dctrl = new AbortController();
+  dlgBody.replaceChildren(h('h2', { id: 'sc-dlg-title', class: 'sr-only', text: t('js.skincare.d_loading') }),
+    h('p', { class: 'sc-state text-soft', role: 'status', text: t('js.skincare.d_loading') }));
+  if (!dlg.open) { dlg.showModal(); document.documentElement.style.overflow = 'hidden'; }
+  dlgBody.scrollTop = 0;
+  try {
+    const r = await fetch(`/api/products/${encodeURIComponent(id)}?lang=${LANG}`, { signal: dctrl.signal, headers: { Accept: 'application/json' } });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    dlgBody.replaceChildren(...detailView(await r.json()));
+  } catch (e) {
+    if (e.name === 'AbortError') return;
+    const retry = h('button', { type: 'button', class: 'btn btn-primary mt-4', text: t('js.skincare.retry') });
+    retry.addEventListener('click', () => openDetail(id, from));
+    dlgBody.replaceChildren(h('h2', { id: 'sc-dlg-title', class: 'sr-only', text: t('js.skincare.d_error') }),
+      h('div', { class: 'sc-state', role: 'alert' }, h('p', { class: 'font-bold', text: t('js.skincare.d_error') }), retry));
+  }
+}
+dlg.addEventListener('close', () => {
+  dctrl?.abort();
+  document.documentElement.style.overflow = '';
+  if (opener?.isConnected) opener.focus({ preventScroll: true });
+});
+// a click on the backdrop lands on the <dialog> itself (its inner box fills it); the X carries data-dlg-close
+dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-dlg-close]')) dlg.close(); });
+grid.addEventListener('click', (e) => {
+  const c = e.target.closest('[data-card]');
+  if (!c || e.target.closest('a')) return;                   // shop links stay plain links
+  openDetail(c.dataset.card, c.querySelector('[data-detail]'));
+});
 
 // ---------- events
 let timer;

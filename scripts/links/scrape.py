@@ -2,7 +2,7 @@
 import os, csv, json, re, time, urllib.parse
 D = str(__import__('pathlib').Path(__file__).resolve().parents[2] / 'data' / 'products' / 'links_work') + '/'
 OUT = D + "raw.jsonl"
-T = list(csv.DictReader(open("/home/jamalkya/dev-ai/acne-ml/data/products/link_targets.csv")))
+T = list(csv.DictReader(open("data/products/link_targets.csv")))
 S, E = int(os.environ["START"]), int(os.environ["END"])
 NV = int(os.environ.get("NVERIFY", "1"))
 MKTS = os.environ.get("MKTS", "tokopedia,blibli").split(",")

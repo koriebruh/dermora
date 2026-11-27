@@ -1,7 +1,7 @@
 import csv, json, re, time, urllib.parse
 D = str(__import__('pathlib').Path(__file__).resolve().parents[2] / 'data' / 'products' / 'links_work') + '/'
 cdp("Emulation.setDeviceMetricsOverride", width=1280, height=900, deviceScaleFactor=1, mobile=False)
-T = list(csv.DictReader(open("/home/jamalkya/dev-ai/acne-ml/data/products/link_targets.csv")))
+T = list(csv.DictReader(open("data/products/link_targets.csv")))
 freq = {}
 for r in T: freq[r["brand"]] = freq.get(r["brand"], 0) + int(r["times_recommended"])
 brands = sorted(freq, key=lambda b: -freq[b])
