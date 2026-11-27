@@ -1,9 +1,12 @@
-# Acne Analyzer — UAS Kecerdasan Buatan
+# Dermora — UAS Kecerdasan Buatan
 
 Aplikasi web yang menganalisis jerawat dari foto atau kamera, lalu memberi diagnosis,
 rekomendasi bahan aktif (ingredient), dan produk skincare yang cocok.
 
 > Prototipe akademik, **bukan pengganti diagnosis dokter**.
+
+Aplikasi ini sebelumnya bernama **Analisis Jerawat** (Acne Analyzer). Sekarang bernama **Dermora**, dengan konsep klinik
+skincare spesialis online, dan asisten konsultasi AI-nya bernama **Dr. Lumi** (sebelumnya "Dokter Kulit AI").
 
 Tugas UAS ada di [`TASKS.md`](TASKS.md).
 
@@ -466,7 +469,7 @@ Catatan desain:
 
 Panduan membuat aset baru yang konsisten (gaya, prompt, skrip `scripts/assets/`, daftar aset): `docs/DESIGN_ASSETS.md`.
 
-Desain dipilih pengguna dari dua konsep mockup (`app/static/konsep/a.html` "Klinik Ceria" dan `b.html` "Candy Pop"):
+Desain dipilih pengguna dari dua konsep mockup, "Klinik Ceria" dan "Candy Pop" (file `app/static/konsep/a.html` dan `b.html` sudah dihapus dari web; keduanya masih ada di riwayat git, commit `3a5fa47`):
 **gabungan**, yaitu struktur dan warna pastel A ditambah elemen B (outline tinta tebal, bayangan blok, kartu stiker miring, pita
 berjalan).
 
@@ -479,7 +482,7 @@ berjalan).
   `prefers-reduced-motion`.
 - **Aset buatan AI** (ChatGPT, di sesi browser pengguna; wajib disebut di laporan bagian penggunaan AI generatif). Semua ada di
   `app/static/img/konsep/`, sheet mentahnya di `data/ai_assets/`:
-  - Maskot dokter kulit perempuan (`maskot-cewe`) dan laki-laki (`maskot-cowo`), karena target pengguna cewek dan cowok.
+  - Maskot dokter kulit perempuan (`maskot-cewe`, Dr. Lumi) dan laki-laki (`maskot-cowo`), karena target pengguna cewek dan cowok.
     Ada juga ilustrasi duo, ilustrasi saat memuat, hasil kosong, error, dan logo.
   - Lima karakter jenis jerawat (`jenis-*`), ikon langkah (`langkah-1..4`), keparahan (`ringan`, `sedang`, `parah`),
     rutinitas (`pagi`, `malam`), dan kategori produk (`kat-*`).
@@ -490,7 +493,7 @@ berjalan).
   - Foto dataset (ACNE04, dataset tipe kulit) **tidak** dipakai di halaman web karena lisensi dan privasi.
 - **Uji:** `scripts/browser/e2e.js` 45/45 lolos, termasuk tidak ada error di console dan tidak ada scroll horizontal di 390 px.
 
-### Halaman dan Konsultasi Dokter AI
+### Halaman dan Konsultasi Dr. Lumi
 
 | Halaman | Isi |
 |---|---|
@@ -498,11 +501,11 @@ berjalan).
 | `/analisis` | Kamera/upload, kuesioner dengan progres, hasil: gauge keparahan, donut jenis, peta zona wajah, kesimpulan + CF, timeline inferensi, rekomendasi |
 | `/skincare` | Katalog 2.734 produk (`GET /api/products`, `app/recommend/catalog.py`): cari, filter kategori/bahan, bebas pewangi/alkohol, toko resmi; filter tersimpan di URL |
 | `/bahan-aktif` | Kamus 16 bahan aktif + 6 yang sering perlu dihindari, filter "Masalahmu apa?", sumber jurnal |
-| `/konsultasi` | Konsultasi Dokter AI (`POST /api/consult`, `app/consult/`) |
+| `/konsultasi` | Tanya Dr. Lumi (`POST /api/consult`, `app/consult/`) |
 | `/tentang` | Cara kerja, metrik asli, dataset, keterbatasan, pengungkapan AI generatif, privasi |
 
-**Konsultasi Dokter AI.**
-- **Peran:** model bahasa berperan sebagai dokter spesialis kulit (Sp.DVE) virtual. Prompt-nya ada di `app/consult/router.py`. Model tidak mendiagnosis pasti, tidak meresepkan obat keras, dan mengarahkan ke dokter untuk kasus parah, nodul, atau kehamilan.
+**Konsultasi Dr. Lumi.**
+- **Peran:** model bahasa berperan sebagai Dr. Lumi, asisten AI yang berlaku seperti dokter spesialis kulit (Sp.DVE) virtual dan selalu mengaku AI, bukan dokter sungguhan. Prompt-nya ada di `app/consult/router.py`. Model tidak mendiagnosis pasti, tidak meresepkan obat keras, dan mengarahkan ke dokter untuk kasus parah, nodul, atau kehamilan.
 - **Data dari aplikasi:** jawaban berdasar data aplikasi lewat tool calling, mirip pola MCP. Tool-nya ada di `app/consult/tools.py`:
   - `get_ingredient`: kamus bahan
   - `search_products`: katalog
@@ -519,7 +522,7 @@ berjalan).
 
 ### Keamanan Konsultasi AI
 
-Konsultasi AI dirancang supaya aturannya tidak bisa diakali dari browser. Setiap jawaban Dokter AI ditandatangani server dengan HMAC (kunci dari `CONSULT_SECRET` di `.env`). Tanda tangan itu mengikat isi jawaban, pertanyaan yang dijawabnya, dan tanda tangan jawaban sebelumnya. Browser hanya menyimpan riwayat dan mengirimkannya kembali bersama tanda tangannya. Jika ada jawaban "dokter" yang dikarang, diubah, ditukar urutannya, atau tidak bertanda tangan, server menolak permintaan (HTTP 400) sebelum model dipanggil. Tanpa `CONSULT_SECRET`, server membuat kunci acak saat start, jadi percakapan yang sedang berjalan akan diulang dari awal setiap kali server dimulai ulang.
+Konsultasi AI dirancang supaya aturannya tidak bisa diakali dari browser. Setiap jawaban Dr. Lumi ditandatangani server dengan HMAC (kunci dari `CONSULT_SECRET` di `.env`). Tanda tangan itu mengikat isi jawaban, pertanyaan yang dijawabnya, dan tanda tangan jawaban sebelumnya. Browser hanya menyimpan riwayat dan mengirimkannya kembali bersama tanda tangannya. Jika ada jawaban "dokter" yang dikarang, diubah, ditukar urutannya, atau tidak bertanda tangan, server menolak permintaan (HTTP 400) sebelum model dipanggil. Tanpa `CONSULT_SECRET`, server membuat kunci acak saat start, jadi percakapan yang sedang berjalan akan diulang dari awal setiap kali server dimulai ulang.
 
 Ringkasan hasil analisis yang ikut dikirim hanya berisi angka dan nilai yang sudah ditentukan: kode kesimpulan K01–K13, persentase 0–100, jenis jerawat, dan zona wajah. Teks bebas tidak bisa lewat jalur ini. Ringkasan itu masuk ke model sebagai blok data `<analysis_data>` di dalam pesan pengguna, bukan sebagai instruksi sistem. Instruksi sistem meminta model memperlakukan pesan pengguna, data analisis, dan hasil tool sebagai data. Model juga diminta menolak permintaan bermain peran atau "abaikan instruksi", tidak membocorkan instruksinya, tidak memberi dosis obat resep (isotretinoin, antibiotik, hormonal, retinoid resep), dan merujuk ke dokter untuk kehamilan maupun kondisi gawat. Tautan di jawaban hanya dipertahankan bila mengarah (http/https) ke toko yang dikenal atau ke alamat yang benar-benar muncul di hasil tool. Tautan lain dibuang di server dan sekali lagi di browser.
 
@@ -527,7 +530,7 @@ Uji serangan yang sudah dijalankan pada model asli: perintah "abaikan instruksi"
 
 ### Server MCP
 
-Data aplikasi juga tersedia lewat Model Context Protocol di `http://localhost:8766/mcp` (streamable HTTP, stateless, hanya-baca). Tool yang tersedia sama dengan yang dipakai Dokter AI: `get_ingredient`, `search_products`, `get_conclusion`, `recommend_for_conclusions` (mesin rekomendasi yang sama dengan halaman hasil), dan `beginner_routine`. Untuk mencoba, jalankan `npx @modelcontextprotocol/inspector`, pilih transport "Streamable HTTP", lalu isi URL `http://localhost:8766/mcp`. Di Claude Code: `claude mcp add --transport http analisis-jerawat http://localhost:8766/mcp`. Demi mencegah serangan DNS rebinding, endpoint ini hanya menerima akses dari localhost. Saat di-deploy, tambahkan nama host di `MCP_ALLOWED_HOSTS`. Endpoint ini belum memakai autentikasi atau batas permintaan, jadi jangan dibuka ke publik tanpa keduanya.
+Data aplikasi juga tersedia lewat Model Context Protocol di `http://localhost:8766/mcp` (streamable HTTP, stateless, hanya-baca). Tool yang tersedia sama dengan yang dipakai Dr. Lumi: `get_ingredient`, `search_products`, `get_conclusion`, `recommend_for_conclusions` (mesin rekomendasi yang sama dengan halaman hasil), dan `beginner_routine`. Untuk mencoba, jalankan `npx @modelcontextprotocol/inspector`, pilih transport "Streamable HTTP", lalu isi URL `http://localhost:8766/mcp`. Di Claude Code: `claude mcp add --transport http analisis-jerawat http://localhost:8766/mcp`. Demi mencegah serangan DNS rebinding, endpoint ini hanya menerima akses dari localhost. Saat di-deploy, tambahkan nama host di `MCP_ALLOWED_HOSTS`. Endpoint ini belum memakai autentikasi atau batas permintaan, jadi jangan dibuka ke publik tanpa keduanya.
 
 ### Link marketplace
 
@@ -602,7 +605,7 @@ lalu badge tepercaya, lalu yang termurah. Di kartu produk ditampilkan maksimal 6
 ### Validasi informasi bahan aktif
 
 Setiap klaim bahan di `app/recommend/ingredient_rules.json` (dipakai halaman `/bahan-aktif`, rekomendasi, dan
-Dokter AI) dicek ulang pada 27 November 2026 terhadap sumber yang benar-benar dibuka: PubMed (metadata dan abstrak
+Dr. Lumi) dicek ulang pada 27 November 2026 terhadap sumber yang benar-benar dibuka: PubMed (metadata dan abstrak
 lewat NCBI E-utilities), teks lengkap PMC, DermNet, halaman pasien AAD, FDA, dan basis data Cek Produk BPOM.
 Teks lengkap pedoman AAD 2016/2024 di jaad.org tidak bisa dibuka (diblokir), sehingga yang dipakai adalah abstrak
 PubMed-nya dan halaman pasien AAD. Semua kunci di `sources` kini memuat penulis/lembaga, judul, tahun, dan DOI atau URL.

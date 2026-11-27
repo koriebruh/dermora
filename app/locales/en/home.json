@@ -1,5 +1,5 @@
 {
-  "home.title": "Acne Analyzer · check your acne from one face photo",
+  "home.title": "Dermora · specialist skincare clinic, check your acne from one face photo",
   "home.chip_ai": "AI + expert system",
   "home.h1_a": "Get to know your acne from",
   "home.h1_b": "one photo",
@@ -81,8 +81,8 @@
   "home.a3": "Severity matches the doctors' labels on about 79% of ACNE04 test photos. The acne type is right about 65% of the time; nodules are missed most often.",
   "home.q4": "Why tidy my hair?",
   "home.a4": "Acne under hair can't be seen. If bangs cover your forehead, the app warns you before sending the photo.",
-  "home.q5": "Can I ask the AI doctor?",
-  "home.a5": "Yes. The AI Consult page answers questions about your results, ingredients and routine, using this app's data.",
+  "home.q5": "Can I ask Dr. Lumi?",
+  "home.a5": "Yes. Dr. Lumi, our AI assistant (not a real doctor), answers questions about your results, ingredients and routine, using this app's data.",
   "home.cta_h2": "Ready to check your skin?",
   "home.cta_lead": "Free, no account, and your photo is never stored. Three steps, about two minutes.",
   "js.home.type.blackhead": "Blackhead",

@@ -16,7 +16,7 @@ from mcp_types import ToolAnnotations
 from app.consult import tools
 
 server = MCPServer("analisis-jerawat", instructions=(
-    "Read-only data of the Analisis Jerawat app: active-ingredient facts with sources, Indonesian skincare catalogue, "
+    "Read-only data of the Dermora app: active-ingredient facts with sources, Indonesian skincare catalogue, "
     "expert-system conclusions K01-K13 and the app's recommender. Not medical advice."))
 _desc = {s["function"]["name"]: s["function"]["description"] for s in tools.SPECS}
 for name, fn in tools.FUNCS.items():

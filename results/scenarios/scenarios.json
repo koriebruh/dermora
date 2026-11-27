@@ -299,33 +299,6 @@
             "product_id": "ac4fc8b8ce328723",
             "links": [
               {
-                "marketplace": "tokopedia",
-                "store_name": "Watsons Indonesia Official Store",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/watsons-indonesia-official-store/wardah-acnederm-acne-care-micellar-water-100ml",
-                "price_idr": 8000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "tokopedia",
-                "store_name": "wardahbeautyid",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/wardah-official/wardah-acnederm-acne-care-micellar-water-efektif-50-tanda-jerawat-berkurang-skincare-1730218428089141143",
-                "price_idr": 40000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Anugerah Beauty Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/wardah-acnederm-acne-care-micellar-water-240ml-with-salicylic-acid/ps--ANB-60064-01480",
-                "price_idr": 53375,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
                 "marketplace": "sociolla",
                 "store_name": "Sociolla",
                 "store_badge": "Official site",
@@ -442,24 +415,6 @@
             "product_id": "739a009ef7ae5004",
             "links": [
               {
-                "marketplace": "tokopedia",
-                "store_name": "npureofficial",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/npure/new-npure-cica-centella-acne-spot-20-gr-4-niacinamide-2-salicylic-acid-spot-treatment-tekstur-cream-obat-totol-jerawat-kulit-sensitif-kulit-berjerawat-bekas-jerawat-efektif-ampuh-dermatologically-anti-bakteri-aman-bumil-busui-halal-1733800319006705043-1736449936119137683",
-                "price_idr": 8000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Beautyhaul Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/npure-cica-acne-spot-cream/ps--BEI-70105-08194",
-                "price_idr": 39000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
                 "marketplace": "beautyhaul",
                 "store_name": "BeautyHaul",
                 "store_badge": "Official site",
@@ -521,42 +476,6 @@
           {
             "product_id": "eec77a813fefcb17",
             "links": [
-              {
-                "marketplace": "tokopedia",
-                "store_name": "Scarlett Whitening",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/scarlettwhite/scarlett-whitening-acne-night-cream-untuk-kulit-berjerawat-mengobati-kulit-jerawat-1729382315115971960",
-                "price_idr": 31999,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "tokopedia",
-                "store_name": "nihonmart",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/nihonmart/scarlett-whitening-acne-night-cream-20g",
-                "price_idr": 46250,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Viva Apotek Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/scarlett-acne-night-cream-untuk-mengatasi-jerawat-20-gram/ps--VIA-60072-04099",
-                "price_idr": 71655,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Beautyhaul Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/scarlett-whitening-acne-night-cream/ps--BEI-70105-01618",
-                "price_idr": 80025,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
               {
                 "marketplace": "beautyhaul",
                 "store_name": "BeautyHaul",
@@ -647,6 +566,35 @@
         ],
         "Suncare": [
           {
+            "product_id": "f6853a72a72ecdc6",
+            "links": [
+              {
+                "marketplace": "sociolla",
+                "store_name": "Sociolla",
+                "store_badge": "Official site",
+                "url": "https://www.sociolla.com/sunscreen/74007-air-fit-uv-defense-sun-cream",
+                "price_idr": null,
+                "checked_at": null,
+                "verified": false
+              }
+            ],
+            "brand": "BENTON",
+            "name": "Air Fit UV Defense Sun Cream",
+            "category": "Suncare",
+            "url": "https://www.sociolla.com/sunscreen/74007-air-fit-uv-defense-sun-cream",
+            "image_url": "https://www.sociolla.com/cdn-cgi/image/w=325,format=auto,dpr=1.45/https://images.soco.id/7d17f85e-6a71-495c-9f85-d43746e0ac85-.jpg",
+            "matched_ingredients": [
+              "Tabir surya spektrum luas (filter UV)",
+              "Niacinamide"
+            ],
+            "flags": [
+              "bebas pewangi",
+              "bebas alkohol"
+            ],
+            "score": 0.538,
+            "reason": "Mengandung Tabir surya spektrum luas (filter UV), Niacinamide (bahan utama yang direkomendasikan: Tabir surya spektrum luas (filter UV), urutan ke-1 di daftar komposisi). Bebas pewangi, bebas alkohol."
+          },
+          {
             "product_id": "1ca2aaac0ef59715",
             "links": [
               {
@@ -693,44 +641,6 @@
             "category": "Suncare",
             "url": "https://www.beautyhaul.com/product/detail/miracle-calming-cream-spf-32",
             "image_url": "https://www.beautyhaul.com/assets/uploads/products/thumbs/800x800/Natur_Miracle_Calming_Cream_SPF_32.png",
-            "matched_ingredients": [
-              "Tabir surya spektrum luas (filter UV)",
-              "Niacinamide"
-            ],
-            "flags": [
-              "bebas pewangi",
-              "bebas alkohol"
-            ],
-            "score": 0.538,
-            "reason": "Mengandung Tabir surya spektrum luas (filter UV), Niacinamide (bahan utama yang direkomendasikan: Tabir surya spektrum luas (filter UV), urutan ke-1 di daftar komposisi). Bebas pewangi, bebas alkohol."
-          },
-          {
-            "product_id": "f6853a72a72ecdc6",
-            "links": [
-              {
-                "marketplace": "tokopedia",
-                "store_name": "Style Korean Indonesia",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/stylekoreanindo/benton-air-fit-uv-defense-sun-cream-50ml",
-                "price_idr": 149700,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "sociolla",
-                "store_name": "Sociolla",
-                "store_badge": "Official site",
-                "url": "https://www.sociolla.com/sunscreen/74007-air-fit-uv-defense-sun-cream",
-                "price_idr": null,
-                "checked_at": null,
-                "verified": false
-              }
-            ],
-            "brand": "BENTON",
-            "name": "Air Fit UV Defense Sun Cream",
-            "category": "Suncare",
-            "url": "https://www.sociolla.com/sunscreen/74007-air-fit-uv-defense-sun-cream",
-            "image_url": "https://www.sociolla.com/cdn-cgi/image/w=325,format=auto,dpr=1.45/https://images.soco.id/7d17f85e-6a71-495c-9f85-d43746e0ac85-.jpg",
             "matched_ingredients": [
               "Tabir surya spektrum luas (filter UV)",
               "Niacinamide"
@@ -1788,33 +1698,6 @@
             "product_id": "ac4fc8b8ce328723",
             "links": [
               {
-                "marketplace": "tokopedia",
-                "store_name": "Watsons Indonesia Official Store",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/watsons-indonesia-official-store/wardah-acnederm-acne-care-micellar-water-100ml",
-                "price_idr": 8000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "tokopedia",
-                "store_name": "wardahbeautyid",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/wardah-official/wardah-acnederm-acne-care-micellar-water-efektif-50-tanda-jerawat-berkurang-skincare-1730218428089141143",
-                "price_idr": 40000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Anugerah Beauty Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/wardah-acnederm-acne-care-micellar-water-240ml-with-salicylic-acid/ps--ANB-60064-01480",
-                "price_idr": 53375,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
                 "marketplace": "sociolla",
                 "store_name": "Sociolla",
                 "store_badge": "Official site",
@@ -1875,15 +1758,6 @@
             "product_id": "715fd4c1f3cfb962",
             "links": [
               {
-                "marketplace": "tokopedia",
-                "store_name": "Cleorabeauty.id",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/cleorabeautyofficial/sale-cleora-hydro-boost-cleansing-gel-facial-wash-mencerahkan-pembersih-wajah-untuk-kulit-kering-pencerah-wajah-pencuci-muka-sabun-cuci-muka-glowing-membersihkan-kotoran-pembersih-muka-sabun-muka-glowing-kulit-berminyak-ceramide-niacinamide-extract-1729622410068067620",
-                "price_idr": 34399,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
                 "marketplace": "beautyhaul",
                 "store_name": "BeautyHaul",
                 "store_badge": "Official site",
@@ -1940,24 +1814,6 @@
           {
             "product_id": "739a009ef7ae5004",
             "links": [
-              {
-                "marketplace": "tokopedia",
-                "store_name": "npureofficial",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/npure/new-npure-cica-centella-acne-spot-20-gr-4-niacinamide-2-salicylic-acid-spot-treatment-tekstur-cream-obat-totol-jerawat-kulit-sensitif-kulit-berjerawat-bekas-jerawat-efektif-ampuh-dermatologically-anti-bakteri-aman-bumil-busui-halal-1733800319006705043-1736449936119137683",
-                "price_idr": 8000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Beautyhaul Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/npure-cica-acne-spot-cream/ps--BEI-70105-08194",
-                "price_idr": 39000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
               {
                 "marketplace": "beautyhaul",
                 "store_name": "BeautyHaul",
@@ -2020,42 +1876,6 @@
           {
             "product_id": "eec77a813fefcb17",
             "links": [
-              {
-                "marketplace": "tokopedia",
-                "store_name": "Scarlett Whitening",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/scarlettwhite/scarlett-whitening-acne-night-cream-untuk-kulit-berjerawat-mengobati-kulit-jerawat-1729382315115971960",
-                "price_idr": 31999,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "tokopedia",
-                "store_name": "nihonmart",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/nihonmart/scarlett-whitening-acne-night-cream-20g",
-                "price_idr": 46250,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Viva Apotek Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/scarlett-acne-night-cream-untuk-mengatasi-jerawat-20-gram/ps--VIA-60072-04099",
-                "price_idr": 71655,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Beautyhaul Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/scarlett-whitening-acne-night-cream/ps--BEI-70105-01618",
-                "price_idr": 80025,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
               {
                 "marketplace": "beautyhaul",
                 "store_name": "BeautyHaul",
@@ -2149,51 +1969,6 @@
             "product_id": "e0d8d0213404fbd7",
             "links": [
               {
-                "marketplace": "tokopedia",
-                "store_name": "Watsons Indonesia Official Store",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/watsons-indonesia-official-store/wardah-uv-shield-acne-calming-sunscreen-moisturizer-spf-35-pa-35-ml-untuk-komedo-jerawat-dan-bekas-jerawat-kulit-berminyak-sunscreen-wajah-meredakan-jerawat-ringan-mudah-meresap-calming-and-repair-boosting-sunscreen-1730065878352561433",
-                "price_idr": 10175,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Wardah Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/new-wardah-uv-shield-acne-calming-sunscreen-moisturizer-spf-35-pa/ps--PTP-60093-01782",
-                "price_idr": 28086,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Sweet Pineapple Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/wardah-uv-shield-acne-calming-sunscreen-moisturizer-spf-35-pa-35ml/ps--SWP-60029-00948",
-                "price_idr": 43750,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Viva Apotek Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/wardah-uv-shield-acne-calming-sunscreen-moisturizer-spf-35-pa-35-ml/ps--VIA-60072-03844",
-                "price_idr": 46060,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "tokopedia",
-                "store_name": "wardahbeautyid",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/wardah-official/wardah-uv-shield-acne-calming-sunscreen-moisturizer-spf-35-pa-untuk-komedo-jerawat-dan-bekas-jerawat-kulit-berminyak-tekstur-gel-ringan-mudah-meresap-skincare-1729705659709687703-1736124017844455319",
-                "price_idr": 48470,
-                "checked_at": "2026-11-26",
-                "verified": false
-              },
-              {
                 "marketplace": "sociolla",
                 "store_name": "Sociolla",
                 "store_badge": "Official site",
@@ -2224,42 +1999,6 @@
             "product_id": "87a0ceab5ce83647",
             "links": [
               {
-                "marketplace": "tokopedia",
-                "store_name": "facetologystore",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/facetologyoffcial/exclusive-facetology-triple-care-sunscreen-in-vitro-in-vivo-tested-spf-40-pa-40ml-untuk-wajah-oily-berminyak-berjerawat-acid-1730518791659947821",
-                "price_idr": 54899,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Anugerah Beauty Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/facetology-triple-care-sunscreen-for-acne-oily-skin-spf-40-pa-40ml/ps--ANB-60064-01947",
-                "price_idr": 71570,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Beautyhaul Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/facetology-triple-care-sunscreen-for-oily-skin-spf-40-pa/ps--BEI-70105-05731",
-                "price_idr": 74205,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Facetology Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/facetology-triple-care-sunscreen-for-acne-oily-skin-spf-40-pa-40ml/ps--FAY-70061-00098",
-                "price_idr": 77503,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
                 "marketplace": "sociolla",
                 "store_name": "Sociolla",
                 "store_badge": "Official site",
@@ -2287,23 +2026,23 @@
             "reason": "Mengandung Niacinamide, Tabir surya spektrum luas (filter UV), Salicylic Acid (BHA) (bahan utama yang direkomendasikan: Niacinamide, urutan ke-3 di daftar komposisi). Bebas pewangi, bebas alkohol."
           },
           {
-            "product_id": "27ddbd7f903b203e",
+            "product_id": "3b4ac54b109c52c5",
             "links": [
               {
-                "marketplace": "beautyhaul",
-                "store_name": "BeautyHaul",
+                "marketplace": "sociolla",
+                "store_name": "Sociolla",
                 "store_badge": "Official site",
-                "url": "https://www.beautyhaul.com/product/detail/emina-sun-battle-spf-50-pa-cica-acne-fighter-sunscreen-30-ml",
+                "url": "https://www.sociolla.com/sunscreen/84050-sun-battle-spf-50-pa-cica-acne-fighter-sunscreen",
                 "price_idr": null,
                 "checked_at": null,
                 "verified": false
               }
             ],
             "brand": "EMINA",
-            "name": "Sun Battle SPF 50 PA++++ Cica Acne Fighter Sunscreen 30 mL",
+            "name": "Sun Battle SPF 50 PA++++ Cica Acne Fighter Sunscreen",
             "category": "Suncare",
-            "url": "https://www.beautyhaul.com/product/detail/emina-sun-battle-spf-50-pa-cica-acne-fighter-sunscreen-30-ml",
-            "image_url": "https://www.beautyhaul.com/assets/uploads/products/thumbs/800x800/EMI-SSC-00140.000_6.png",
+            "url": "https://www.sociolla.com/sunscreen/84050-sun-battle-spf-50-pa-cica-acne-fighter-sunscreen",
+            "image_url": "https://www.sociolla.com/cdn-cgi/image/w=325,format=auto,dpr=1.45/https://images.soco.id/836ebe66-fd1f-4410-a5fa-159732f9c3a2-image-0-1720065432831",
             "matched_ingredients": [
               "Niacinamide",
               "Tabir surya spektrum luas (filter UV)",
@@ -4676,33 +4415,6 @@
             "product_id": "ac4fc8b8ce328723",
             "links": [
               {
-                "marketplace": "tokopedia",
-                "store_name": "Watsons Indonesia Official Store",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/watsons-indonesia-official-store/wardah-acnederm-acne-care-micellar-water-100ml",
-                "price_idr": 8000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "tokopedia",
-                "store_name": "wardahbeautyid",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/wardah-official/wardah-acnederm-acne-care-micellar-water-efektif-50-tanda-jerawat-berkurang-skincare-1730218428089141143",
-                "price_idr": 40000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Anugerah Beauty Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/wardah-acnederm-acne-care-micellar-water-240ml-with-salicylic-acid/ps--ANB-60064-01480",
-                "price_idr": 53375,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
                 "marketplace": "sociolla",
                 "store_name": "Sociolla",
                 "store_badge": "Official site",
@@ -4732,15 +4444,6 @@
           {
             "product_id": "91f2591f84a930df",
             "links": [
-              {
-                "marketplace": "blibli",
-                "store_name": "Beautyhaul Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/focalskin-oil-control-clear-pads-0-5-bha/ps--BEI-70105-06285",
-                "price_idr": 75660,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
               {
                 "marketplace": "beautyhaul",
                 "store_name": "BeautyHaul",
@@ -4830,24 +4533,6 @@
           {
             "product_id": "739a009ef7ae5004",
             "links": [
-              {
-                "marketplace": "tokopedia",
-                "store_name": "npureofficial",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/npure/new-npure-cica-centella-acne-spot-20-gr-4-niacinamide-2-salicylic-acid-spot-treatment-tekstur-cream-obat-totol-jerawat-kulit-sensitif-kulit-berjerawat-bekas-jerawat-efektif-ampuh-dermatologically-anti-bakteri-aman-bumil-busui-halal-1733800319006705043-1736449936119137683",
-                "price_idr": 8000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Beautyhaul Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/npure-cica-acne-spot-cream/ps--BEI-70105-08194",
-                "price_idr": 39000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
               {
                 "marketplace": "beautyhaul",
                 "store_name": "BeautyHaul",
@@ -4939,42 +4624,6 @@
             "product_id": "eec77a813fefcb17",
             "links": [
               {
-                "marketplace": "tokopedia",
-                "store_name": "Scarlett Whitening",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/scarlettwhite/scarlett-whitening-acne-night-cream-untuk-kulit-berjerawat-mengobati-kulit-jerawat-1729382315115971960",
-                "price_idr": 31999,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "tokopedia",
-                "store_name": "nihonmart",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/nihonmart/scarlett-whitening-acne-night-cream-20g",
-                "price_idr": 46250,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Viva Apotek Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/scarlett-acne-night-cream-untuk-mengatasi-jerawat-20-gram/ps--VIA-60072-04099",
-                "price_idr": 71655,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Beautyhaul Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/scarlett-whitening-acne-night-cream/ps--BEI-70105-01618",
-                "price_idr": 80025,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
                 "marketplace": "beautyhaul",
                 "store_name": "BeautyHaul",
                 "store_badge": "Official site",
@@ -5037,51 +4686,6 @@
             "product_id": "e0d8d0213404fbd7",
             "links": [
               {
-                "marketplace": "tokopedia",
-                "store_name": "Watsons Indonesia Official Store",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/watsons-indonesia-official-store/wardah-uv-shield-acne-calming-sunscreen-moisturizer-spf-35-pa-35-ml-untuk-komedo-jerawat-dan-bekas-jerawat-kulit-berminyak-sunscreen-wajah-meredakan-jerawat-ringan-mudah-meresap-calming-and-repair-boosting-sunscreen-1730065878352561433",
-                "price_idr": 10175,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Wardah Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/new-wardah-uv-shield-acne-calming-sunscreen-moisturizer-spf-35-pa/ps--PTP-60093-01782",
-                "price_idr": 28086,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Sweet Pineapple Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/wardah-uv-shield-acne-calming-sunscreen-moisturizer-spf-35-pa-35ml/ps--SWP-60029-00948",
-                "price_idr": 43750,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Viva Apotek Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/wardah-uv-shield-acne-calming-sunscreen-moisturizer-spf-35-pa-35-ml/ps--VIA-60072-03844",
-                "price_idr": 46060,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "tokopedia",
-                "store_name": "wardahbeautyid",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/wardah-official/wardah-uv-shield-acne-calming-sunscreen-moisturizer-spf-35-pa-untuk-komedo-jerawat-dan-bekas-jerawat-kulit-berminyak-tekstur-gel-ringan-mudah-meresap-skincare-1729705659709687703-1736124017844455319",
-                "price_idr": 48470,
-                "checked_at": "2026-11-26",
-                "verified": false
-              },
-              {
                 "marketplace": "sociolla",
                 "store_name": "Sociolla",
                 "store_badge": "Official site",
@@ -5109,23 +4713,23 @@
             "reason": "Mengandung Niacinamide, Salicylic Acid (BHA), Tabir surya spektrum luas (filter UV) (bahan utama yang direkomendasikan: Niacinamide, urutan ke-3 di daftar komposisi). Bebas pewangi, bebas alkohol."
           },
           {
-            "product_id": "27ddbd7f903b203e",
+            "product_id": "3b4ac54b109c52c5",
             "links": [
               {
-                "marketplace": "beautyhaul",
-                "store_name": "BeautyHaul",
+                "marketplace": "sociolla",
+                "store_name": "Sociolla",
                 "store_badge": "Official site",
-                "url": "https://www.beautyhaul.com/product/detail/emina-sun-battle-spf-50-pa-cica-acne-fighter-sunscreen-30-ml",
+                "url": "https://www.sociolla.com/sunscreen/84050-sun-battle-spf-50-pa-cica-acne-fighter-sunscreen",
                 "price_idr": null,
                 "checked_at": null,
                 "verified": false
               }
             ],
             "brand": "EMINA",
-            "name": "Sun Battle SPF 50 PA++++ Cica Acne Fighter Sunscreen 30 mL",
+            "name": "Sun Battle SPF 50 PA++++ Cica Acne Fighter Sunscreen",
             "category": "Suncare",
-            "url": "https://www.beautyhaul.com/product/detail/emina-sun-battle-spf-50-pa-cica-acne-fighter-sunscreen-30-ml",
-            "image_url": "https://www.beautyhaul.com/assets/uploads/products/thumbs/800x800/EMI-SSC-00140.000_6.png",
+            "url": "https://www.sociolla.com/sunscreen/84050-sun-battle-spf-50-pa-cica-acne-fighter-sunscreen",
+            "image_url": "https://www.sociolla.com/cdn-cgi/image/w=325,format=auto,dpr=1.45/https://images.soco.id/836ebe66-fd1f-4410-a5fa-159732f9c3a2-image-0-1720065432831",
             "matched_ingredients": [
               "Niacinamide",
               "Salicylic Acid (BHA)",
@@ -5141,42 +4745,6 @@
           {
             "product_id": "87a0ceab5ce83647",
             "links": [
-              {
-                "marketplace": "tokopedia",
-                "store_name": "facetologystore",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/facetologyoffcial/exclusive-facetology-triple-care-sunscreen-in-vitro-in-vivo-tested-spf-40-pa-40ml-untuk-wajah-oily-berminyak-berjerawat-acid-1730518791659947821",
-                "price_idr": 54899,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Anugerah Beauty Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/facetology-triple-care-sunscreen-for-acne-oily-skin-spf-40-pa-40ml/ps--ANB-60064-01947",
-                "price_idr": 71570,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Beautyhaul Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/facetology-triple-care-sunscreen-for-oily-skin-spf-40-pa/ps--BEI-70105-05731",
-                "price_idr": 74205,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Facetology Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/facetology-triple-care-sunscreen-for-acne-oily-skin-spf-40-pa-40ml/ps--FAY-70061-00098",
-                "price_idr": 77503,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
               {
                 "marketplace": "sociolla",
                 "store_name": "Sociolla",
@@ -5574,33 +5142,6 @@
             "product_id": "ac4fc8b8ce328723",
             "links": [
               {
-                "marketplace": "tokopedia",
-                "store_name": "Watsons Indonesia Official Store",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/watsons-indonesia-official-store/wardah-acnederm-acne-care-micellar-water-100ml",
-                "price_idr": 8000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "tokopedia",
-                "store_name": "wardahbeautyid",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/wardah-official/wardah-acnederm-acne-care-micellar-water-efektif-50-tanda-jerawat-berkurang-skincare-1730218428089141143",
-                "price_idr": 40000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Anugerah Beauty Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/wardah-acnederm-acne-care-micellar-water-240ml-with-salicylic-acid/ps--ANB-60064-01480",
-                "price_idr": 53375,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
                 "marketplace": "sociolla",
                 "store_name": "Sociolla",
                 "store_badge": "Official site",
@@ -5716,24 +5257,6 @@
           {
             "product_id": "5c3e982b6ee455fc",
             "links": [
-              {
-                "marketplace": "blibli",
-                "store_name": "Beautyhaul Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/avoskin-your-skin-bae-series-azeclair-10-kombucha-3-niacinamide-2-5-vaccine-serum-30ml/ps--BEI-70105-00591",
-                "price_idr": 148992,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Avostore Bekasi Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/avoskin-ysb-serum-azeclair-10-kombucha-3-niacinamide-2-5-vaccine/ps--AVB-70003-00030",
-                "price_idr": 187000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
               {
                 "marketplace": "sociolla",
                 "store_name": "Sociolla",
@@ -5868,7 +5391,7 @@
             "name": "Acne Spot Cream 15ml",
             "category": "Moisturizer",
             "url": "https://www.beautyhaul.com/product/detail/acne-spot-cream-15ml",
-            "image_url": "",
+            "image_url": "https://www.beautyhaul.com/assets/uploads/products/thumbs/800x800/spot1.jpg",
             "matched_ingredients": [
               "Niacinamide",
               "Salicylic Acid (BHA)"
@@ -5882,6 +5405,35 @@
           }
         ],
         "Suncare": [
+          {
+            "product_id": "f6853a72a72ecdc6",
+            "links": [
+              {
+                "marketplace": "sociolla",
+                "store_name": "Sociolla",
+                "store_badge": "Official site",
+                "url": "https://www.sociolla.com/sunscreen/74007-air-fit-uv-defense-sun-cream",
+                "price_idr": null,
+                "checked_at": null,
+                "verified": false
+              }
+            ],
+            "brand": "BENTON",
+            "name": "Air Fit UV Defense Sun Cream",
+            "category": "Suncare",
+            "url": "https://www.sociolla.com/sunscreen/74007-air-fit-uv-defense-sun-cream",
+            "image_url": "https://www.sociolla.com/cdn-cgi/image/w=325,format=auto,dpr=1.45/https://images.soco.id/7d17f85e-6a71-495c-9f85-d43746e0ac85-.jpg",
+            "matched_ingredients": [
+              "Tabir surya spektrum luas (filter UV)",
+              "Niacinamide"
+            ],
+            "flags": [
+              "bebas pewangi",
+              "bebas alkohol"
+            ],
+            "score": 0.538,
+            "reason": "Mengandung Tabir surya spektrum luas (filter UV), Niacinamide (bahan utama yang direkomendasikan: Tabir surya spektrum luas (filter UV), urutan ke-1 di daftar komposisi). Bebas pewangi, bebas alkohol."
+          },
           {
             "product_id": "1ca2aaac0ef59715",
             "links": [
@@ -5929,44 +5481,6 @@
             "category": "Suncare",
             "url": "https://www.beautyhaul.com/product/detail/miracle-calming-cream-spf-32",
             "image_url": "https://www.beautyhaul.com/assets/uploads/products/thumbs/800x800/Natur_Miracle_Calming_Cream_SPF_32.png",
-            "matched_ingredients": [
-              "Tabir surya spektrum luas (filter UV)",
-              "Niacinamide"
-            ],
-            "flags": [
-              "bebas pewangi",
-              "bebas alkohol"
-            ],
-            "score": 0.538,
-            "reason": "Mengandung Tabir surya spektrum luas (filter UV), Niacinamide (bahan utama yang direkomendasikan: Tabir surya spektrum luas (filter UV), urutan ke-1 di daftar komposisi). Bebas pewangi, bebas alkohol."
-          },
-          {
-            "product_id": "f6853a72a72ecdc6",
-            "links": [
-              {
-                "marketplace": "tokopedia",
-                "store_name": "Style Korean Indonesia",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/stylekoreanindo/benton-air-fit-uv-defense-sun-cream-50ml",
-                "price_idr": 149700,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "sociolla",
-                "store_name": "Sociolla",
-                "store_badge": "Official site",
-                "url": "https://www.sociolla.com/sunscreen/74007-air-fit-uv-defense-sun-cream",
-                "price_idr": null,
-                "checked_at": null,
-                "verified": false
-              }
-            ],
-            "brand": "BENTON",
-            "name": "Air Fit UV Defense Sun Cream",
-            "category": "Suncare",
-            "url": "https://www.sociolla.com/sunscreen/74007-air-fit-uv-defense-sun-cream",
-            "image_url": "https://www.sociolla.com/cdn-cgi/image/w=325,format=auto,dpr=1.45/https://images.soco.id/7d17f85e-6a71-495c-9f85-d43746e0ac85-.jpg",
             "matched_ingredients": [
               "Tabir surya spektrum luas (filter UV)",
               "Niacinamide"
@@ -6465,24 +5979,6 @@
             "product_id": "739a009ef7ae5004",
             "links": [
               {
-                "marketplace": "tokopedia",
-                "store_name": "npureofficial",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/npure/new-npure-cica-centella-acne-spot-20-gr-4-niacinamide-2-salicylic-acid-spot-treatment-tekstur-cream-obat-totol-jerawat-kulit-sensitif-kulit-berjerawat-bekas-jerawat-efektif-ampuh-dermatologically-anti-bakteri-aman-bumil-busui-halal-1733800319006705043-1736449936119137683",
-                "price_idr": 8000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Beautyhaul Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/npure-cica-acne-spot-cream/ps--BEI-70105-08194",
-                "price_idr": 39000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
                 "marketplace": "beautyhaul",
                 "store_name": "BeautyHaul",
                 "store_badge": "Official site",
@@ -6513,15 +6009,6 @@
             "product_id": "915332e493df6246",
             "links": [
               {
-                "marketplace": "blibli",
-                "store_name": "Beautyhaul Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/lanbena-acne-warrior-precision-acne-spot-serum/ps--BEI-70105-06396",
-                "price_idr": 110580,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
                 "marketplace": "sociolla",
                 "store_name": "Sociolla",
                 "store_badge": "Official site",
@@ -6550,15 +6037,6 @@
           {
             "product_id": "5278f767349cca09",
             "links": [
-              {
-                "marketplace": "tokopedia",
-                "store_name": "nihonmart",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/nihonmart/focalskin-acne-care-essence-15g",
-                "price_idr": 89680,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
               {
                 "marketplace": "sociolla",
                 "store_name": "Sociolla",
@@ -6590,42 +6068,6 @@
           {
             "product_id": "3cf223f11dbf1226",
             "links": [
-              {
-                "marketplace": "tokopedia",
-                "store_name": "Teratu Beauty",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/teratubeauty/promo-teratu-beauty-intensive-acne-solution-acne-spot-totol-jerawat-untuk-jerawat-meradang-dan-memerah-1729769371470956471",
-                "price_idr": 53375,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "tokopedia",
-                "store_name": "nihonmart",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/nihonmart/teratu-beauty-intensive-acne-solution-10ml",
-                "price_idr": 57500,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Vitamindiskon Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/teratu-beauty-intensive-acne-solution/ps--VIN-60032-02218",
-                "price_idr": 63356,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Beautyhaul Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/teratu-beauty-intensive-acne-solution/ps--BEI-70105-04442",
-                "price_idr": 72750,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
               {
                 "marketplace": "sociolla",
                 "store_name": "Sociolla",
@@ -6712,6 +6154,35 @@
         ],
         "Suncare": [
           {
+            "product_id": "f6853a72a72ecdc6",
+            "links": [
+              {
+                "marketplace": "sociolla",
+                "store_name": "Sociolla",
+                "store_badge": "Official site",
+                "url": "https://www.sociolla.com/sunscreen/74007-air-fit-uv-defense-sun-cream",
+                "price_idr": null,
+                "checked_at": null,
+                "verified": false
+              }
+            ],
+            "brand": "BENTON",
+            "name": "Air Fit UV Defense Sun Cream",
+            "category": "Suncare",
+            "url": "https://www.sociolla.com/sunscreen/74007-air-fit-uv-defense-sun-cream",
+            "image_url": "https://www.sociolla.com/cdn-cgi/image/w=325,format=auto,dpr=1.45/https://images.soco.id/7d17f85e-6a71-495c-9f85-d43746e0ac85-.jpg",
+            "matched_ingredients": [
+              "Tabir surya spektrum luas (filter UV)",
+              "Niacinamide"
+            ],
+            "flags": [
+              "bebas pewangi",
+              "bebas alkohol"
+            ],
+            "score": 0.538,
+            "reason": "Mengandung Tabir surya spektrum luas (filter UV), Niacinamide (bahan utama yang direkomendasikan: Tabir surya spektrum luas (filter UV), urutan ke-1 di daftar komposisi). Bebas pewangi, bebas alkohol."
+          },
+          {
             "product_id": "1ca2aaac0ef59715",
             "links": [
               {
@@ -6758,44 +6229,6 @@
             "category": "Suncare",
             "url": "https://www.beautyhaul.com/product/detail/miracle-calming-cream-spf-32",
             "image_url": "https://www.beautyhaul.com/assets/uploads/products/thumbs/800x800/Natur_Miracle_Calming_Cream_SPF_32.png",
-            "matched_ingredients": [
-              "Tabir surya spektrum luas (filter UV)",
-              "Niacinamide"
-            ],
-            "flags": [
-              "bebas pewangi",
-              "bebas alkohol"
-            ],
-            "score": 0.538,
-            "reason": "Mengandung Tabir surya spektrum luas (filter UV), Niacinamide (bahan utama yang direkomendasikan: Tabir surya spektrum luas (filter UV), urutan ke-1 di daftar komposisi). Bebas pewangi, bebas alkohol."
-          },
-          {
-            "product_id": "f6853a72a72ecdc6",
-            "links": [
-              {
-                "marketplace": "tokopedia",
-                "store_name": "Style Korean Indonesia",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/stylekoreanindo/benton-air-fit-uv-defense-sun-cream-50ml",
-                "price_idr": 149700,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "sociolla",
-                "store_name": "Sociolla",
-                "store_badge": "Official site",
-                "url": "https://www.sociolla.com/sunscreen/74007-air-fit-uv-defense-sun-cream",
-                "price_idr": null,
-                "checked_at": null,
-                "verified": false
-              }
-            ],
-            "brand": "BENTON",
-            "name": "Air Fit UV Defense Sun Cream",
-            "category": "Suncare",
-            "url": "https://www.sociolla.com/sunscreen/74007-air-fit-uv-defense-sun-cream",
-            "image_url": "https://www.sociolla.com/cdn-cgi/image/w=325,format=auto,dpr=1.45/https://images.soco.id/7d17f85e-6a71-495c-9f85-d43746e0ac85-.jpg",
             "matched_ingredients": [
               "Tabir surya spektrum luas (filter UV)",
               "Niacinamide"
@@ -7888,33 +7321,6 @@
             "product_id": "ac4fc8b8ce328723",
             "links": [
               {
-                "marketplace": "tokopedia",
-                "store_name": "Watsons Indonesia Official Store",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/watsons-indonesia-official-store/wardah-acnederm-acne-care-micellar-water-100ml",
-                "price_idr": 8000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "tokopedia",
-                "store_name": "wardahbeautyid",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/wardah-official/wardah-acnederm-acne-care-micellar-water-efektif-50-tanda-jerawat-berkurang-skincare-1730218428089141143",
-                "price_idr": 40000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Anugerah Beauty Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/wardah-acnederm-acne-care-micellar-water-240ml-with-salicylic-acid/ps--ANB-60064-01480",
-                "price_idr": 53375,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
                 "marketplace": "sociolla",
                 "store_name": "Sociolla",
                 "store_badge": "Official site",
@@ -8004,24 +7410,6 @@
           {
             "product_id": "739a009ef7ae5004",
             "links": [
-              {
-                "marketplace": "tokopedia",
-                "store_name": "npureofficial",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/npure/new-npure-cica-centella-acne-spot-20-gr-4-niacinamide-2-salicylic-acid-spot-treatment-tekstur-cream-obat-totol-jerawat-kulit-sensitif-kulit-berjerawat-bekas-jerawat-efektif-ampuh-dermatologically-anti-bakteri-aman-bumil-busui-halal-1733800319006705043-1736449936119137683",
-                "price_idr": 8000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Beautyhaul Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/npure-cica-acne-spot-cream/ps--BEI-70105-08194",
-                "price_idr": 39000,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
               {
                 "marketplace": "beautyhaul",
                 "store_name": "BeautyHaul",
@@ -8115,42 +7503,6 @@
             "product_id": "eec77a813fefcb17",
             "links": [
               {
-                "marketplace": "tokopedia",
-                "store_name": "Scarlett Whitening",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/scarlettwhite/scarlett-whitening-acne-night-cream-untuk-kulit-berjerawat-mengobati-kulit-jerawat-1729382315115971960",
-                "price_idr": 31999,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "tokopedia",
-                "store_name": "nihonmart",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/nihonmart/scarlett-whitening-acne-night-cream-20g",
-                "price_idr": 46250,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Viva Apotek Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/scarlett-acne-night-cream-untuk-mengatasi-jerawat-20-gram/ps--VIA-60072-04099",
-                "price_idr": 71655,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Beautyhaul Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/scarlett-whitening-acne-night-cream/ps--BEI-70105-01618",
-                "price_idr": 80025,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
                 "marketplace": "beautyhaul",
                 "store_name": "BeautyHaul",
                 "store_badge": "Official site",
@@ -8243,51 +7595,6 @@
             "product_id": "e0d8d0213404fbd7",
             "links": [
               {
-                "marketplace": "tokopedia",
-                "store_name": "Watsons Indonesia Official Store",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/watsons-indonesia-official-store/wardah-uv-shield-acne-calming-sunscreen-moisturizer-spf-35-pa-35-ml-untuk-komedo-jerawat-dan-bekas-jerawat-kulit-berminyak-sunscreen-wajah-meredakan-jerawat-ringan-mudah-meresap-calming-and-repair-boosting-sunscreen-1730065878352561433",
-                "price_idr": 10175,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Wardah Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/new-wardah-uv-shield-acne-calming-sunscreen-moisturizer-spf-35-pa/ps--PTP-60093-01782",
-                "price_idr": 28086,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Sweet Pineapple Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/wardah-uv-shield-acne-calming-sunscreen-moisturizer-spf-35-pa-35ml/ps--SWP-60029-00948",
-                "price_idr": 43750,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Viva Apotek Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/wardah-uv-shield-acne-calming-sunscreen-moisturizer-spf-35-pa-35-ml/ps--VIA-60072-03844",
-                "price_idr": 46060,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "tokopedia",
-                "store_name": "wardahbeautyid",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/wardah-official/wardah-uv-shield-acne-calming-sunscreen-moisturizer-spf-35-pa-untuk-komedo-jerawat-dan-bekas-jerawat-kulit-berminyak-tekstur-gel-ringan-mudah-meresap-skincare-1729705659709687703-1736124017844455319",
-                "price_idr": 48470,
-                "checked_at": "2026-11-26",
-                "verified": false
-              },
-              {
                 "marketplace": "sociolla",
                 "store_name": "Sociolla",
                 "store_badge": "Official site",
@@ -8318,42 +7625,6 @@
             "product_id": "87a0ceab5ce83647",
             "links": [
               {
-                "marketplace": "tokopedia",
-                "store_name": "facetologystore",
-                "store_badge": "Mall",
-                "url": "https://www.tokopedia.com/facetologyoffcial/exclusive-facetology-triple-care-sunscreen-in-vitro-in-vivo-tested-spf-40-pa-40ml-untuk-wajah-oily-berminyak-berjerawat-acid-1730518791659947821",
-                "price_idr": 54899,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Anugerah Beauty Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/facetology-triple-care-sunscreen-for-acne-oily-skin-spf-40-pa-40ml/ps--ANB-60064-01947",
-                "price_idr": 71570,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Beautyhaul Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/facetology-triple-care-sunscreen-for-oily-skin-spf-40-pa/ps--BEI-70105-05731",
-                "price_idr": 74205,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
-                "marketplace": "blibli",
-                "store_name": "Facetology Flagship Store",
-                "store_badge": "Flagship Store",
-                "url": "https://www.blibli.com/p/facetology-triple-care-sunscreen-for-acne-oily-skin-spf-40-pa-40ml/ps--FAY-70061-00098",
-                "price_idr": 77503,
-                "checked_at": "2026-11-26",
-                "verified": true
-              },
-              {
                 "marketplace": "sociolla",
                 "store_name": "Sociolla",
                 "store_badge": "Official site",
@@ -8381,23 +7652,23 @@
             "reason": "Mengandung Niacinamide, Tabir surya spektrum luas (filter UV), Salicylic Acid (BHA) (bahan utama yang direkomendasikan: Niacinamide, urutan ke-3 di daftar komposisi). Bebas pewangi, bebas alkohol."
           },
           {
-            "product_id": "27ddbd7f903b203e",
+            "product_id": "3b4ac54b109c52c5",
             "links": [
               {
-                "marketplace": "beautyhaul",
-                "store_name": "BeautyHaul",
+                "marketplace": "sociolla",
+                "store_name": "Sociolla",
                 "store_badge": "Official site",
-                "url": "https://www.beautyhaul.com/product/detail/emina-sun-battle-spf-50-pa-cica-acne-fighter-sunscreen-30-ml",
+                "url": "https://www.sociolla.com/sunscreen/84050-sun-battle-spf-50-pa-cica-acne-fighter-sunscreen",
                 "price_idr": null,
                 "checked_at": null,
                 "verified": false
               }
             ],
             "brand": "EMINA",
-            "name": "Sun Battle SPF 50 PA++++ Cica Acne Fighter Sunscreen 30 mL",
+            "name": "Sun Battle SPF 50 PA++++ Cica Acne Fighter Sunscreen",
             "category": "Suncare",
-            "url": "https://www.beautyhaul.com/product/detail/emina-sun-battle-spf-50-pa-cica-acne-fighter-sunscreen-30-ml",
-            "image_url": "https://www.beautyhaul.com/assets/uploads/products/thumbs/800x800/EMI-SSC-00140.000_6.png",
+            "url": "https://www.sociolla.com/sunscreen/84050-sun-battle-spf-50-pa-cica-acne-fighter-sunscreen",
+            "image_url": "https://www.sociolla.com/cdn-cgi/image/w=325,format=auto,dpr=1.45/https://images.soco.id/836ebe66-fd1f-4410-a5fa-159732f9c3a2-image-0-1720065432831",
             "matched_ingredients": [
               "Niacinamide",
               "Tabir surya spektrum luas (filter UV)",

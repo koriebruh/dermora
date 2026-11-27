@@ -15,7 +15,9 @@ jobs_file = os.environ.get("ASSET_JOBS", "data/ai_assets/jobs.txt")
 c = [x for x in list_tabs() if "chatgpt.com" in x.get("url", "")][0]
 switch_tab(c)
 goto_url("https://chatgpt.com/"); wait_for_load(); time.sleep(4)   # a fresh chat: no older images to confuse
-LAST = "(()=>{const a=[...document.querySelectorAll('main img')].filter(i=>i.naturalWidth>400);return a.length?a[a.length-1].src:''})()"
+# uploaded references show up in our own message ("Lampiran pengguna" / "Uploaded image"): never a result
+LAST = ("(()=>{const a=[...document.querySelectorAll('main img')].filter(i=>i.naturalWidth>400"
+        "&&!/lampiran|upload|attach/i.test(i.alt||''));return a.length?a[a.length-1].src:''})()")
 ALL = "[...document.querySelectorAll('main img')].map(i=>i.src)"
 
 
@@ -48,13 +50,26 @@ def wait_new(seen, limit=600):
     return None
 
 
+def attach(paths):
+    """Upload reference images into the message box (ChatGPT's own file input)."""
+    root = cdp("DOM.getDocument", depth=-1, pierce=True)["root"]["nodeId"]
+    ids = cdp("DOM.querySelectorAll", nodeId=root, selector="input[type=file]")["nodeIds"]
+    cdp("DOM.setFileInputFiles", nodeId=ids[0], files=[os.path.abspath(p) for p in paths])
+    time.sleep(8)  # let the upload finish before the prompt is sent
+
+
 for job in open(jobs_file, encoding="utf-8").read().split("\n;;;\n"):
     if not job.strip():
         continue
     path, prompt = job.split("|||", 1)
+    prompt = prompt.strip()
     while busy():
         time.sleep(3)
-    seen = set(js(ALL))
+    if prompt.startswith("[[ref:"):  # "[[ref:a.webp,b.webp]] prompt" uploads those images first
+        refs, prompt = prompt[6:].split("]]", 1)
+        attach([r.strip() for r in refs.split(",")])
+        prompt = prompt.strip()
+    seen = set(js(ALL))  # taken after the upload, so a reference preview is never saved as the result
     send(prompt.strip() + " Langsung buat satu gambar sekarang, jangan bertanya.")
     cur = wait_new(seen)
     if not cur:

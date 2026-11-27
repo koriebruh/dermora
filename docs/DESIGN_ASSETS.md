@@ -20,7 +20,7 @@ hasilnya dengan **4**, lalu catat di **5. Daftar aset**.
 | Komposisi | satu subjek jelas; sheet ikon = **satu baris**, jarak lebar, ukuran sama |
 
 **Karakter tetap (jangan diubah bentuknya):**
-- **Maskot cewek (`maskot-cewe`):** dokter kulit perempuan berhijab mint, jas putih, scrub mint, sepatu putih, mata besar cokelat, pipi merona, memegang kaca pembesar dan clipboard pink.
+- **Maskot cewek (`maskot-cewe`) = Dr. Lumi:** dokter kulit perempuan muda, rambut bob pendek hitam (tanpa hijab), mata besar cokelat, pipi merona, jas putih, scrub mint, sepatu putih, memegang kaca pembesar dan clipboard pink.
 - **Maskot cowok (`maskot-cowo`):** dokter kulit laki-laki muda, rambut hitam pendek rapi, jas putih, scrub mint, stetoskop, memegang tablet.
 - **Geng jerawat (`jenis-*`):** bulatan lucu berwajah.
   - komedo hitam: krem dengan titik hitam, malu
@@ -40,14 +40,16 @@ outline 2px tinta, bayangan blok `5px 5px 0 #2d2a32`, sudut 28px. Token ada di `
 ```
 Gaya stiker chibi 2D flat dengan outline lembut gelap yang tebal dan warna pastel (mint #a8e6cf, peach #ffc4ad,
 biru langit #a8d8ff, kuning butter #ffe38a, pink #ffb3cb), sedikit kilau putih, sama seperti maskot dokter kulit
-aplikasi: perempuan berhijab mint berjas putih dengan scrub mint, dan laki-laki berambut hitam pendek berjas putih
-dengan scrub mint. Latar transparan (PNG), tanpa teks, tanpa label, tanpa watermark.
+aplikasi: Dr. Lumi, dokter kulit perempuan muda berambut bob pendek hitam (tanpa hijab), mata besar cokelat, pipi
+merona, jas putih, scrub mint, sepatu putih; dan laki-laki muda berambut hitam pendek berjas putih dengan scrub mint. Latar transparan (PNG), tanpa teks, tanpa label, tanpa watermark.
 ```
 
 Selalu akhiri prompt dengan: **"Langsung buat satu gambar sekarang, jangan bertanya."** Kalau tidak, ChatGPT kadang
 membalas dengan pertanyaan, bukan gambar. `gen_chatgpt.py` menambahkannya otomatis.
 
-**Tips akun baru:**
+**Tips akun baru:** `gen_chatgpt.py` bisa meng-upload referensi otomatis: awali prompt job pertama dengan
+`[[ref:data/ai_assets/ref-lumi.png,data/ai_assets/ref-cowo.png]]`. Contoh lengkap: `data/ai_assets/jobs-lumi3.txt`.
+
 - Kirim dulu gambar `app/static/img/konsep/maskot-cewe.webp` dan `maskot-cowo.webp` sebagai referensi, dengan pesan
   "Ini maskot aplikasiku, pertahankan gaya dan desain karakternya persis untuk semua gambar berikutnya."
 - Hasilnya jauh lebih konsisten daripada prompt teks saja.
@@ -140,17 +142,17 @@ Semua dibuat dengan ChatGPT (gambar AI, bukan orang nyata). Wajib disebut di lap
 
 | File | Isi | Status |
 |---|---|---|
-| `konsep/maskot-cewe`, `maskot-cowo` | dua maskot dokter, seluruh badan | ✅ |
-| `konsep/duo` | kedua maskot dengan cermin oval | ✅ |
-| `konsep/loading`, `kosong`, `error`, `404` | memuat, hasil bersih, error, tidak ditemukan | ✅ |
-| `konsep/logo` (+ `favicon.png`, `apple-touch-icon.png`) | maskot dalam lingkaran mint | ✅ |
+| `konsep/maskot-cewe` (Dr. Lumi), `maskot-cowo` | dua maskot dokter, seluruh badan. Dr. Lumi dibuat ulang 27 Nov 2026 tanpa hijab (mentah: `data/ai_assets/raw-lumi.png`, juga dipakai sebagai referensi `ref-lumi.png`) | ✅ |
+| `konsep/duo`, `duo-sm` | Dr. Lumi dan dokter cowok dengan cermin oval | ✅ (versi Dr. Lumi) |
+| `konsep/loading`, `kosong`, `error`, `404` | memuat, hasil bersih, error, tidak ditemukan | ✅ (loading, kosong, 404 versi Dr. Lumi; error tetap maskot cowok) |
+| `konsep/logo` (+ `favicon.png`, `apple-touch-icon.png`) | logo Dermora: wajah Dr. Lumi dalam lingkaran mint | ✅ |
 | `konsep/jenis-*` (5) | geng jerawat | ✅ |
 | `konsep/langkah-1..4` | kamera, clipboard, kaca pembesar, botol skincare | ✅ |
 | `konsep/ringan`, `sedang`, `parah` | wajah tingkat keparahan | ✅ |
 | `konsep/pagi`, `malam` | matahari dan bulan | ✅ |
 | `konsep/kat-*` (4) | kategori produk | ✅ |
 | `konsep/bahan-*` (6) | kategori bahan aktif | ✅ |
-| `konsep/hero-skincare`, `hero-bahan`, `hero-konsultasi`, `hero-tentang` | ilustrasi utama halaman | ✅ |
+| `konsep/hero-skincare`, `hero-bahan`, `hero-konsultasi`, `hero-tentang` | ilustrasi utama halaman, semuanya versi Dr. Lumi (hero-skincare berlatar penuh, bukan transparan) | ✅ |
 | `konsep/wajah-zona` | wajah depan dengan zona berwarna | ✅ |
 | `konsep/produk-kosong` | botol cadangan untuk produk tanpa foto | ✅ |
 | `konsep/pola-doodle`, `pola-gelembung` | tekstur latar | ✅ |
