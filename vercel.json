@@ -5,5 +5,8 @@
       "maxDuration": 60,
       "includeFiles": "app/{models,static/models}/**"
     }
+  },
+  "git": {
+    "deploymentEnabled": false
   }
 }

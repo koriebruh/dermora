@@ -20,7 +20,9 @@ def enabled() -> bool:
 
 
 def connect(**kw) -> psycopg.Connection:
-    return psycopg.connect(os.environ["DATABASE_URL"], **{"connect_timeout": 10, **kw})
+    # prepare_threshold=None: no server-side prepared statements, which break behind a transaction-mode pooler
+    # (Neon's pooled DATABASE_URL on Vercel); harmless on a direct connection.
+    return psycopg.connect(os.environ["DATABASE_URL"], **{"connect_timeout": 10, "prepare_threshold": None, **kw})
 
 
 def _bool_str(v: bool | None) -> str:
