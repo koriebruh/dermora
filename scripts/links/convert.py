@@ -1,7 +1,7 @@
 """raw*.jsonl -> data/products/links.csv + brand_stores.csv (rewritten each time, idempotent)."""
 import csv, glob, json, re, sys
 D = str(__import__('pathlib').Path(__file__).resolve().parents[2] / 'data' / 'products' / 'links_work') + '/'
-P = "/home/jamalkya/dev-ai/acne-ml/data/products/"
+P = "data/products/"
 DAY = "2026-11-26"
 BADGE = {"tokopedia": "Mall", "blibli": "Flagship Store"}
 SIZE = re.compile(r"\b(\d+[.,]?\d*)\s?(ml|gr|g|gram|pcs)\b", re.I)
