@@ -157,7 +157,7 @@ Sudah jadi (web **Dermora**, AI konsultasi **Dr. Lumi**):
 
 Belum:
 - [x] Deploy publik → https://dermora-rho.vercel.app (E2E 45/45 langsung ke production)
-- [ ] Tes dengan webcam asli (batas posisi wajah + cek rambut baru dites dengan kamera palsu)
+- [x] Tes dengan kamera asli: dicoba di HP lewat https://dermora-rho.vercel.app, aman
 - [x] Laporan PDF (bagian 7): 106 halaman, BAB I–V + lampiran, sampul dan data diri sudah terisi (`docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.pdf`). Tinggal tambah link YouTube (bagian 15)
 - [x] Video presentasi (bagian 8) → 7:35 dengan narasi, di [Release v1.0](https://github.com/koriebruh/dermora/releases/download/v1.0/Dermora_UAS_Video.mp4); tinggal upload ke YouTube — *diurus Syahwa*
 - [ ] Pengumpulan (bagian 10)
@@ -200,8 +200,8 @@ Diperbaiki sebelum deploy (selesai, dites: pytest 151, E2E 45/45 dengan CSP akti
 - [x] Perbaikan kecil: cookie `Secure`/`HttpOnly`, Content-Length tidak valid → 400, cache API produk, timeout koneksi DB, cek protokol link
 
 Saat deploy (pengaturan di Vercel, bukan kode):
-- [ ] Vercel Firewall: rate limit untuk `/api/consult`, `/api/analyze`, `/mcp` (rate limit di kode hanya per instance)
-- [ ] Batas pengeluaran harian di penyedia LLM
+- [x] Rate limit: memakai rate limit di kode (per instance); aturan Vercel Firewall tidak dipasang (diputuskan cukup)
+- [x] Batas pengeluaran LLM: dilewati (diputuskan tidak perlu); panggilan LLM sudah dibatasi di kode (timeout 20 dtk, maks 2 kunci, 12 pertanyaan/menit per IP)
 - [x] `MCP_ALLOWED_HOSTS` dibiarkan kosong: `/mcp` hanya untuk lokal (di production menjawab 421)
 - [x] Jangan set `ACNE_FAKE` (mode demo developer)
 - [x] Buka `/analisis` di browser setelah deploy: kamera dan model MediaPipe harus tetap jalan dengan CSP
