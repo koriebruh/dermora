@@ -129,7 +129,7 @@ Nama file: `UAS_AI_NIM_NamaLengkap.pdf`. Pakai caption gambar/tabel + sitasi.
 
 - [x] Cantumkan semua sumber: dataset, library, aturan/bobot CF, dokumentasi, karya orang lain
 - [x] Nyatakan penggunaan AI generatif di laporan
-- [x] Pastikan aplikasi **bisa dijalankan** (lokal: pytest 133, E2E 45/45; online menyusul setelah deploy) (yang tidak jalan dinilai sesuai kebijakan akademik)
+- [x] Pastikan aplikasi **bisa dijalankan** (pytest 153 lulus; E2E 45/45 di lokal dan langsung di production https://dermora-rho.vercel.app) (yang tidak jalan dinilai sesuai kebijakan akademik)
 - [x] Data pribadi / foto orang: foto diproses di memori dan tidak disimpan; wajah contoh buatan AI; foto dataset tidak ditampilkan
 
 ---
@@ -158,7 +158,7 @@ Sudah jadi (web **Dermora**, AI konsultasi **Dr. Lumi**):
 Belum:
 - [x] Deploy publik → https://dermora-rho.vercel.app (E2E 45/45 langsung ke production)
 - [ ] Tes dengan webcam asli (batas posisi wajah + cek rambut baru dites dengan kamera palsu)
-- [x] Laporan PDF (bagian 7): draf lengkap 106 halaman, BAB I–V + lampiran (`docs/laporan/`, cara build di README). Tinggal isi data diri, kota/tanggal, logo kampus, tautan video & aplikasi, lalu build ulang
+- [x] Laporan PDF (bagian 7): 106 halaman, BAB I–V + lampiran, sampul dan data diri sudah terisi (`docs/laporan/UAS_AI_241011402529_SyahwaRahmaAndini.pdf`). Tinggal tambah link YouTube (bagian 15)
 - [x] Video presentasi (bagian 8) → 7:35 dengan narasi, di [Release v1.0](https://github.com/koriebruh/dermora/releases/download/v1.0/Dermora_UAS_Video.mp4); tinggal upload ke YouTube — *diurus Syahwa*
 - [ ] Pengumpulan (bagian 10)
 
@@ -173,11 +173,11 @@ Prasyarat: `api.vercel.com` harus bisa diakses (dari jaringan sekarang timeout; 
 - [x] Salin data: `products`, `product_links`, `brand_stores`, `product_registrations` dari Postgres lokal (`pg_dump --data-only` → `psql`)
 - [x] Environment variable di Vercel: `DATABASE_URL`, `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEYS`, `CONSULT_SECRET` (jangan pakai nilai lokal yang sama untuk secret baru), opsional `MCP_ALLOWED_HOSTS`
 - [x] `.vercelignore` (allowlist: hanya `app/`, dependensi, `vercel.json`; `.env` dan `data/` tidak ikut) + `vercel.json` (`maxDuration` 60, model ONNX/MediaPipe ikut lewat `includeFiles`). Deploy wajib lewat CLI, bukan dari Git, karena model di-gitignore
-- [ ] Atur memori fungsi 2048 MB di dashboard Vercel (tidak bisa lewat `vercel.json` saat Fluid compute aktif)
+- [x] Memori fungsi 2 GB (1 vCPU): sudah default Vercel untuk semua paket (Hobby tidak bisa diubah), tidak perlu diatur
 - [x] `vercel deploy` (preview) → cek semua halaman, analisis foto, chat, katalog, detail produk
 - [x] `vercel deploy --prod`
 - [x] Ganti domain/teks bila perlu, cek HTTPS (kamera butuh HTTPS)
-- [ ] Rate limit sekarang di memori per instance: di serverless kurang efektif (lihat bagian 13)
+- Catatan: rate limit di kode berlaku per instance; batas global lewat Vercel Firewall (bagian 13)
 
 ---
 
