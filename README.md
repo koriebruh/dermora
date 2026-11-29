@@ -56,7 +56,7 @@ sangat dipengaruhi pencahayaan, jadi model foto paling jauh hanya jadi masukan s
 
 ## 📦 Data yang dipakai
 
-Semua data mentah ada di `data/raw/` (tidak di-commit). Semua folder turunan bisa dibuat ulang
+Data mentah ada di `data/raw/` (tidak di-commit; data tabel yang dibutuhkan ada di repo, lihat [Dataset yang ada di repo](#dataset-yang-ada-di-repo)). Semua folder turunan bisa dibuat ulang
 dengan perintah di bagian [Membangun ulang data](#-membangun-ulang-data).
 
 | Kode | Dataset | Sumber | Lisensi | Dipakai untuk |
@@ -106,6 +106,26 @@ Isi `data/types` per kelas (train / val / test):
 Kelas `dark spot` dari asmr dibuang karena itu bekas/pigmentasi, bukan jerawat aktif.
 
 ---
+
+### Dataset yang ada di repo
+
+Semua data tabel yang dibutuhkan aplikasi ikut di repo, jadi tidak perlu dicari:
+
+| Lokasi | Isi |
+|---|---|
+| [`data/catalog/`](data/catalog/) | Snapshot database aplikasi (CSV): 4.745 produk, 2.924 link toko, 61 toko resmi, 2.734 hasil pencocokan BPOM/halal. Penjelasan kolom di [`data/catalog/README.md`](data/catalog/README.md) |
+| [`data/products/products.csv`](data/products/products.csv) | Katalog Sociolla + BeautyHaul setelah dibersihkan (sumber: Kaggle, CC0) |
+| [`data/products/extra_products.csv`](data/products/extra_products.csv) | Produk tambahan dari Skinsort untuk merek yang dijual di Indonesia (MIT) |
+| [`data/products/manual_products.csv`](data/products/manual_products.csv) | Riset manual produk BPO/azelaic/sulfur/zinc pyrithione, URL sumber per baris |
+| [`data/products/links.csv`](data/products/links.csv), [`brand_stores.csv`](data/products/brand_stores.csv), [`link_targets.csv`](data/products/link_targets.csv) | Link Tokopedia/Blibli resmi yang sudah diverifikasi, daftar toko resmi, dan daftar produk yang dicarikan link-nya |
+| [`app/expert/knowledge_base.json`](app/expert/knowledge_base.json), [`app/recommend/ingredient_rules.json`](app/recommend/ingredient_rules.json) | Basis pengetahuan sistem pakar (24 fakta, 38 aturan, 13 kesimpulan) dan aturan bahan aktif, lengkap dengan sumber |
+| [`results/`](results/) | Hasil evaluasi model (metrik, kurva, confusion matrix, prediksi per gambar uji) dan 10 skenario uji |
+
+**Dataset foto wajah tidak ikut di repo.** ACNE04 berlisensi *academic use only*, dan semua dataset foto berisi wajah
+orang. Unduh dari sumbernya (tabel di atas): ACNE04 https://huggingface.co/datasets/Layered-Labs/ACNE04, osman
+https://www.kaggle.com/datasets/osmankagankurnaz/acne-dataset-in-yolov8-format, asmr
+https://www.kaggle.com/datasets/asmrgaming/deeplearning-ensemble-for-automated-acne-detection, lalu jalankan perintah di
+[Membangun ulang data](#-membangun-ulang-data). Bobot model hasil training juga tidak di-commit karena dilatih dari ACNE04.
 
 ## 🧹 Pembersihan data
 
